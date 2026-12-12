@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d2a">
+  <title>ماجراجویی مسیر برکت</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/village.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <section id="welcome" class="welcome-screen" aria-labelledby="welcome-title">
+    <div class="welcome-shade"></div>
+    <header class="welcome-brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>لیگ آموزشی ماشین‌های کشاورزی</span>
+      <a class="main-home-link" href="../index.html"><img src="../images/nav-home.jpg" alt="" aria-hidden="true">بازگشت به سامانه</a>
+    </header>
+    <div class="welcome-copy">
+      <p class="eyebrow">یک سفر تازه در سرزمین دانش و مهارت</p>
+      <h1 id="welcome-title">ماجراجویی <span>مسیر برکت</span></h1>
+      <p class="welcome-tagline">از روستا تا هنرستان؛ سفر در مسیر دانش و مهارت</p>
+      <p class="welcome-description">از ایستگاه‌های روستایی عبور کن، چالش‌های کشاورزی را حل کن و نشان سفر خودت را بساز.</p>
+      <div class="player-entry">
+        <label for="student-account">نام هنرجو</label>
+        <select id="student-account" autocomplete="username"></select>
+        <label for="student-password">رمز اختصاصی</label>
+        <input id="student-password" type="password" maxlength="80" autocomplete="current-password" placeholder="رمز تحویلی را وارد کنید">
+      </div>
+      <button id="start-adventure" class="button button-gold button-large" type="button">ورود به مسیر برکت <span aria-hidden="true">←</span></button>
+      <p class="welcome-hint">برای بازشدن هر ایستگاه، هر دو چالش محلی و آموزشی را کامل کن.</p>
+      <button id="start-admin" class="welcome-admin-link" type="button">مدیریت هنرجویان و صدور رمز</button>
+    </div>
+    <div class="welcome-art" aria-hidden="true"><img src="assets/images/generated/tractor-student.png" alt=""></div>
+    <div class="welcome-foot">نسخهٔ آزمایشی ایستا <span>•</span> پیشرفت هر هنرجو فقط در همین مرورگر ذخیره می‌شود</div>
+  </section>
+
+  <main id="game" class="game-shell" hidden>
+    <header class="topbar">
+      <a class="game-brand" href="#map-view" aria-label="بازگشت به نقشه">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span><b>مسیر برکت</b><small>ماجراجویی آموزشی</small></span>
+      </a>
+      <div class="player-summary">
+        <a class="main-home-link" href="../index.html"><img src="../images/nav-home.jpg" alt="" aria-hidden="true">سامانه</a>
+        <button id="change-player" class="player-name-button" type="button" title="خروج از حساب هنرجو"><span aria-hidden="true">👤</span> <b id="player-name-label"></b> <span aria-hidden="true">↪</span></button>
+        <span class="summary-chip"><img class="summary-badge-icon" src="assets/images/ui/badge-explorer-128.png" alt="" aria-hidden="true" decoding="async"> <b id="badge-count">۰</b></span>
+        <span class="summary-chip"><span aria-hidden="true">⭐</span> <b id="score-count">۰</b> امتیاز</span>
+        <button id="audio-toggle" class="audio-toggle" type="button" aria-label="روشن کردن صدای محیط" aria-pressed="false" title="موسیقی و افکت‌های طبیعت">🔇 صدا</button>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="بخش‌های بازی">
+      <button class="nav-tab active" data-panel="map-view" type="button">🗺️ نقشهٔ ماجراجویی</button>
+      <button class="nav-tab" data-panel="journal-view" type="button">📖 دفترچهٔ سفر</button>
+      <button class="nav-tab" data-panel="rank-view" type="button"><img class="nav-icon" src="assets/images/ui/icon-trophy-96.png" alt="" aria-hidden="true" decoding="async"> رقابت روستاها</button>
+      <button class="nav-tab" data-panel="backup-view" type="button">⚙️ پشتیبان و مدیریت</button>
+    </nav>
+
+    <section id="map-view" class="app-panel active">
+      <div class="stats-row" aria-label="وضعیت بازیکن">
+        <article class="stat-tile"><span class="stat-icon">🧭</span><span class="stat-label">پیشرفت مسیر فعال</span><b id="progress-value">۰٪</b><div class="progress-track"><span id="progress-bar"></span></div></article>
+        <article class="stat-tile"><span class="stat-icon">🏡</span><span class="stat-label">روستاهای تکمیل‌شده</span><b><span id="completed-count">۰</span> از ۶</b></article>
+        <article class="stat-tile"><span class="stat-icon">⭐</span><span class="stat-label">مجموع امتیاز</span><b id="map-score">۰</b></article>
+        <article class="stat-tile"><span class="stat-icon"><img class="stat-badge-icon" src="assets/images/ui/badge-explorer-128.png" alt="" aria-hidden="true" decoding="async"></span><span class="stat-label">نشان‌های سفر</span><b id="map-badges">۰</b></article>
+      </div>
+      <div class="map-heading">
+        <div><p class="eyebrow">نقشهٔ مسیرهای یادگیری</p><h2>هر ایستگاه، یک فرصت تازه</h2></div>
+        <div class="map-heading-actions">
+          <div class="map-legend"><span><i class="legend-dot active-dot"></i>فعال</span><span><i class="legend-dot done-dot"></i>تکمیل‌شده</span><span><i class="legend-dot locked-dot"></i>قفل</span></div>
+          <button id="continue-adventure" class="button button-gold" type="button">ادامهٔ سفر <span aria-hidden="true">←</span></button>
+        </div>
+      </div>
+      <p class="map-notice">نمایش مسیر شماتیک است؛ جای ایستگاه‌ها برای چیدمان بازی تنظیم شده و مختصات جغرافیایی واقعی نیست.</p>
+      <div class="map-viewport" id="map-viewport" aria-label="نقشهٔ تعاملی روستاها؛ برای حرکت بکشید">
+        <div class="map-canvas" id="map-canvas">
+          <svg class="route-lines" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+            <path class="route-line route-north" d="M90 105 L205 145 L335 120 L465 175 L600 145 L735 205 L835 275 L750 340 L610 330 L475 385 L400 465"/>
+            <path class="route-line route-south" d="M810 655 L685 585 L575 670 L455 575 L400 465 L320 688"/>
+          </svg>
+          <div id="map-stations" class="map-stations"></div>
+          <img class="map-environment map-palm-one" src="../images/khuzestan-date-palm.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="map-environment map-palm-two" src="../images/khuzestan-date-palm.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="map-environment map-sugarcane" src="../images/emerald-sugarcane-field.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="map-environment map-wheat" src="../images/golden-wheat-field.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="map-environment map-workshop" src="../images/agricultural-machinery-workshop.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="map-environment map-storage" src="../images/building-agricultural-storage.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="map-environment map-canal" src="../images/irrigation-canal-asset.png" alt="" aria-hidden="true" loading="lazy">
+          <div class="map-compass" aria-hidden="true">N<br>↑</div>
+          <div class="map-river-label" aria-hidden="true">رود کارون</div>
+        </div>
+        <div class="map-controls">
+          <button id="zoom-in" type="button" aria-label="بزرگ‌نمایی">+</button>
+          <button id="zoom-out" type="button" aria-label="کوچک‌نمایی">−</button>
+          <button id="reset-map" type="button" aria-label="بازنشانی نمای نقشه">⌂</button>
+        </div>
+        <span class="map-gesture-hint">برای جابه‌جایی، نقشه را بکشید</span>
+      </div>
+      <div id="station-preview" class="station-preview" role="tooltip" aria-hidden="true"></div>
+      <div class="route-captions">
+        <div><span class="route-key route-key-active"></span><b>مسیر فعال · جنوب به شمال</b><small>سبعه تا هنرستان کشاورزی برکت</small></div>
+        <div><span class="route-key route-key-locked"></span><b>مسیر شمال به جنوب · در نسخهٔ نخست قفل</b><small>ام اطمیر تا سیره مزبان</small></div>
+      </div>
+    </section>
+
+    <section id="journal-view" class="app-panel">
+      <header class="section-header"><div><p class="eyebrow">یادگارهای سفر</p><h2>دفترچهٔ سفر من</h2></div><div class="journal-progress"><b id="journal-percent">۰٪</b><span>پیشرفت مسیر فعال</span></div></header>
+      <div id="journal-list" class="journal-list"></div>
+      <article id="champion-card" class="champion-card" hidden><img class="champion-badge" src="assets/images/ui/badge-champion-160.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><div><small>نشان افتخار مسیر</small><h3>قهرمان ماجراجویی مسیر برکت</h3></div></article>
+    </section>
+
+    <section id="rank-view" class="app-panel">
+      <header class="section-header"><div><p class="eyebrow">جدول محلی همین دستگاه</p><h2>رقابت روستاها</h2></div><span class="local-only">بدون اتصال به سرور</span></header>
+      <p class="muted-copy">این جدول در نسخهٔ آزمایشی فقط از داده‌های محلی بازی و مشارکت همین دستگاه ساخته می‌شود؛ آمار سراسری در دسترس نیست.</p>
+      <div class="table-wrap"><table class="ranking-table"><thead><tr><th>رتبه</th><th>نام روستا</th><th>چالش‌ها</th><th>مشارکت‌کنندگان محلی</th><th>امتیاز محلی</th><th>نشان</th></tr></thead><tbody id="ranking-body"></tbody></table></div>
+    </section>
+
+    <section id="backup-view" class="app-panel">
+      <header class="section-header"><div><p class="eyebrow">کنترل اطلاعات آزمایشی</p><h2>پشتیبان و مدیریت</h2></div></header>
+      <div class="settings-grid">
+        <article class="settings-card"><span class="settings-icon">💾</span><h3>پشتیبان‌گیری و بازیابی</h3><p>پیشرفت، نام بازیکن و اطلاعات محلی را به‌صورت فایل JSON ذخیره یا بازیابی کن.</p><div class="button-row"><button id="export-data" class="button button-primary" type="button">دریافت پشتیبان</button><button id="import-data-button" class="button button-secondary" type="button">بازیابی فایل</button><input id="import-data-file" type="file" accept="application/json,.json" hidden></div></article>
+        <article class="settings-card"><span class="settings-icon">🧹</span><h3>شروع دوباره</h3><p>پیشرفت، امتیازها و تغییرات محلی این دستگاه پاک می‌شود. قبل از پاک‌سازی تأیید می‌گیریم.</p><button id="reset-progress" class="button button-danger" type="button">بازنشانی اطلاعات آزمایشی</button></article>
+        <article class="settings-card"><span class="settings-icon">🔊</span><h3>تنظیمات صدا</h3><p>میزان موسیقی و افکت‌های محیط را تنظیم کن.</p><label class="audio-setting">موسیقی <input id="music-volume" type="range" min="0" max="100" value="38"></label><label class="audio-setting">افکت‌ها <input id="sfx-volume" type="range" min="0" max="100" value="60"></label></article>
+        <article class="settings-card admin-card"><span class="settings-icon">🛠️</span><h3>مدیریت آزمایشی</h3><p>افزودن اطلاعات محلی و تنظیم وضعیت ایستگاه‌ها. رمز این بخش فقط مانع ورود اتفاقی است، نه احراز هویت امن.</p><button id="admin-login" class="button button-primary" type="button">ورود به پنل مدیریت</button><div id="admin-panel" class="admin-panel" hidden></div></article>
+      </div>
+    </section>
+
+    <footer class="app-footer">🌱 از روستا تا هنرستان؛ سفر در مسیر دانش و مهارت <span>نسخهٔ آفلاین آزمایشی</span></footer>
+  </main>
+
+  <div id="village-modal" class="modal-backdrop" hidden>
+    <section class="village-dialog" role="dialog" aria-modal="true" aria-labelledby="village-title">
+      <button class="modal-close" id="close-village" type="button" aria-label="بستن پنجره">×</button>
+      <div id="village-content"></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/settings.js"></script>
+  <script src="data/villages.js"></script>
+  <script src="data/students.js"></script>
+  <script src="data/challenges.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/villages.js"></script>
+  <script src="js/challenges.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

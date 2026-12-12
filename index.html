@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>لیگ ماشین‌های کشاورزی — هفتهٔ ۷</title>
+<style>
+:root{--grass-dark:#0d3f22;--grass:#2e9e4f;--grass-light:#8ede5b;--lime:#c8f5b8;--gold:#f4c95d;--gold-dark:#d9a52a;--cream:#fdfaf1;--ink:#14301f;--muted:#5f7f6b;--line:#e8dcc4;--card:#fffdf7;--sidebar:#14502a;--sidebar-hover:#1c6e3a;--shadow:0 8px 20px rgba(20,80,45,0.08);--shadow-hover:0 14px 30px rgba(20,80,45,0.14)}
+html[data-theme="dark"]{--cream:#0a1a10;--ink:#e8f5ec;--muted:#9ab8a5;--line:#2d4a37;--card:#152b1d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Vazirmatn","IRANSans",Tahoma,sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;min-height:100vh;transition:background .3s}
+/* #BG-MAIN — images/bg-main.jpg.png */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('images/bg-main.jpg.png') center/cover no-repeat;opacity:0.3;filter:saturate(0.9)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(253,250,241,0.9) 0%,rgba(253,250,241,0.7) 50%,rgba(253,250,241,0.9) 100%)}
+html[data-theme="dark"] body::after{background:linear-gradient(180deg,rgba(10,26,16,0.9) 0%,rgba(10,26,16,0.7) 50%,rgba(10,26,16,0.9) 100%)}
+.layout{display:grid;grid-template-columns:190px 1fr;min-height:100vh}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.sidebar{position:relative!important;height:auto!important}}
+.sidebar{
+  position:sticky;top:0;height:100vh;
+  background: linear-gradient(180deg, rgba(13, 63, 34, 0.65) 0%, rgba(10, 46, 24, 0.8) 100%), url('images/imagessidebar-bg.png') center/cover no-repeat;
+  padding:18px 14px 24px;display:flex;flex-direction:column;gap:6px;
+  box-shadow:inset -6px 0 14px rgba(0,0,0,0.15);overflow-y:auto;
+  border-left: 1px solid rgba(255,255,255,0.1);
+}
+.quiz-head h3{flex:1;min-width:0}
+.quiz-head-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.quiz-home{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:.7rem;font-weight:900;white-space:nowrap;cursor:pointer}
+.quiz-home img{width:20px;height:20px;object-fit:cover;border-radius:5px}
+.brand{text-align:center;padding:14px 8px 20px;border-bottom:1px dashed rgba(255,255,255,0.2);margin-bottom:12px}
+/* 🖼️ #LOGO-SIDEBAR — url('images/logo-league.png.png') */
+.brand-logo{width:72px;height:72px;margin:0 auto 8px;background:url('images/logo-league.png.png') center/contain no-repeat;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.4))}
+.brand-title{color:#fff;font-weight:900;font-size:0.9rem;line-height:1.4}
+.brand-sub{color:var(--grass-light);font-size:0.7rem;font-weight:700;margin-top:4px}
+.nav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:960px){.nav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.nav-item{height:68px;display:flex;align-items:center;justify-content:center;border-radius:15px;color:#effff1;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;position:relative;border:1px solid rgba(142,222,91,0.32);background:linear-gradient(145deg,rgba(46,158,79,0.34),rgba(255,255,255,0.07));box-shadow:inset 0 1px 0 rgba(255,255,255,0.13),0 4px 10px rgba(0,0,0,0.16);font-family:inherit;width:100%}
+.nav-item:nth-child(3n + 2){border-color:rgba(244,201,93,0.38);background:linear-gradient(145deg,rgba(217,165,42,0.24),rgba(255,255,255,0.06))}
+.nav-item:nth-child(3n){border-color:rgba(87,190,204,0.35);background:linear-gradient(145deg,rgba(47,133,145,0.3),rgba(255,255,255,0.06))}
+.nav-item:hover{background:linear-gradient(145deg,rgba(46,158,79,0.58),rgba(28,110,58,0.72));border-color:var(--grass-light);transform:translateY(-3px);box-shadow:0 8px 17px rgba(0,0,0,0.25)}
+.nav-item.active{background:linear-gradient(145deg,rgba(244,201,93,0.3),rgba(217,165,42,0.16));border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(244,201,93,0.25),0 0 0 2px rgba(244,201,93,0.12),0 7px 17px rgba(0,0,0,0.23)}
+.nav-icon{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);background:linear-gradient(145deg,rgba(142,222,91,0.3),rgba(46,158,79,0.55));object-fit:cover;filter:brightness(1.12) saturate(1.15) drop-shadow(0 3px 4px rgba(0,0,0,0.34));transition:filter .2s,transform .2s}
+.nav-item.active .nav-icon{background:linear-gradient(145deg,var(--gold),var(--gold-dark));filter:drop-shadow(0 4px 5px rgba(0,0,0,0.4));transform:scale(1.05)}
+.nav-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nav-badge{position:absolute;top:2px;right:2px;background:#ff5a5a;color:#fff;font-size:0.7rem;font-weight:900;min-width:22px;height:22px;padding:0 6px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center}
+.sidebar-footer{margin-top:auto;color:var(--grass-light);font-size:0.72rem;text-align:center;padding:12px 6px;border-top:1px dashed rgba(255,255,255,0.2);font-weight:700;line-height:1.6}
+.content{padding:16px 20px 40px;min-height:100vh}
+body.has-home-return .content{padding-bottom:92px}
+.return-home{position:fixed;right:20px;bottom:18px;z-index:90;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:linear-gradient(135deg,#2e9e4f,#14502a);color:#fff;font:inherit;font-size:.78rem;font-weight:900;box-shadow:0 6px 18px rgba(13,63,34,.3);cursor:pointer}
+.return-home img{width:24px;height:24px;object-fit:cover;border-radius:7px}
+.return-home:hover,.return-home:focus-visible{filter:brightness(1.1);transform:translateY(-2px)}
+.view{display:none;animation:fadeIn .3s ease}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.hero{position:relative;overflow:hidden;min-height:clamp(160px,24vw,220px);border-radius:22px;padding:0;text-align:center;color:#fff;box-shadow:0 16px 36px rgba(13,63,34,0.25);margin-bottom:16px;background:var(--grass-dark)}
+/* 🖼️ #HERO-BG — url('images/bg-hero.jpg.png') */
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,63,34,0.4),rgba(23,122,58,0.25),rgba(13,63,34,0.38)),url('images/bg-hero.jpg.png') center/cover no-repeat;background-size:cover,108% auto;background-position:center,center;background-repeat:no-repeat;pointer-events:none}
+.hero-inner{position:absolute;z-index:1;bottom:0;left:50%;width:min(86%,520px);transform:translateX(-50%);padding:8px 18px 9px;border:1px solid rgba(255,255,255,.55);border-radius:15px 15px 0 0;background:rgba(244,201,93,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 5px 16px rgba(13,63,34,.2);color:var(--grass-dark)}
+.hero h1{font-size:clamp(1.05rem,2.1vw,1.5rem);font-weight:900;text-shadow:none;margin-bottom:2px}
+.hero .sub{font-size:.78rem;color:#14502a;font-weight:800;text-shadow:none}
+@media(max-width:600px){.hero{min-height:clamp(195px,58vw,240px)}.hero::before{background-size:cover,auto 100%}.hero-inner{padding:6px 14px 7px;background:rgba(244,201,93,.58);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.hero h1,.hero .sub{line-height:1.3}}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:820px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:linear-gradient(180deg,#fffdf7 0%,#f5efe0 100%);border:2px solid var(--line);border-radius:16px;padding:14px 12px 12px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.2s}
+html[data-theme="dark"] .stat-card{background:linear-gradient(180deg,#152b1d,#0f2318)}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.stat-icon{font-size:1.4rem;width:36px;height:36px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8f7ea,#c8f5b8);border-radius:12px}
+.stat-label{font-size:0.72rem;font-weight:900;color:var(--muted);margin-bottom:4px}
+.stat-value{font-size:1.4rem;font-weight:900;color:var(--grass-dark);line-height:1.2}
+.stat-value.gold{color:var(--gold-dark)}.stat-value.green{color:var(--grass)}
+.stat-sub{font-size:0.7rem;font-weight:800;color:var(--muted);margin-top:2px}
+.main-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:960px){.main-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.panel-title{display:flex;align-items:center;gap:8px;font-size:0.92rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid rgba(244,201,93,0.3)}
+.panel-title::before{content:"";width:6px;height:22px;background:linear-gradient(180deg,var(--gold),var(--gold-dark));border-radius:4px}
+.week-highlights{margin-bottom:14px}
+.highlight-slide{display:none}
+.highlight-slide.active{display:block}
+.highlight-image{height:clamp(220px,32vw,390px);position:relative;overflow:hidden;background:#183624}
+.highlight-image img{width:100%;height:100%;display:block;object-fit:cover}
+.highlight-image::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.35),transparent 65%);pointer-events:none}
+.highlight-overlay{position:absolute;z-index:1;right:0;left:0;bottom:0;padding:16px 20px;background:rgba(0,0,0,0.62);color:#fff}
+.highlight-overlay h3{font-size:clamp(1rem,2vw,1.35rem);font-weight:900}
+.highlight-kicker{font-size:0.72rem;font-weight:800;color:var(--gold);margin-bottom:3px}
+.highlight-caption{padding:12px 16px 4px;font-size:0.85rem;font-weight:700;color:var(--muted);line-height:1.8}
+.highlight-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.highlight-control{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+.highlight-control:hover,.highlight-control:focus-visible{border-color:var(--grass);color:var(--grass)}
+.highlight-dots{display:flex;align-items:center;gap:8px}
+.highlight-dot{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:var(--muted);opacity:.45;cursor:pointer}
+.highlight-dot.active{width:24px;border-radius:8px;background:var(--grass);opacity:1}
+.top-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.top-row{display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:10px;background:linear-gradient(180deg,#fffdf7,#f5efe0);border:2px solid var(--line);border-radius:16px;transition:.2s}
+html[data-theme="dark"] .top-row{background:linear-gradient(180deg,#152b1d,#0f2318)}
+.top-row.first{border-color:#f4c95d;background:linear-gradient(180deg,#fffbe8,#fdf3cc)}
+html[data-theme="dark"] .top-row.first{background:linear-gradient(180deg,#3a2e10,#2a2210)}
+.top-row.second{border-color:#c3ced5}
+.top-row.third{border-color:#d99455;background:linear-gradient(180deg,#fff5ea,#f8e6d2)}
+html[data-theme="dark"] .top-row.third{background:linear-gradient(180deg,#3a2e1a,#2a2210)}
+.top-row:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.top-photo{width:100%;aspect-ratio:4/3;min-height:145px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:linear-gradient(145deg,#dff2e4,#a8d7b1);background-size:contain;background-repeat:no-repeat;background-position:center;box-shadow:inset 0 0 0 1px rgba(20,80,45,0.12)}
+.top-medal{position:absolute;top:10px;right:10px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border-radius:50%;background:rgba(255,255,255,0.94);box-shadow:0 4px 10px rgba(0,0,0,0.16)}
+.top-photo img{width:100%;height:100%;object-fit:cover}
+.top-avatar{display:none}
+.top-avatar{font-size:3.5rem;filter:drop-shadow(0 3px 4px rgba(0,0,0,0.15))}
+.top-info{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:12px 4px 2px}
+.top-name{max-width:100%;font-weight:900;font-size:0.95rem;overflow-wrap:anywhere}
+.top-points{font-size:0.78rem;color:var(--muted);font-weight:800}
+.top-badge{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#3b2a00;padding:5px 12px;border-radius:10px;font-size:0.74rem;font-weight:900}
+.top-badge.silver{background:linear-gradient(135deg,#e0e8ec,#a8b4bd);color:#1c2a33}
+.top-badge.bronze{background:linear-gradient(135deg,#e9b48a,#c07a3f);color:#fff}
+#topAchievements{margin-top:16px}
+.award-dashboard{position:relative;overflow:hidden;padding:18px;border:1px solid rgba(46,158,79,.22);border-radius:20px;background:radial-gradient(circle at 100% 0,rgba(244,201,93,.22),transparent 30%),linear-gradient(145deg,#f3faef,#fffdf7 58%,#edf7ef);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.award-dashboard::before{content:"";position:absolute;left:0;bottom:-72px;width:180px;height:180px;border:1px solid rgba(46,158,79,.12);border-radius:50%;box-shadow:0 0 0 18px rgba(46,158,79,.035),0 0 0 38px rgba(46,158,79,.025)}
+.award-dashboard-head,.award-kpis,.award-categories,.absence-award,.award-dashboard-note{position:relative}
+.award-dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.award-dashboard-title{font-size:1rem;font-weight:900;color:var(--grass-dark)}
+.award-dashboard-subtitle{font-size:.72rem;font-weight:800;color:var(--muted);margin-top:3px}
+.award-week-chip{padding:6px 11px;border:1px solid rgba(217,165,42,.35);border-radius:999px;background:rgba(244,201,93,.18);color:#74520a;font-size:.7rem;font-weight:900;white-space:nowrap}
+.award-more-btn{display:block;margin:13px auto 0;padding:8px 16px;border:1px solid rgba(46,158,79,.3);border-radius:999px;background:rgba(46,158,79,.08);color:var(--grass-dark);font-family:inherit;font-size:.75rem;font-weight:900;cursor:pointer;transition:background .2s,transform .2s}
+.award-more-btn:hover{background:rgba(46,158,79,.15);transform:translateY(-1px)}
+.award-more-btn:focus-visible{outline:3px solid rgba(46,158,79,.35);outline-offset:2px}
+.award-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.award-kpi{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid rgba(255,255,255,.4);border-radius:16px;color:#fff;box-shadow:0 7px 16px rgba(13,63,34,.12)}
+.award-kpi.rank{background:linear-gradient(125deg,#174a31,#267447)}
+.award-kpi.score{background:linear-gradient(125deg,#765116,#bd8b23)}
+.award-kpi img{width:68px;height:68px;object-fit:cover;object-position:center 38%;border:2px solid rgba(255,255,255,.75);border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.award-kpi-copy{min-width:0;display:grid;gap:2px}
+.award-kpi-label{font-size:.68rem;font-weight:800;color:rgba(255,255,255,.86)}
+.award-kpi-value{font-size:1.28rem;font-weight:900;line-height:1.35}
+.award-kpi-name{font-size:.82rem;font-weight:900;overflow-wrap:anywhere}
+.award-kpi-detail{font-size:.66rem;font-weight:700;color:rgba(255,255,255,.8)}
+.award-kpi-mark{position:absolute;left:10px;top:8px;font-size:1.1rem;opacity:.82}
+.award-categories{margin-top:18px}
+.award-categories-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.award-categories-head h4{font-size:.88rem;font-weight:900;color:var(--grass-dark)}
+.award-categories-head span{font-size:.68rem;font-weight:800;color:var(--muted)}
+.award-category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));align-items:start;gap:9px}
+.award-category{min-width:0;padding:11px;border:1px solid rgba(20,80,45,.11);border-radius:14px;background:rgba(255,255,255,.78);box-shadow:0 4px 12px rgba(20,80,45,.045)}
+html[data-theme="dark"] .award-dashboard{background:radial-gradient(circle at 100% 0,rgba(244,201,93,.12),transparent 30%),linear-gradient(145deg,#193522,#152b1d 58%,#102519)}
+html[data-theme="dark"] .award-week-chip{color:#f3d87c}
+html[data-theme="dark"] .award-category{background:rgba(10,26,16,.58);border-color:rgba(142,222,91,.16)}
+.award-category-head{display:flex;align-items:center;gap:8px;min-width:0}
+.award-category-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#e1f4df,#f9e9b9);font-size:1.05rem}
+.award-category-title{min-width:0;flex:1;font-size:.73rem;font-weight:900;color:var(--ink);overflow-wrap:anywhere}
+.award-category-score{font-size:.92rem;font-weight:900;color:var(--grass-dark);white-space:nowrap}
+.award-category-unit{display:block;color:var(--muted);font-size:.6rem;font-weight:800}
+.award-leaders{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.award-leader{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 7px 3px 4px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.64rem;font-weight:800;color:var(--ink)}
+.award-leader img{width:26px;height:26px;flex:0 0 26px;object-fit:cover;border-radius:50%;border:1px solid rgba(46,158,79,.28)}
+.award-empty{margin-top:9px;color:var(--muted);font-size:.68rem;font-weight:800}
+.absence-award{display:flex;align-items:flex-start;gap:10px;margin-top:10px;padding:11px;border:1px dashed rgba(46,158,79,.32);border-radius:14px;background:rgba(46,158,79,.055)}
+.absence-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:rgba(46,158,79,.13);font-size:1rem}
+.absence-copy{min-width:0}
+.absence-copy b{display:block;color:var(--grass-dark);font-size:.73rem;font-weight:900}
+.award-dashboard-note{margin-top:10px;color:var(--muted);font-size:.65rem;font-weight:700;line-height:1.8}
+html[data-theme="dark"] .award-dashboard-note{color:var(--muted)}
+@media(max-width:600px){.top-list{grid-template-columns:1fr}.top-photo{aspect-ratio:1/1;min-height:0}}
+@media(max-width:600px){.award-dashboard{padding:13px}.award-kpis{grid-template-columns:1fr}.award-category-grid{grid-template-columns:1fr}.award-dashboard-head{align-items:flex-start}.award-kpi{grid-template-columns:58px minmax(0,1fr)}.award-kpi img{width:58px;height:58px}}
+.league-table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.85rem;background:var(--card);border-radius:12px;overflow:hidden}
+.league-table thead th{background:linear-gradient(180deg,#14502a,#0d3f22);color:#fff;padding:10px 8px;font-weight:900;font-size:0.78rem;text-align:center;position:sticky;top:0;z-index:2}
+.league-table tbody td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);font-weight:800}
+.league-table tbody tr:hover{background:rgba(244,201,93,0.08)}
+.league-table tbody tr.gold{background:linear-gradient(90deg,rgba(244,201,93,0.2),rgba(253,243,204,0.4))}
+.league-table tbody tr.silver{background:linear-gradient(90deg,rgba(195,206,213,0.15),rgba(238,242,244,0.3))}
+.league-table tbody tr.bronze{background:linear-gradient(90deg,rgba(217,148,85,0.15),rgba(248,230,210,0.3))}
+.league-table td.name-cell{text-align:right;padding-right:14px}
+.rk-badge{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:8px;background:#e8f7ea;color:#14502a;font-weight:900;font-size:0.78rem}
+.league-table tr.gold .rk-badge{background:linear-gradient(135deg,#f4c95d,#d9a52a);color:#3b2a00}
+.league-table tr.silver .rk-badge{background:linear-gradient(135deg,#d7dee3,#a8b4bd);color:#1c2a33}
+.league-table tr.bronze .rk-badge{background:linear-gradient(135deg,#e9b48a,#c07a3f);color:#fff}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:960px){.bottom-grid{grid-template-columns:1fr}}
+.mission-card,.challenge-card{position:relative;overflow:hidden;border-radius:18px;color:#fff;min-height:230px;display:flex;flex-direction:column;box-shadow:0 10px 24px rgba(13,63,34,0.25)}
+/* 🖼️ #MISSION-BG — url('images/mission-photo.jpg.png') */
+.mission-card .bg{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(13,63,34,0.55) 0%,rgba(13,63,34,0.9) 100%),url('images/mission-photo.jpg.png') center/cover no-repeat}
+/* 🖼️ #CHALLENGE-BG — url('images/challenge-photo.jpg.png') */
+.challenge-card .bg{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(30,16,64,0.6) 0%,rgba(30,16,64,0.92) 100%),url('images/challenge-photo.jpg.png') center/cover no-repeat}
+.mission-card .content-z,.challenge-card .content-z{position:relative;z-index:1;padding:16px;display:flex;flex-direction:column;flex:1}
+.mission-card h3,.challenge-card h3{font-size:0.92rem;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.mission-card ul{list-style:none;font-size:0.76rem;font-weight:700;line-height:1.9;margin-bottom:auto}
+.mission-card ul li::before{content:"✅ ";color:var(--lime)}
+.challenge-card p{font-size:0.76rem;font-weight:700;line-height:1.9;margin-bottom:auto;opacity:0.95}
+.mission-btn{margin-top:12px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#3b2a00;border:none;padding:10px 16px;border-radius:12px;font-family:inherit;font-weight:900;font-size:0.85rem;cursor:pointer;box-shadow:0 6px 14px rgba(217,165,42,0.4)}
+.challenge-btn{margin-top:12px;background:linear-gradient(135deg,#8e7cc3,#5e4a9a);color:#fff;border:none;padding:10px 16px;border-radius:12px;font-family:inherit;font-weight:900;font-size:0.85rem;cursor:pointer;box-shadow:0 6px 14px rgba(94,74,154,0.4)}
+.progress-card{background:linear-gradient(180deg,#fffdf7,#f5efe0);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:10px}
+html[data-theme="dark"] .progress-card{background:linear-gradient(180deg,#152b1d,#0f2318)}
+.progress-card h3{font-size:0.9rem;font-weight:900;color:var(--grass-dark);align-self:flex-start}
+.dashboard-card{align-items:stretch;gap:12px}
+.dashboard-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.dashboard-heading h3{margin:0}
+.dashboard-period{font-size:0.68rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.dashboard-week-select,.analysis-week-select{font:inherit;font-size:0.72rem;font-weight:800;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 8px}
+.dashboard-details{width:100%;padding:9px 12px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--grass),var(--grass-dark));color:#fff;font:inherit;font-size:0.76rem;font-weight:900;cursor:pointer}
+.dashboard-details:hover,.dashboard-details:focus-visible{filter:brightness(1.08);box-shadow:0 4px 12px rgba(20,80,45,0.2)}
+.dashboard-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dashboard-metric{min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,0.42)}
+html[data-theme="dark"] .dashboard-metric{background:rgba(10,26,16,0.4)}
+.dashboard-metric-label{font-size:0.68rem;font-weight:800;color:var(--muted);line-height:1.5}
+.dashboard-metric-value{font-size:1.05rem;font-weight:900;color:var(--grass-dark);line-height:1.5}
+html[data-theme="dark"] .dashboard-metric-value{color:var(--lime)}
+.dashboard-metric-detail{font-size:0.65rem;font-weight:700;color:var(--muted);line-height:1.6}
+.dashboard-section-title{font-size:0.76rem;font-weight:900;color:var(--ink);margin-top:2px}
+.dashboard-activities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dashboard-activity{min-width:0;padding:9px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,0.42)}
+html[data-theme="dark"] .dashboard-activity{background:rgba(10,26,16,0.4)}
+.dashboard-activity-heading{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:0.68rem;font-weight:800;line-height:1.5}
+.dashboard-activity-count{font-size:0.72rem;font-weight:900;color:var(--grass-dark);white-space:nowrap}
+html[data-theme="dark"] .dashboard-activity-count{color:var(--lime)}
+.dashboard-track{height:6px;overflow:hidden;border-radius:6px;background:rgba(46,158,79,0.15);margin:6px 0 4px}
+.dashboard-track span{height:100%;display:block;border-radius:inherit;background:linear-gradient(90deg,var(--grass-light),var(--grass));transition:width .4s ease}
+.dashboard-delta{font-size:0.62rem;font-weight:800;color:var(--muted);line-height:1.5}
+.donut{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 6px 16px rgba(46,158,79,0.2)}
+.donut::before{content:"";position:absolute;inset:14px;background:var(--cream);border-radius:50%}
+.donut-value{position:relative;font-size:1.5rem;font-weight:900;color:var(--grass-dark)}
+.progress-list{display:grid;gap:6px;font-size:0.76rem;font-weight:800;width:100%;list-style:none;margin-top:8px}
+.progress-list li{display:flex;align-items:center;gap:8px;padding:3px 0}
+.progress-list li.done{color:var(--grass-dark)}
+.progress-list li.todo{color:var(--muted);opacity:0.7}
+.progress-list li::before{content:"✓";color:var(--grass);font-weight:900;font-size:1rem;width:16px}
+.progress-list li.todo::before{content:"○";color:var(--muted)}
+.footer-strip{margin-top:18px;padding:14px;border-radius:14px;text-align:center;background:linear-gradient(90deg,rgba(20,80,42,0.9),rgba(13,63,34,0.9));color:#fff;font-weight:900;font-size:0.88rem;letter-spacing:0.3px;box-shadow:0 8px 20px rgba(13,63,34,0.2)}
+.footer-strip span{color:var(--gold)}
+.week-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;justify-content:center}
+.wt-btn{font-family:inherit;font-weight:900;font-size:0.82rem;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:12px}
+.wt-btn.active{background:linear-gradient(135deg,var(--grass),var(--grass-dark));color:#fff;border-color:var(--grass-dark)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.toolbar input,.toolbar select{font-family:inherit;font-size:0.88rem;padding:9px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+.toolbar input{flex:1;min-width:200px}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--grass-light)}
+.table-wrap{background:var(--card);border:2px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:auto;max-height:640px}
+.full-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1180px;font-size:0.85rem}
+.full-table thead th{position:sticky;top:0;z-index:2;padding:11px 8px;text-align:center;white-space:nowrap;background:linear-gradient(180deg,#e9f8ec,#dff2e4);color:#155c2e;font-weight:900;border-bottom:2px solid #c9e6d1;font-size:0.78rem}
+html[data-theme="dark"] .full-table thead th{background:linear-gradient(180deg,#1e3a28,#162e1e);color:#b8f0c8;border-bottom-color:#2d5a3a}
+.full-table tbody td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.full-table td.name-cell{text-align:right;padding-right:14px;font-weight:800}
+.full-table td.neg{color:#d24b3e;font-weight:800}
+.full-table tbody tr.rank-gold{background:rgba(255,207,63,0.12)}
+.full-table tbody tr.rank-silver{background:rgba(195,206,213,0.12)}
+.full-table tbody tr.rank-bronze{background:rgba(217,148,85,0.12)}
+.full-table tbody tr.rank-top{background:rgba(46,158,79,0.06)}
+.full-table tbody tr.rank-mid{background:rgba(63,169,224,0.06)}
+.full-table tbody tr.rank-low{background:rgba(226,114,91,0.06)}
+.delta{font-weight:900;font-size:0.8rem}.delta.up{color:#1c8a3a}.delta.down{color:#d24b3e}.delta.none{color:var(--muted)}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.analysis-grid{grid-template-columns:1fr}}
+.analysis-grid .panel.wide{grid-column:1/-1}
+@media(max-width:860px){.analysis-grid .panel.wide{grid-column:auto}}
+.analysis-page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.analysis-page-heading h2{font-size:1.15rem;font-weight:900;color:var(--grass-dark)}
+.analysis-week-select{font-size:0.82rem}
+.participation-legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;font-size:0.76rem;font-weight:800;color:var(--muted)}
+.participation-legend span{display:inline-flex;align-items:center;gap:6px}
+.participation-swatch{width:12px;height:12px;border-radius:4px;display:inline-block}
+.participation-swatch.current{background:#2e9e4f}.participation-swatch.previous{background:#3fa9e0}
+.participation-chart{display:grid;gap:12px}
+.participation-row{display:grid;grid-template-columns:minmax(105px,0.8fr) minmax(100px,1.5fr) 82px;align-items:center;gap:10px}
+.participation-label{font-size:0.78rem;font-weight:800;color:var(--ink)}
+.participation-bars{display:grid;gap:5px}
+.participation-track{height:9px;border-radius:99px;background:rgba(46,158,79,0.1);overflow:hidden}
+.participation-track span{height:100%;display:block;min-width:0;border-radius:inherit}
+.participation-track .current{background:linear-gradient(90deg,#8ede5b,#2e9e4f)}
+.participation-track .previous{background:linear-gradient(90deg,#9bd9f4,#3fa9e0)}
+.participation-counts{font-size:0.72rem;font-weight:900;color:var(--ink);text-align:left;white-space:nowrap}
+.weekly-trend{display:grid;gap:10px}
+.weekly-trend-row{display:grid;grid-template-columns:76px 1fr 68px;align-items:center;gap:10px;padding:6px 8px;border-radius:10px}
+.weekly-trend-row.active{background:rgba(244,201,93,0.16)}
+.weekly-trend-label,.weekly-trend-value{font-size:0.76rem;font-weight:900;color:var(--ink)}
+.weekly-trend-track{height:12px;border-radius:99px;background:rgba(46,158,79,0.1);overflow:hidden}
+.weekly-trend-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8ede5b,#2e9e4f)}
+.weekly-trend-row.active .weekly-trend-track span{background:linear-gradient(90deg,var(--gold),var(--gold-dark))}
+@media(max-width:600px){.analysis-page-heading{align-items:flex-start;flex-direction:column}.participation-row{grid-template-columns:1fr 78px;gap:4px 8px}.participation-label{grid-column:1/-1}.participation-counts{grid-column:2;grid-row:2}.participation-bars{grid-column:1;grid-row:2}.weekly-trend-row{grid-template-columns:66px 1fr 58px;gap:6px}}
+.donut-wrap{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.donut-inner{position:relative;width:190px;height:190px}
+.donut-inner svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut-center b{font-size:1.25rem;color:var(--grass-dark);font-weight:900}
+.donut-center small{font-size:0.65rem;color:var(--muted);font-weight:800}
+.legend{display:grid;gap:7px;flex:1;min-width:170px;list-style:none}
+.lg-item{display:flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:800;color:var(--ink)}
+.lg-item .dot{width:11px;height:11px;border-radius:4px;flex:0 0 auto}
+.lg-item .lp{margin-right:auto;color:var(--grass-dark);font-weight:900}
+.crow{display:grid;grid-template-columns:118px 1fr 62px;gap:10px;align-items:center;margin-bottom:11px}
+.crow .cl{font-size:0.78rem;font-weight:800;color:var(--ink)}
+.crow .ct{height:12px;border-radius:99px;background:rgba(46,158,79,0.1);overflow:hidden}
+.crow .ct>i{display:block;height:100%;background:linear-gradient(90deg,#8ede5b,#2e9e4f)}
+.crow .ct>i.zero{background:linear-gradient(90deg,#f2d68a,#e0a92e)}
+.crow .ct>i.chal{background:linear-gradient(90deg,#ffe07a,#e0a92e)}
+.crow .cv{font-size:0.78rem;font-weight:900;color:var(--grass-dark);text-align:left}
+.facts{display:grid;gap:8px;margin-top:16px}
+.fact{display:flex;gap:9px;align-items:flex-start;font-size:0.82rem;background:rgba(46,158,79,0.05);border:1px dashed var(--line);border-radius:14px;padding:9px 12px;color:var(--ink);font-weight:700}
+.fact.gold{background:rgba(244,201,93,0.12);border-color:#f0d68a;color:#7a5a00}
+html[data-theme="dark"] .fact.gold{color:#f0d68a}
+.race{display:grid;gap:12px}
+.rrow{display:grid;grid-template-columns:28px 1fr 96px;gap:10px;align-items:center}
+.rrank{width:28px;height:28px;border-radius:9px;background:rgba(46,158,79,0.12);color:var(--grass-dark);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:0.78rem}
+.rrank.g{background:linear-gradient(135deg,#ffe07a,#f5b400);color:#5a3d00}
+.rname{font-size:0.78rem;font-weight:800;margin-bottom:4px}
+.rtrack{height:16px;border-radius:99px;background:rgba(46,158,79,0.1);overflow:hidden}
+.rtrack>i{display:block;height:100%;background:linear-gradient(90deg,#8ede5b,#2e9e4f)}
+.rgap{font-size:0.7rem;font-weight:800;color:var(--muted);text-align:left;line-height:1.4}
+.rgap b{color:var(--grass-dark)}
+.compare-table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.84rem;min-width:500px}
+.compare-table th{padding:10px 8px;text-align:center;background:linear-gradient(180deg,#e9f8ec,#dff2e4);color:#155c2e;font-weight:900;border-bottom:2px solid #c9e6d1;font-size:0.78rem}
+html[data-theme="dark"] .compare-table th{background:linear-gradient(180deg,#1e3a28,#162e1e);color:#b8f0c8;border-bottom-color:#2d5a3a}
+.compare-table td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);font-weight:800}
+.compare-table td:first-child{text-align:right;color:var(--ink)}
+.compare-table .up{color:#1c8a3a}.compare-table .down{color:#d24b3e}
+.profile-select-box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.profile-select-box select{font-family:inherit;font-size:0.95rem;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);outline:none;width:100%;font-weight:800}
+.profile-select-box select:focus{border-color:var(--grass-light)}
+.profile-view{display:none}
+.profile-view.show{display:block}
+.pv-head{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px dashed var(--line);margin-bottom:14px}
+.pv-avatar{font-size:2.5rem;line-height:1;padding:10px;background:rgba(142,222,91,0.18);border-radius:20px}
+.pv-name{font-size:1.1rem;font-weight:900}
+.pv-meta{font-size:0.8rem;color:var(--muted);font-weight:700}
+.pv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.pv-stat{background:rgba(46,158,79,0.08);border-radius:14px;padding:10px;text-align:center}
+.pv-stat .l{font-size:0.68rem;color:var(--muted);font-weight:800}
+.pv-stat .v{font-size:1.1rem;font-weight:900;color:var(--grass-dark);margin-top:2px}
+.pv-cats{display:grid;gap:10px;margin-top:14px}
+.pv-cat{background:rgba(46,158,79,0.04);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pv-cat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.pv-cat-name{font-size:0.85rem;font-weight:900;color:var(--ink)}
+.pv-cat-val{font-size:0.85rem;font-weight:900;color:var(--grass-dark)}
+.pv-cat-bar{height:10px;border-radius:99px;background:rgba(46,158,79,0.12);overflow:hidden;margin-bottom:8px;position:relative}
+.pv-cat-bar>i{display:block;height:100%;background:linear-gradient(90deg,#8ede5b,#2e9e4f)}
+.pv-cat-bar>i.avg{background:linear-gradient(90deg,#7cc4ec,#3fa9e0);opacity:0.4;position:absolute;top:0;left:0;height:100%}
+.pv-cat-txt{font-size:0.78rem;font-weight:700;color:var(--ink);line-height:1.85;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.6)}
+html[data-theme="dark"] .pv-cat-txt{background:rgba(0,0,0,0.3)}
+.pv-cat-txt.good{border-right:3px solid #2e9e4f;background:rgba(46,158,79,0.08)}
+.pv-cat-txt.warn{border-right:3px solid #f4c95d;background:rgba(244,201,93,0.1)}
+.pv-cat-txt.bad{border-right:3px solid #d24b3e;background:rgba(210,75,62,0.08)}
+.pv-chart{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.pv-chart-title{font-size:0.9rem;font-weight:900;color:var(--grass-dark);margin-bottom:10px}
+.badges-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.bcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 13px;box-shadow:var(--shadow)}
+.bcard.top{border-color:#f2d267}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bname{display:flex;align-items:center;gap:7px;font-weight:900;font-size:0.85rem;min-width:0}
+.bname .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btotal{flex:0 0 auto;font-weight:900;font-size:0.78rem;color:var(--grass-dark);background:rgba(46,158,79,0.12);border-radius:999px;padding:2px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip-b{display:inline-flex;align-items:center;gap:4px;font-size:0.68rem;font-weight:800;background:rgba(46,158,79,0.08);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink)}
+.chip-b.chal{background:rgba(244,201,93,0.18);border-color:#f0c840;color:#7a5c00}
+.chip-b.empty{background:rgba(240,214,138,0.15);border-style:dashed;color:#8a7220}
+/* QUIZ */
+.quiz-modal{
+  position:fixed; inset:0; z-index:100; display:none;
+  justify-content:center; align-items:center; padding:10px;
+  background:rgba(8,36,20,0.85); backdrop-filter:blur(6px);
+  overflow-x: hidden; /* جلوگیری از اسکرول افقی در خود لایه */
+}
+.quiz-modal.open{display:flex}
+.quiz-box{
+  background:var(--card); border-radius:20px; width: 100%; 
+  max-width: 680px; 
+  /* این خط کلید حل مشکل است: عرض را دقیقاً به اندازه صفحه گوشی منهای حاشیه می‌کند */
+  max-width: calc(100vw - 20px); 
+  max-height: calc(100dvh - 20px); 
+  margin: auto; 
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,0.5); position:relative;
+  box-sizing: border-box;
+}
+.quiz-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:20px; /* کمی ارتفاع بیشتر برای دیده شدن عکس */
+  /* اضافه کردن تصویر با یک لایه گرادیان برای خوانایی متن */
+  background: linear-gradient(90deg, rgba(23,122,58,0.85) 0%, rgba(46,158,79,0.6) 100%), url('images/quiz-header-bg.png') center/cover no-repeat;
+  color:#fff;border-radius:24px 24px 0 0;position:sticky;top:0;z-index:3;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.quiz-head h3{text-shadow: 0 2px 4px rgba(0,0,0,0.5);} /* سایه برای خوانایی بهتر متن روی عکس */
+.quiz-head h3{margin:0;font-size:0.95rem;font-weight:900}
+.quiz-close{background:rgba(255,255,255,0.2);border:none;color:#fff;cursor:pointer;width:32px;height:32px;border-radius:50%;font-size:1.1rem;font-weight:900}
+.quiz-body{
+  padding:20px; overflow-y:auto; overflow-x: hidden; 
+  flex: 1; min-height: 0; 
+  -webkit-overflow-scrolling: touch;
+  word-wrap: break-word; /* شکستن کلمات طولانی */
+  overflow-wrap: break-word;
+}
+.score-live{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,rgba(255,207,63,0.15),rgba(255,207,63,0.05));border:2px solid #f0d68a;border-radius:14px;margin-bottom:14px;font-weight:900;flex-wrap:wrap}
+.score-live .sl-lbl{font-size:0.78rem;color:#7a5c00}
+.score-live .sl-val{font-size:1.05rem;color:var(--grass-dark)}
+.score-live .sl-marks{font-size:0.72rem;color:#b8860b}
+.quiz-welcome{
+  text-align:center;
+  padding: 30px 20px;
+  border-radius: 16px;
+  /* تصویر پس‌زمینه ملایم برای صفحه شروع */
+  background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,253,247,0.95) 100%), url('images/quiz-welcome-bg.png') center/cover no-repeat;
+  box-shadow: inset 0 0 20px rgba(46,158,79,0.1); /* یک سایه داخلی ملایم */
+  margin-top: 10px;
+}
+/* تنظیم رنگ متن‌ها برای حالت تاریک تا روی عکس جدید خوب دیده شوند */
+html[data-theme="dark"] .quiz-welcome {
+  background: linear-gradient(180deg, rgba(21,43,29,0.9) 0%, rgba(15,35,24,0.95) 100%), url('images/quiz-welcome-bg.png') center/cover no-repeat;
+}
+.challenge-sticker{width:128px;height:84px;position:relative;margin:0 auto 12px;animation:sticker-float 2.8s ease-in-out infinite;filter:drop-shadow(0 7px 8px rgba(13,63,34,.2))}
+.challenge-sticker img,.challenge-sticker video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:3px solid #fff;border-radius:22px}
+.challenge-sticker span{position:absolute;right:-8px;bottom:-8px;padding:3px 9px;border:2px solid #fff;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#3b2a00;font-size:.62rem;font-weight:900}
+@keyframes sticker-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.challenge-sticker{animation:none}}
+.quiz-welcome h4{margin:14px 0 8px;font-size:1.05rem;color:var(--grass-dark);font-weight:900}
+.quiz-welcome p{margin:0 0 16px;font-size:0.82rem;color:var(--muted);line-height:1.9;font-weight:700}
+.quiz-welcome input{width:100%;padding:12px 16px;font-family:inherit;font-size:0.9rem;border:2px solid var(--line);border-radius:14px;outline:none;text-align:center;background:var(--card);color:var(--ink)}
+.quiz-welcome input:focus{border-color:var(--grass-light)}
+.qw-start{display:block;width:100%;margin-top:14px;padding:12px 24px;font-family:inherit;font-weight:900;font-size:0.92rem;cursor:pointer;border:none;border-radius:14px;color:#fff;background:linear-gradient(135deg,#2e9e4f,#177a3a)}
+.qw-secondary{display:block;width:100%;margin-top:8px;padding:10px 24px;font-family:inherit;font-weight:800;font-size:0.82rem;cursor:pointer;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--card)}
+.quiz-progress{margin-bottom:18px}
+.qp-bar{height:8px;border-radius:99px;background:rgba(46,158,79,0.12);overflow:hidden;margin-bottom:8px}
+.qp-bar>i{display:block;height:100%;background:linear-gradient(90deg,#8ede5b,#2e9e4f);transition:width .4s}
+.qp-info{display:flex;justify-content:space-between;font-size:0.72rem;font-weight:900;color:var(--ink);gap:8px;flex-wrap:wrap}
+.stage-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:0.72rem;font-weight:900;margin-bottom:10px;background:#d6f0db;color:#14532c}
+.stage-badge.s2{background:#c7e4f5;color:#0e4a6a}.stage-badge.s3{background:#f5e6c2;color:#7a5c00}
+.stage-badge.s4{background:#f5d9c4;color:#7a3d00}.stage-badge.s5{background:#e8d4f0;color:#5a2e6a}
+html[data-theme="dark"] .stage-badge{background:#1e4a2c;color:#b8f0c8}
+html[data-theme="dark"] .stage-badge.s2{background:#1e3a4a;color:#b8d8f0}
+html[data-theme="dark"] .stage-badge.s3{background:#4a3e1e;color:#f0e0a0}
+html[data-theme="dark"] .stage-badge.s4{background:#4a2e1e;color:#f0c8a0}
+html[data-theme="dark"] .stage-badge.s5{background:#3a1e4a;color:#d8b8f0}
+.q-points{display:inline-block;background:linear-gradient(135deg,#ffe27a,#f4c95d);color:#5a3d00;padding:2px 10px;border-radius:999px;font-size:0.7rem;font-weight:900;margin-right:6px}
+.qtype{display:inline-block;font-size:0.68rem;font-weight:900;padding:2px 10px;border-radius:999px;margin-bottom:10px;background:#d6ecff;color:#0e4a6a}
+.qtype.tf{background:#fff2c4;color:#7a5c00}.qtype.fill{background:#d9f2e3;color:#0d3f22}
+.qtype.num{background:#e8d4f0;color:#5a2e6a}.qtype.match{background:#f5d9c4;color:#7a3d00}
+.qtype.order{background:#d6ecff;color:#0e4a6a}.qtype.scenario{background:#ffd9d9;color:#8a1e1e}
+.qtype.think{background:linear-gradient(135deg,#ffe27a,#f4c95d);color:#5a3d00}
+html[data-theme="dark"] .qtype{background:#1e3a4a;color:#b8d8f0}
+html[data-theme="dark"] .qtype.tf{background:#4a3e1e;color:#f0e0a0}
+html[data-theme="dark"] .qtype.fill{background:#1e4a2c;color:#b8f0c8}
+html[data-theme="dark"] .qtype.num{background:#3a1e4a;color:#d8b8f0}
+html[data-theme="dark"] .qtype.match{background:#4a2e1e;color:#f0c8a0}
+html[data-theme="dark"] .qtype.order{background:#1e3a4a;color:#b8d8f0}
+html[data-theme="dark"] .qtype.scenario{background:#4a1e1e;color:#f0b8b8}
+html[data-theme="dark"] .qtype.think{background:#4a3e1e;color:#f0e0a0}
+.quiz-question h4{font-size:0.95rem;color:var(--ink);font-weight:900;margin:0 0 12px;line-height:1.95}
+.q-book-reference{margin:0 0 12px;padding:8px 11px;border:1px solid rgba(46,158,79,.24);border-radius:10px;background:rgba(46,158,79,.07);color:var(--grass-dark);font-size:.73rem;font-weight:900}
+html[data-theme="dark"] .q-book-reference{color:#b8f0c8;background:rgba(46,158,79,.14)}
+.scenario-context{background:rgba(244,201,93,0.12);border-right:4px solid #f4c95d;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:0.82rem;font-weight:800;color:var(--ink);line-height:1.9}
+.think-context{background:linear-gradient(135deg,rgba(255,207,63,0.15),rgba(255,207,63,0.05));border-right:4px solid #ffcf3f;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:0.82rem;font-weight:800;color:var(--ink);line-height:1.9}
+.quiz-options{display:grid;gap:9px}
+.qopt{text-align:right;padding:12px 16px;font-family:inherit;font-size:0.85rem;font-weight:800;background:rgba(46,158,79,0.03);border:2px solid var(--line);border-radius:14px;color:var(--ink);cursor:pointer;transition:.15s}
+.qopt:hover:not(:disabled){border-color:var(--grass-light);background:rgba(142,222,91,0.08)}
+.qopt:disabled{cursor:default;opacity:.85}
+.qopt.correct{background:rgba(46,158,79,0.18);border-color:#2e9e4f;color:#0d3f22}
+html[data-theme="dark"] .qopt.correct{color:#b8f0c8}
+.qopt.wrong{background:rgba(210,75,62,0.12);border-color:#d24b3e;color:#7a1e1e}
+html[data-theme="dark"] .qopt.wrong{color:#f0b8b8}
+.fill-input{width:100%;padding:12px 16px;font-family:inherit;font-size:0.95rem;border:2px solid var(--line);border-radius:14px;outline:none;background:var(--card);color:var(--ink);text-align:center;font-weight:800}
+.fill-input:focus{border-color:var(--grass-light)}
+.fill-submit,.match-submit,.order-submit{display:block;width:100%;margin-top:12px;padding:11px 24px;font-family:inherit;font-weight:900;font-size:0.88rem;cursor:pointer;border:none;border-radius:14px;color:#fff;background:linear-gradient(135deg,#3fa9e0,#1c6a8a)}
+.match-wrap{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:14px;margin-top:12px}
+/* در گوشی‌ها دو ستون تبدیل به یک ستون می‌شود تا از صفحه بیرون نزند */
+@media(max-width: 500px) {
+  .match-wrap { grid-template-columns: 1fr; gap: 8px; }
+}
+.match-col{display:grid;gap:8px}
+.match-item{padding:10px 14px;font-family:inherit;font-size:0.82rem;font-weight:800;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);text-align:right}
+.match-item.selected{border-color:#2e9e4f;background:rgba(46,158,79,0.15)}
+.match-item.matched{background:rgba(46,158,79,0.18);border-color:#2e9e4f;cursor:default}
+.match-item:disabled{cursor:not-allowed;opacity:.6}
+.match-pair-badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#3fa9e0;color:#fff;font-size:0.68rem;font-weight:900;margin-left:6px}
+.order-wrap{display:grid;gap:8px;margin-top:12px}
+.order-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-radius:12px;font-size:0.82rem;font-weight:800;color:var(--ink)}
+.order-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(46,158,79,0.15);color:var(--grass-dark);font-size:0.72rem;font-weight:900;flex:0 0 auto}
+.order-txt{flex:1}.order-btns{display:flex;gap:4px}
+.order-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:900;color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:0.85rem}
+.order-btn:disabled{opacity:.3;cursor:not-allowed}
+.hint-row{margin-top:14px;display:flex;justify-content:center}
+.btn-hint{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;font-family:inherit;font-weight:800;font-size:0.8rem;cursor:pointer;border:2px dashed #f0c840;border-radius:999px;background:rgba(255,207,63,0.1);color:#7a5c00}
+.btn-hint:disabled{opacity:.55;cursor:not-allowed}
+.hint-box{margin-top:10px;padding:12px 16px;background:rgba(255,207,63,0.1);border:1px solid #f0d68a;border-radius:14px;color:#7a5c00;font-size:0.82rem;font-weight:800;line-height:1.85;display:none}
+html[data-theme="dark"] .hint-box{color:#f0d68a}
+.hint-box.show{display:block}
+.qnext{display:block;width:100%;margin-top:14px;padding:11px 24px;font-family:inherit;font-weight:900;font-size:0.88rem;cursor:pointer;border:none;border-radius:14px;color:#fff;background:linear-gradient(135deg,#3fa9e0,#1c6a8a)}
+.qfeedback{margin-top:14px;padding:12px 16px;border-radius:14px;font-weight:900;text-align:center;font-size:0.85rem}
+.qfeedback.ok{background:rgba(46,158,79,0.15);color:#1c5c2e;border:1px solid #8ede5b}
+html[data-theme="dark"] .qfeedback.ok{color:#b8f0c8}
+.qfeedback.no{background:rgba(210,75,62,0.12);color:#7a1e1e;border:1px solid #f5b4a8}
+html[data-theme="dark"] .qfeedback.no{color:#f0b8b8}
+.qfeedback .fb-total{display:block;font-size:0.72rem;color:var(--muted);margin-top:4px;font-weight:800}
+.quiz-stage-end{text-align:center;padding:16px 0}
+.qse-emoji{font-size:3.2rem;margin-bottom:8px}
+.quiz-stage-end h4{margin:6px 0;font-size:1.05rem;color:var(--grass-dark);font-weight:900}
+.qse-score{font-size:1.5rem;color:var(--grass-dark);font-weight:900;margin:8px 0}
+.quiz-stage-end p{margin:8px 0 16px;font-size:0.82rem;color:var(--muted);font-weight:700}
+.quiz-result{text-align:center;padding:10px 0}
+.qr-level{font-size:3.5rem;margin-bottom:6px}
+.qr-title{font-size:1.1rem;font-weight:900;color:var(--ink)}
+.qr-score{font-size:1.6rem;color:var(--grass-dark);font-weight:900;margin:8px 0 4px}
+.qr-marks{font-size:0.95rem;font-weight:900;color:#b8860b;margin-bottom:14px}
+.qr-details{display:grid;gap:5px;margin-bottom:16px;background:rgba(46,158,79,0.05);border-radius:14px;padding:10px 14px}
+.qse-row{display:flex;justify-content:space-between;font-size:0.8rem;font-weight:800;color:var(--ink)}
+.qse-row b{color:var(--grass-dark)}
+.case-brief{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(46,158,79,0.1),rgba(244,201,93,0.12));margin:8px 0 12px}
+.case-icon{width:54px;height:54px;flex:0 0 auto;display:grid;place-items:center;border-radius:16px;background:var(--card);font-size:1.8rem}
+.case-brief h4{font-size:.98rem;font-weight:900;color:var(--grass-dark);margin-bottom:3px}
+.case-brief p{font-size:.76rem;font-weight:700;color:var(--muted);line-height:1.75}
+.case-safety{padding:10px 12px;border-radius:12px;background:rgba(244,201,93,.13);border-right:4px solid var(--gold-dark);font-size:.74rem;font-weight:800;line-height:1.8;margin-bottom:14px}
+.case-progress{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.74rem;font-weight:900;color:var(--muted);margin:8px 0}
+.case-question{margin-top:14px}
+.case-question h4{font-size:.95rem;font-weight:900;line-height:1.9;margin:6px 0 12px}
+.case-options{display:grid;gap:9px}
+.case-feedback{margin-top:12px;padding:12px;border-radius:13px;font-size:.82rem;font-weight:800;line-height:1.85}
+.case-feedback.ok{background:rgba(46,158,79,.14);border:1px solid #8ede5b;color:#1c5c2e}
+.case-feedback.no{background:rgba(210,75,62,.1);border:1px solid #f5b4a8;color:#7a1e1e}
+html[data-theme="dark"] .case-feedback.ok{color:#b8f0c8}
+html[data-theme="dark"] .case-feedback.no{color:#f0b8b8}
+.confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
+.confetti i{position:absolute;width:10px;height:10px;top:-10px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+.motiv-strip{background:linear-gradient(90deg,rgba(244,201,93,0.18),rgba(142,222,91,0.08));border:1px dashed #f0c840;border-radius:14px;padding:10px 16px;margin:14px 0;text-align:center;font-weight:900;color:#7a5c00;font-size:0.85rem}
+html[data-theme="dark"] .motiv-strip{color:#f0d68a}
+/* Pre-study styles */
+.upload-area{border:3px dashed var(--grass-light);border-radius:20px;padding:40px 20px;text-align:center;background:rgba(142,222,91,0.05);margin-bottom:20px}
+.upload-icon{font-size:3rem;margin-bottom:10px}
+@media(max-width:600px){.hero{padding:16px}.stat-value{font-size:1.15rem}.content{padding:12px}.has-home-return .content{padding-bottom:92px}.nav-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.highlight-image{height:230px}.highlight-overlay{padding:12px 14px}.return-home{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;justify-content:center;padding:0;border-radius:50%}.return-home img{width:27px;height:27px}.return-home span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.quiz-head{padding:12px;gap:6px}.quiz-home{padding:5px 7px;font-size:.65rem}.quiz-home img{width:18px;height:18px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <div class="brand-title">لیگ ماشین‌های کشاورزی</div>
+      <div class="brand-sub">هفتهٔ ۷ • ۱۴۰۵/۰۹/۱۴</div>
+    </div>
+    <nav class="nav-grid" aria-label="ناوبری اصلی">
+      <button class="nav-item active" data-view="home" aria-label="صفحه اصلی" title="صفحه اصلی" onclick="showView('home',this)"><img class="nav-icon" src="images/nav-home.jpg" alt="" aria-hidden="true"><span class="nav-label">صفحه اصلی</span></button>
+      <button class="nav-item" data-view="table" aria-label="جدول لیگ" title="جدول لیگ" onclick="showView('table',this)"><img class="nav-icon" src="images/nav-league-table.jpg" alt="" aria-hidden="true"><span class="nav-label">جدول لیگ</span></button>
+      <button class="nav-item" data-view="prestudy" aria-label="پیش‌مطالعه" title="پیش‌مطالعه" onclick="showView('prestudy',this)"><img class="nav-icon" src="images/nav-prestudy.jpg" alt="" aria-hidden="true"><span class="nav-label">پیش‌مطالعه</span></button>
+      <button class="nav-item" data-view="analysis" aria-label="تحلیل آماری" title="تحلیل آماری" onclick="showView('analysis',this)"><img class="nav-icon" src="images/nav-analysis.jpg" alt="" aria-hidden="true"><span class="nav-label">تحلیل آماری</span></button>
+      <button class="nav-item" data-view="profile" aria-label="کارنامه" title="کارنامه" onclick="showView('profile',this)"><img class="nav-icon" src="images/nav-report-card.jpg" alt="" aria-hidden="true"><span class="nav-label">کارنامه</span></button>
+      <button class="nav-item" aria-label="چالش هفته" title="چالش هفته" onclick="openQuiz()"><img class="nav-icon" src="images/nav-weekly-challenge.jpg" alt="" aria-hidden="true"><span class="nav-label">چالش هفته</span><span class="nav-badge">۱</span></button>
+      <a class="nav-item" href="adventure/index.html" aria-label="ماجراجویی مسیر برکت" title="ماجراجویی مسیر برکت"><img class="nav-icon" src="images/nav-adventure.jpg" alt="" aria-hidden="true"><span class="nav-label">ماجراجویی مسیر برکت</span></a>
+      <button class="nav-item" data-view="badges" aria-label="نشان‌ها" title="نشان‌ها" onclick="showView('badges',this)"><img class="nav-icon" src="images/nav-badges.jpg" alt="" aria-hidden="true"><span class="nav-label">نشان‌ها</span></button>
+      <button class="nav-item" aria-label="حالت تاریک" title="حالت تاریک" onclick="toggleTheme()"><img class="nav-icon" src="images/nav-dark-mode.jpg" alt="" aria-hidden="true"><span class="nav-label" id="themeLabel">حالت تاریک</span></button>
+      <button class="nav-item" id="soundToggle" aria-label="صدای کلیک: روشن" title="صدای کلیک" onclick="toggleClickSound()"><img class="nav-icon" src="images/nav-sound.jpg" alt="" aria-hidden="true"><span class="nav-label" id="soundLabel">صدای کلیک: روشن</span></button>
+      <button class="nav-item" aria-label="راهنما" title="راهنما" onclick="showGuide()"><img class="nav-icon" src="images/nav-help.jpg" alt="" aria-hidden="true"><span class="nav-label">راهنما</span></button>
+      <button class="nav-item" aria-label="بازگشت به صفحه اصلی" title="بازگشت به صفحه اصلی" onclick="returnHome()"><img class="nav-icon" src="images/nav-home.jpg" alt="" aria-hidden="true"><span class="nav-label">بازگشت به صفحه اصلی</span></button>
+    </nav>
+    <div class="sidebar-footer">🌾 موفقیت در گرو تلاش شماست<br>🌱 با یادگیری، گام به سوی کشاورزی هوشمند برداریم</div>
+  </aside>
+
+  <main class="content">
+    <div class="view active" id="view-home">
+      <header class="hero">
+        <div class="hero-inner">
+          <h1>لیگ هنرجویان ماشین‌های کشاورزی</h1>
+          <p class="sub">دانش، مهارت، پیشرفت 🌾</p>
+        </div>
+      </header>
+      <div class="motiv-strip">🌅 با دانش امروز، کشاورزی فردا را می‌سازیم! <span>🌱 هر هفته فرصتی تازه برای پیشرفت است.</span></div>
+      <section class="stat-grid" id="statGrid"></section>
+      <section class="week-highlights panel" aria-label="خبرها و تصاویر ویژهٔ هفته">
+        <h2 class="panel-title">📰 خبرها و تصاویر ویژهٔ هفته</h2>
+        <div class="highlight-carousel" id="highlightCarousel" aria-live="off">
+          <article class="highlight-slide active" role="group" aria-roledescription="اسلاید" aria-label="۱ از ۳">
+            <div class="highlight-image">
+              <img src="images/mission-photo.jpg.png" alt="تصویر مأموریت هفتگی تعمیر پمپ سم‌پاش">
+              <div class="highlight-overlay"><p class="highlight-kicker">خبر ویژهٔ هفته</p><h3>تعمیرکار پمپ سم‌پاش</h3></div>
+            </div>
+            <p class="highlight-caption">مرور مأموریت این هفته: عیب‌یابی پمپ‌های دیافراگمی و تعویض شیرهای یک‌طرفه.</p>
+          </article>
+          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۲ از ۳" aria-hidden="true">
+            <div class="highlight-image">
+              <img src="images/challenge-photo.jpg.png" alt="تصویر چالش سم‌پاشی مکانیزه">
+              <div class="highlight-overlay"><p class="highlight-kicker">چالش هفتهٔ هفتم</p><h3>کاربرد و تعمیر ماشین‌های داشت زراعی و باغی</h3></div>
+            </div>
+            <p class="highlight-caption">۳۰ پرسش متنوع و مفهومی از صفحات ۴۳ تا ۶۳ کتاب؛ راهنمای هر سؤال مسیر مطالعه در کتاب را نشان می‌دهد.</p>
+          </article>
+          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۳ از ۳" aria-hidden="true">
+            <div class="highlight-image">
+              <img src="images/bg-hero.jpg.png" alt="تصویر ویژهٔ لیگ ماشین‌های کشاورزی">
+              <div class="highlight-overlay"><p class="highlight-kicker">گزارش تصویری</p><h3>دانش، مهارت، پیشرفت</h3></div>
+            </div>
+            <p class="highlight-caption">تصویرها و خبرهای مهم هفته را با جایگزین‌کردن فایل تصویر و متن همین اسلاید ثبت کنید.</p>
+          </article>
+        </div>
+        <div class="highlight-controls" aria-label="کنترل اسلایدها">
+          <button class="highlight-control" type="button" aria-label="اسلاید قبلی" onclick="showHighlight(currentHighlight-1)">›</button>
+          <div class="highlight-dots">
+            <button class="highlight-dot active" type="button" aria-label="نمایش اسلاید ۱" aria-current="true" onclick="showHighlight(0)"></button>
+            <button class="highlight-dot" type="button" aria-label="نمایش اسلاید ۲" onclick="showHighlight(1)"></button>
+            <button class="highlight-dot" type="button" aria-label="نمایش اسلاید ۳" onclick="showHighlight(2)"></button>
+          </div>
+          <button class="highlight-control" type="button" aria-label="اسلاید بعدی" onclick="showHighlight(currentHighlight+1)">‹</button>
+        </div>
+      </section>
+      <section class="panel">
+          <h3 class="panel-title">⭐ برترین‌های هفتهٔ ۷</h3>
+          <div class="top-list" id="topList"></div>
+          <div id="topAchievements"></div>
+      </section>
+      <section class="main-grid">
+        <div class="panel">
+          <h3 class="panel-title">🏆 جدول لیگ — ۵ نفر اول</h3>
+          <table class="league-table">
+            <thead><tr><th>رتبه</th><th>نام هنرجو</th><th>امتیاز</th></tr></thead>
+            <tbody id="miniTable"></tbody>
+          </table>
+          <div style="text-align:center;margin-top:12px">
+            <button class="mission-btn" onclick="showView('table',document.querySelector('[data-view=table]'))">مشاهدهٔ جدول کامل ←</button>
+          </div>
+        </div>
+        <div class="progress-card dashboard-card" id="progressCard"></div>
+      </section>
+      <section class="bottom-grid">
+        <div class="mission-card">
+          <div class="bg"></div>
+          <div class="content-z">
+            <h3>🎯 ماموریت هفته: تعمیرکار پمپ سم‌پاش</h3>
+            <ul>
+              <li>عیب‌یابی پمپ‌های دیافراگمی</li>
+              <li>تعویض شیرهای یک‌طرفه</li>
+              <li>رعایت ایمنی</li>
+            </ul>
+            <button class="mission-btn" onclick="showView('table',document.querySelector('[data-view=table]'))">مشاهدهٔ نتایج ▶</button>
+          </div>
+        </div>
+        <div class="challenge-card">
+          <div class="bg"></div>
+          <div class="content-z">
+            <h3>💡 چالش هفته: کاربرد و تعمیر ماشین‌های داشت زراعی و باغی</h3>
+            <p>۳۰ سؤال از صفحات ۴۳ تا ۶۳ • حداکثر ۱۲۰ امتیاز (معادل ۴ نمره) • امتیاز متناسب با سختی ۲ تا ۶</p>
+            <button class="challenge-btn" onclick="openQuiz()">🎮 شروع چالش</button>
+            <button class="challenge-btn" style="margin-top:8px;background:linear-gradient(135deg,#d9a52a,#a96b12)" onclick="openRepairCase()">🧩 پروندهٔ تعمیرگاه</button>
+          </div>
+        </div>
+        <div class="progress-card" style="justify-content:center;text-align:center">
+          <div style="font-size:2.5rem">🌾</div>
+          <h3 style="align-self:center;color:var(--grass-dark);font-size:0.95rem">به تلاش خود ادامه دهید!</h3>
+          <p style="font-size:0.82rem;font-weight:800;color:var(--muted);line-height:1.9">هر روز یک قدم به جلو،<br>یک روز بهترین می‌شوی.</p>
+        </div>
+      </section>
+      <div class="footer-strip">🌱 با یادگیری، گام به سوی کشاورزی هوشمند برداریم <span>🌾</span></div>
+    </div>
+
+    <div class="view" id="view-table">
+      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">📊 جدول کامل لیگ — آرشیو هفته‌ها</h2>
+      <div class="motiv-strip">🏆 «مهم‌ترین رقیب تو، خودتِ هفتهٔ قبلیه!»</div>
+      <div class="week-tabs" id="weekTabs"></div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="🔍 جست‌وجوی نام هنرجو…" />
+        <select id="sortSelect">
+          <option value="total">مرتب‌سازی: امتیاز نهایی</option>
+          <option value="rankChange">تغییر رتبه</option>
+          <option value="scoreChange">رشد امتیاز</option>
+          <option value="classActivity">فعالیت کلاسی</option>
+          <option value="challenge">چالش هفته</option>
+          <option value="preStudy">پیش‌مطالعه</option>
+          <option value="discipline">انضباط</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="full-table"><thead id="fullThead"></thead><tbody id="fullTbody"></tbody></table>
+      </div>
+    </div>
+
+    <div class="view" id="view-prestudy">
+      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">📚 راهنمای مطالعهٔ چالش هفتهٔ ۷</h2>
+      
+      <div class="panel" style="margin-bottom:20px; background: linear-gradient(135deg, rgba(46,158,79,0.1), rgba(244,201,93,0.1)); border-color: var(--grass-light);">
+        <div style="text-align:center; padding: 20px;">
+          <div style="font-size:3rem; margin-bottom:10px;">🎯</div>
+          <h3 style="font-size:1.2rem; font-weight:900; color:var(--grass-dark); margin-bottom:10px;">مسیر مطالعه در کتاب</h3>
+          <p style="font-size:1rem; font-weight:800; color:var(--ink); line-height:2;">
+            پودمان دوم، صفحات ۴۳ تا ۶۳<br>
+            <span style="color:var(--gold-dark);">(انتخاب و کالیبراسیون سم‌پاش؛ راه‌اندازی و تعمیر پمپ)</span>
+          </p>
+        </div>
+        
+        <div style="background:var(--card); border-radius:14px; padding:16px; margin-top:10px;">
+          <h4 style="font-weight:900; color:var(--ink); margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+            <span>📌</span> نکات کلیدی که باید به آن‌ها توجه کنی:
+          </h4>
+          <ul style="list-style:none; font-size:0.88rem; font-weight:700; line-height:2.2; color:var(--ink);">
+            <li>🚜 صفحات ۴۳ تا ۵۲: انتخاب سم‌پاش متناسب با محصول، زمین، هدف و شرایط کار</li>
+            <li>📏 صفحات ۵۳ تا ۵۹: حجم محلول، کالیبراسیون و سرویس و نگهداری سم‌پاش</li>
+            <li>🔧 صفحات ۶۰ تا ۶۳: راه‌اندازی، عیب‌یابی اولیه و تعویض دیافراگم و سوپاپ‌ها</li>
+            <li>🛡️ هنگام پاسخ‌گویی به نکات ایمنی، ترتیب کار و علت هر اقدام را از متن و شکل‌های کتاب پیدا کن.</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:16px; text-align:center; font-size:0.85rem; font-weight:800; color:var(--muted);">
+          💡 <span style="color:var(--grass-dark);">برای هر پرسش، به صفحهٔ پیشنهادی همان سؤال برگرد و دلیل انتخابت را از متن یا شکل کتاب پیدا کن.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-analysis">
+      <div class="analysis-page-heading">
+        <h2 id="analysisTitle">📈 تحلیل آماری</h2>
+        <select class="analysis-week-select" id="analysisWeekSelect" aria-label="انتخاب هفته برای تحلیل" onchange="switchWeek(Number(this.value))"></select>
+      </div>
+      <div class="analysis-grid">
+        <div class="panel">
+          <h3 class="panel-title">🍩 ترکیب امتیازات کلاس</h3>
+          <div class="donut-wrap">
+            <div class="donut-inner"><svg id="donutSvg" viewBox="0 0 120 120"></svg><div class="donut-center"><b id="donutTotal"></b><small>امتیاز کل</small></div></div>
+            <ul class="legend" id="donutLegend"></ul>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">📊 میانگین هر بخش</h3>
+          <div id="catChart"></div>
+          <div class="facts" id="facts"></div>
+        </div>
+        <div class="panel wide">
+          <h3 class="panel-title">👥 مشارکت در آیتم‌های هفته</h3>
+          <div class="participation-legend" id="participationLegend">
+            <span><i class="participation-swatch current"></i>هفتهٔ انتخاب‌شده</span>
+            <span><i class="participation-swatch previous"></i>هفتهٔ قبل</span>
+          </div>
+          <div class="participation-chart" id="participationChart"></div>
+        </div>
+        <div class="panel wide">
+          <h3 class="panel-title">📈 روند میانگین امتیاز در هفته‌ها</h3>
+          <div class="weekly-trend" id="weeklyTrendChart"></div>
+        </div>
+        <div class="panel wide">
+          <h3 class="panel-title">🏁 مسابقهٔ صدرنشین‌ها</h3>
+          <div class="race" id="race"></div>
+        </div>
+        <div class="panel wide">
+          <h3 class="panel-title" id="compareTitle">🔍 مقایسه با هفتهٔ قبل</h3>
+          <div style="overflow:auto"><table class="compare-table"><thead><tr><th>شاخص</th><th id="comparePrevHeading">هفتهٔ قبل</th><th id="compareCurrentHeading">هفتهٔ جاری</th><th>تغییر</th></tr></thead><tbody id="compareBody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-profile">
+      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">👤 کارنامهٔ شخصی + تحلیل</h2>
+      <div class="profile-select-box">
+        <select id="profileSelect" onchange="showProfile(this.value)">
+          <option value="">— نامت را انتخاب کن —</option>
+        </select>
+      </div>
+      <div class="profile-view" id="profileView"></div>
+    </div>
+
+    <div class="view" id="view-badges">
+      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">🎖️ دیوار نشان‌ها — هفتهٔ ۷</h2>
+      <div class="motiv-strip">💡 «خلاقیت هنوز صفره! اولین نفر باش که این ستون رو تکون می‌ده.»</div>
+      <div class="badges-wall" id="badgesWall"></div>
+    </div>
+  </main>
+</div>
+
+<button class="return-home" id="returnHomeButton" type="button" aria-label="بازگشت به صفحه اصلی" title="بازگشت به صفحه اصلی" onclick="returnHome()" hidden><img src="images/nav-home.jpg" alt="" aria-hidden="true"><span>صفحه اصلی</span></button>
+<div class="quiz-modal" id="quizModal"><div class="quiz-box"><div class="quiz-head"><h3>🔥 چالش هفته — ص ۴۳ تا ۶۳</h3><div class="quiz-head-actions"><button class="quiz-home" type="button" onclick="returnHome()"><img src="images/nav-home.jpg" alt="" aria-hidden="true"><span>صفحه اصلی</span></button><button class="quiz-close" type="button" aria-label="بستن چالش" onclick="closeQuiz()">✕</button></div></div><div class="quiz-body" id="quizBody"></div></div></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+const WEEKS_DATA = [
+  { weekNo:1, date:"۱۴۰۵/۰۷/۲۵", hasChallenge:false, students:[
+    {name:"عماد زویدات",attendance:2,absence:null,classActivity:4,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"احمد دواری",attendance:2,absence:null,classActivity:1,science:0.5,creativity:null,challenge:null,service:1,discipline:1,preStudy:0},
+    {name:"حسن بنی مالک",attendance:2,absence:null,classActivity:2,science:null,creativity:null,challenge:null,service:0.25,discipline:1,preStudy:0},
+    {name:"احسان زویدات",attendance:2,absence:null,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"علی نادر سعیدی",attendance:2,absence:null,classActivity:1,science:1,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"مهدی خلفی",attendance:2,absence:null,classActivity:1.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"علیرضا مجدمی",attendance:2,absence:null,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:1.5,preStudy:0},
+    {name:"احمد هاشمی",attendance:2,absence:null,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"محمد هاشمی",attendance:2,absence:null,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"سید عبدالعزیز موسوی",attendance:2,absence:null,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"عزیز هاشمی خیط",attendance:2,absence:null,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"مجتبی هاشمی",attendance:2,absence:null,classActivity:0.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"ناجی هاشمی",attendance:2,absence:null,classActivity:0.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"محمدعلی هاشمی",attendance:2,absence:null,classActivity:0.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"خالد متقیان هاشمی",attendance:2,absence:null,classActivity:0.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"حسن یزدانی هاشمی",attendance:2,absence:null,classActivity:0.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"توفیق زویداوی",attendance:2,absence:null,classActivity:0.5,science:null,creativity:null,challenge:null,service:null,discipline:0.5,preStudy:0},
+    {name:"دانیال هاشمی",attendance:1,absence:-1,classActivity:1.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"مهدی عیدان",attendance:1,absence:-1,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"علی هاشمی",attendance:1,absence:-1,classActivity:0.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"علیرضا هاشمی",attendance:1,absence:-1,classActivity:0.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"کرار زویدات",attendance:1,absence:-1,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"الیاس کرمی",attendance:1,absence:-1,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"کاظم عیدان",attendance:1,absence:-1,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:0.5,preStudy:0},
+    {name:"مهدی تحقیق زاده",attendance:0,absence:-2,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:0,preStudy:0}
+  ]},
+  { weekNo:2, date:"۱۴۰۵/۰۸/۰۲", hasChallenge:false, students:[
+    {name:"عماد زویدات",attendance:3,absence:null,classActivity:5.5,science:null,creativity:null,challenge:null,service:null,discipline:1.75,preStudy:0},
+    {name:"حسن بنی مالک",attendance:3,absence:null,classActivity:4,science:null,creativity:null,challenge:null,service:0.25,discipline:2,preStudy:0},
+    {name:"احمد دواری",attendance:3,absence:null,classActivity:2,science:0.5,creativity:null,challenge:null,service:1.5,discipline:2,preStudy:0},
+    {name:"احسان زویدات",attendance:3,absence:null,classActivity:3,science:1,creativity:null,challenge:null,service:null,discipline:1.75,preStudy:0},
+    {name:"علیرضا مجدمی",attendance:3,absence:null,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:3,preStudy:0},
+    {name:"علی نادر سعیدی",attendance:3,absence:null,classActivity:1.5,science:1,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"مهدی خلفی",attendance:3,absence:null,classActivity:2.5,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"احمد هاشمی",attendance:3,absence:null,classActivity:1.75,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"سید عبدالعزیز موسوی",attendance:3,absence:null,classActivity:1.75,science:null,creativity:null,challenge:null,service:null,discipline:1.75,preStudy:0},
+    {name:"عزیز هاشمی خیط",attendance:3,absence:null,classActivity:1.5,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"خالد متقیان هاشمی",attendance:3,absence:null,classActivity:1.5,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"توفیق زویداوی",attendance:3,absence:null,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:1.5,preStudy:0},
+    {name:"محمد هاشمی",attendance:3,absence:null,classActivity:1.25,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"مجتبی هاشمی",attendance:3,absence:null,classActivity:1.5,science:null,creativity:null,challenge:null,service:null,discipline:1.75,preStudy:0},
+    {name:"ناجی هاشمی",attendance:3,absence:null,classActivity:1.25,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"محمدعلی هاشمی",attendance:3,absence:null,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"حسن یزدانی هاشمی",attendance:3,absence:null,classActivity:0.75,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"دانیال هاشمی",attendance:2,absence:-1,classActivity:2.5,science:null,creativity:null,challenge:null,service:null,discipline:1.75,preStudy:0},
+    {name:"علی هاشمی",attendance:2,absence:-1,classActivity:0.75,science:null,creativity:null,challenge:null,service:null,discipline:1.5,preStudy:0},
+    {name:"کرار زویدات",attendance:2,absence:-1,classActivity:0.25,science:null,creativity:null,challenge:null,service:null,discipline:1.75,preStudy:0},
+    {name:"کاظم عیدان",attendance:2,absence:-1,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1.5,preStudy:0},
+    {name:"مهدی عیدان",attendance:1,absence:-2,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"علیرضا هاشمی",attendance:1,absence:-2,classActivity:0.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"الیاس کرمی",attendance:1,absence:-2,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"مهدی تحقیق زاده",attendance:1,absence:-2,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0}
+  ]},
+  { weekNo:3, date:"۱۴۰۵/۰۸/۰۹", hasChallenge:true, students:[
+    {name:"عماد زویدات",attendance:4,absence:null,classActivity:7.5,science:null,creativity:null,challenge:3.3,service:null,discipline:2.75,preStudy:0},
+    {name:"حسن بنی مالک",attendance:4,absence:null,classActivity:6,science:null,creativity:null,challenge:3.8,service:0.25,discipline:3,preStudy:0},
+    {name:"خالد متقیان هاشمی",attendance:4,absence:null,classActivity:4.5,science:null,creativity:null,challenge:3.4,service:0.25,discipline:3,preStudy:0},
+    {name:"علی نادر سعیدی",attendance:4,absence:null,classActivity:2.5,science:2,creativity:null,challenge:3.4,service:null,discipline:3,preStudy:0},
+    {name:"مهدی خلفی",attendance:4,absence:null,classActivity:3.5,science:null,creativity:null,challenge:4,service:null,discipline:3,preStudy:0},
+    {name:"عزیز هاشمی خیط",attendance:4,absence:null,classActivity:2.5,science:null,creativity:null,challenge:4,service:0.25,discipline:3,preStudy:0},
+    {name:"احمد هاشمی",attendance:4,absence:null,classActivity:2.5,science:null,creativity:null,challenge:3.9,service:0.25,discipline:3,preStudy:0},
+    {name:"احمد دواری",attendance:4,absence:null,classActivity:2,science:0.5,creativity:null,challenge:2.2,service:1.5,discipline:3,preStudy:0},
+    {name:"احسان زویدات",attendance:3,absence:-1,classActivity:3,science:1,creativity:null,challenge:3.2,service:null,discipline:1.75,preStudy:0},
+    {name:"محمدعلی هاشمی",attendance:4,absence:null,classActivity:2,science:null,creativity:null,challenge:2.6,service:null,discipline:2,preStudy:0},
+    {name:"علیرضا مجدمی",attendance:3,absence:-1,classActivity:2,science:null,creativity:null,challenge:3.4,service:null,discipline:3,preStudy:0},
+    {name:"سید عبدالعزیز موسوی",attendance:3,absence:-1,classActivity:1.75,science:null,creativity:null,challenge:4,service:null,discipline:1.75,preStudy:0},
+    {name:"مجتبی هاشمی",attendance:3,absence:-1,classActivity:1.5,science:null,creativity:null,challenge:3.8,service:null,discipline:1.75,preStudy:0},
+    {name:"حسن یزدانی هاشمی",attendance:4,absence:null,classActivity:2.5,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"دانیال هاشمی",attendance:3,absence:-1,classActivity:4,science:null,creativity:null,challenge:null,service:null,discipline:1.75,preStudy:0},
+    {name:"ناجی هاشمی",attendance:3,absence:-1,classActivity:1.25,science:null,creativity:null,challenge:2.4,service:null,discipline:2,preStudy:0},
+    {name:"علی هاشمی",attendance:3,absence:-1,classActivity:1.5,science:null,creativity:null,challenge:1.9,service:0.25,discipline:1.5,preStudy:0},
+    {name:"توفیق زویداوی",attendance:3,absence:-1,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:1.5,preStudy:0},
+    {name:"کرار زویدات",attendance:2,absence:-2,classActivity:0.25,science:null,creativity:null,challenge:3.4,service:null,discipline:1.75,preStudy:0},
+    {name:"محمد هاشمی",attendance:3,absence:-1,classActivity:1.25,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"کاظم عیدان",attendance:2,absence:-2,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1.5,preStudy:0},
+    {name:"علیرضا هاشمی",attendance:1,absence:-2,classActivity:0.5,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"مهدی عیدان",attendance:1,absence:-3,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"الیاس کرمی",attendance:1,absence:-3,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"مهدی تحقیق زاده",attendance:1,absence:-3,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0}
+  ]},
+  { weekNo:4, date:"۱۴۰۵/۰۸/۱۶", hasChallenge:true, students:[
+    {name:"حسن بنی مالک",attendance:5,absence:null,classActivity:7,science:1,creativity:null,challenge:7.05,service:0.25,discipline:4,preStudy:0},
+    {name:"عماد زویدات",attendance:5,absence:null,classActivity:7.5,science:0.5,creativity:null,challenge:6.75,service:null,discipline:4,preStudy:0},
+    {name:"خالد متقیان هاشمی",attendance:5,absence:null,classActivity:6,science:null,creativity:null,challenge:7.4,service:0.25,discipline:4,preStudy:0},
+    {name:"احمد هاشمی",attendance:5,absence:null,classActivity:3,science:1,creativity:null,challenge:7.9,service:0.25,discipline:4,preStudy:0},
+    {name:"عزیز هاشمی خیط",attendance:5,absence:null,classActivity:3,science:1,creativity:null,challenge:7.7,service:0.25,discipline:4,preStudy:0},
+    {name:"علی نادر سعیدی",attendance:5,absence:null,classActivity:3.5,science:3,creativity:null,challenge:5.25,service:null,discipline:4,preStudy:0},
+    {name:"احسان زویدات",attendance:4,absence:-1,classActivity:3,science:1,creativity:null,challenge:6.45,service:null,discipline:2.75,preStudy:0},
+    {name:"علیرضا مجدمی",attendance:4,absence:-1,classActivity:2,science:null,creativity:null,challenge:7.2,service:null,discipline:4,preStudy:0},
+    {name:"احمد دواری",attendance:5,absence:null,classActivity:2,science:0.5,creativity:null,challenge:2.2,service:1.5,discipline:4,preStudy:0},
+    {name:"مهدی خلفی",attendance:4,absence:-1,classActivity:3.5,science:null,creativity:null,challenge:4,service:null,discipline:3,preStudy:0},
+    {name:"علی هاشمی",attendance:4,absence:-1,classActivity:2,science:1,creativity:null,challenge:4.2,service:0.25,discipline:3,preStudy:0},
+    {name:"محمدعلی هاشمی",attendance:5,absence:null,classActivity:2,science:null,creativity:null,challenge:2.6,service:null,discipline:3,preStudy:0},
+    {name:"کرار زویدات",attendance:3,absence:-2,classActivity:1,science:null,creativity:null,challenge:7.2,service:null,discipline:2.5,preStudy:0},
+    {name:"دانیال هاشمی",attendance:4,absence:-1,classActivity:5,science:null,creativity:null,challenge:null,service:null,discipline:2.75,preStudy:0},
+    {name:"حسن یزدانی هاشمی",attendance:5,absence:null,classActivity:2.5,science:null,creativity:null,challenge:null,service:null,discipline:3,preStudy:0},
+    {name:"مجتبی هاشمی",attendance:4,absence:-1,classActivity:1.5,science:null,creativity:null,challenge:3.8,service:null,discipline:1.75,preStudy:0},
+    {name:"سید عبدالعزیز موسوی",attendance:3,absence:-2,classActivity:1.75,science:null,creativity:null,challenge:4,service:null,discipline:1.75,preStudy:0},
+    {name:"ناجی هاشمی",attendance:3,absence:-2,classActivity:1.25,science:null,creativity:null,challenge:2.4,service:null,discipline:2,preStudy:0},
+    {name:"علیرضا هاشمی",attendance:2,absence:-2,classActivity:0.5,science:null,creativity:null,challenge:2.5,service:null,discipline:2,preStudy:0},
+    {name:"توفیق زویداوی",attendance:3,absence:-2,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:1.5,preStudy:0},
+    {name:"محمد هاشمی",attendance:3,absence:-2,classActivity:1.25,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"کاظم عیدان",attendance:2,absence:-3,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1.5,preStudy:0},
+    {name:"مهدی عیدان",attendance:1,absence:-4,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"الیاس کرمی",attendance:1,absence:-4,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"مهدی تحقیق زاده",attendance:1,absence:-4,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0}
+  ]},
+  { weekNo:5, date:"۱۴۰۵/۰۸/۲۳", hasChallenge:true, students:[
+    {name:"عماد زویدات",attendance:6,absence:null,classActivity:11,science:1.5,creativity:null,challenge:10.75,service:null,discipline:5,preStudy:0},
+    {name:"حسن بنی مالک",attendance:6,absence:null,classActivity:11,science:1,creativity:null,challenge:10.45,service:0.25,discipline:5,preStudy:0},
+    {name:"خالد متقیان هاشمی",attendance:6,absence:null,classActivity:9,science:null,creativity:null,challenge:11.4,service:0.5,discipline:5,preStudy:0},
+    {name:"عزیز هاشمی خیط",attendance:6,absence:null,classActivity:5.5,science:1.5,creativity:null,challenge:11.7,service:0.25,discipline:5,preStudy:0},
+    {name:"علی نادر سعیدی",attendance:6,absence:null,classActivity:4.5,science:4,creativity:null,challenge:7.75,service:null,discipline:5,preStudy:0},
+    {name:"احمد هاشمی",attendance:6,absence:null,classActivity:1,science:1,creativity:null,challenge:11.9,service:0.5,discipline:5,preStudy:0},
+    {name:"احسان زویدات",attendance:5,absence:-1,classActivity:5,science:1,creativity:null,challenge:9.95,service:null,discipline:4,preStudy:0},
+    {name:"علیرضا مجدمی",attendance:5,absence:-1,classActivity:3,science:0.5,creativity:null,challenge:7.2,service:null,discipline:5.5,preStudy:0},
+    {name:"علی هاشمی",attendance:5,absence:-1,classActivity:2.5,science:1.5,creativity:null,challenge:6.5,service:0.5,discipline:4,preStudy:0},
+    {name:"کرار زویدات",attendance:4,absence:-2,classActivity:2,science:null,creativity:null,challenge:10.7,service:null,discipline:3.5,preStudy:0},
+    {name:"احمد دواری",attendance:6,absence:null,classActivity:2.5,science:0.5,creativity:null,challenge:2.2,service:1.5,discipline:4.5,preStudy:0},
+    {name:"مهدی خلفی",attendance:5,absence:-1,classActivity:4.5,science:null,creativity:null,challenge:4,service:null,discipline:4,preStudy:0},
+    {name:"محمدعلی هاشمی",attendance:6,absence:null,classActivity:2.75,science:null,creativity:null,challenge:2.6,service:null,discipline:4,preStudy:0},
+    {name:"دانیال هاشمی",attendance:5,absence:-1,classActivity:7,science:null,creativity:null,challenge:null,service:null,discipline:3.5,preStudy:0},
+    {name:"حسن یزدانی هاشمی",attendance:6,absence:null,classActivity:4,science:null,creativity:null,challenge:null,service:null,discipline:4.5,preStudy:0},
+    {name:"مجتبی هاشمی",attendance:5,absence:-1,classActivity:3,science:null,creativity:null,challenge:3.8,service:0.25,discipline:3,preStudy:0},
+    {name:"علیرضا هاشمی",attendance:3,absence:-2,classActivity:1.5,science:null,creativity:null,challenge:4.75,service:null,discipline:3,preStudy:0},
+    {name:"ناجی هاشمی",attendance:4,absence:-2,classActivity:2,science:null,creativity:null,challenge:2.4,service:null,discipline:3,preStudy:0},
+    {name:"سید عبدالعزیز موسوی",attendance:3,absence:-3,classActivity:1.75,science:null,creativity:null,challenge:4,service:null,discipline:1.75,preStudy:0},
+    {name:"محمد هاشمی",attendance:4,absence:-2,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:3,preStudy:0},
+    {name:"توفیق زویداوی",attendance:3,absence:-3,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:1.5,preStudy:0},
+    {name:"کاظم عیدان",attendance:3,absence:-3,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:3,preStudy:0},
+    {name:"مهدی عیدان",attendance:1,absence:-5,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"الیاس کرمی",attendance:1,absence:-5,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"مهدی تحقیق زاده",attendance:1,absence:-5,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0}
+  ]},
+  { weekNo:6, date:"۱۴۰۵/۰۸/۳۰", hasChallenge:true, hasPreStudy:false, students:[
+    {name:"عماد زویدات",attendance:7,absence:null,classActivity:11,science:1.75,creativity:null,challenge:14.75,service:null,discipline:6,preStudy:0},
+    {name:"حسن بنی مالک",attendance:7,absence:null,classActivity:11,science:2.25,creativity:null,challenge:13.95,service:0.25,discipline:6,preStudy:0},
+    {name:"خالد متقیان هاشمی",attendance:7,absence:null,classActivity:9,science:null,creativity:null,challenge:15.4,service:0.5,discipline:6,preStudy:0},
+    {name:"عزیز هاشمی خیط",attendance:7,absence:null,classActivity:5.5,science:2,creativity:null,challenge:15.7,service:0.25,discipline:6,preStudy:0},
+    {name:"علی نادر سعیدی",attendance:7,absence:null,classActivity:4.5,science:4,creativity:null,challenge:11.45,service:null,discipline:6,preStudy:0},
+    {name:"احمد هاشمی",attendance:7,absence:null,classActivity:1,science:1,creativity:null,challenge:15.9,service:0.5,discipline:6,preStudy:0},
+    {name:"احسان زویدات",attendance:6,absence:-1,classActivity:5,science:1,creativity:null,challenge:13.25,service:null,discipline:5,preStudy:0},
+    {name:"علیرضا مجدمی",attendance:6,absence:-1,classActivity:3,science:0.5,creativity:null,challenge:7.2,service:null,discipline:6.5,preStudy:0},
+    {name:"علی هاشمی",attendance:6,absence:-1,classActivity:2.5,science:1.5,creativity:null,challenge:6.5,service:0.5,discipline:5,preStudy:0},
+    {name:"کرار زویدات",attendance:5,absence:-2,classActivity:2,science:null,creativity:null,challenge:10.7,service:null,discipline:4.5,preStudy:0},
+    {name:"حسن یزدانی هاشمی",attendance:6,absence:null,classActivity:4,science:null,creativity:null,challenge:4,service:null,discipline:6,preStudy:0},
+    {name:"احمد دواری",attendance:7,absence:null,classActivity:2.5,science:0.5,creativity:null,challenge:2.2,service:1.5,discipline:5.5,preStudy:0},
+    {name:"محمدعلی هاشمی",attendance:7,absence:null,classActivity:2.75,science:null,creativity:null,challenge:3.75,service:null,discipline:5.5,preStudy:0},
+    {name:"مهدی خلفی",attendance:6,absence:-1,classActivity:4.5,science:null,creativity:null,challenge:4,service:null,discipline:5,preStudy:0},
+    {name:"مجتبی هاشمی",attendance:6,absence:-1,classActivity:3,science:null,creativity:null,challenge:5.95,service:0.25,discipline:4,preStudy:0},
+    {name:"علیرضا هاشمی",attendance:5,absence:-2,classActivity:1.5,science:null,creativity:null,challenge:7.65,service:null,discipline:4.5,preStudy:0},
+    {name:"دانیال هاشمی",attendance:6,absence:-1,classActivity:7,science:null,creativity:null,challenge:null,service:null,discipline:4,preStudy:0},
+    {name:"ناجی هاشمی",attendance:5,absence:-2,classActivity:2,science:null,creativity:null,challenge:3.8,service:null,discipline:4,preStudy:0},
+    {name:"محمد هاشمی",attendance:5,absence:-2,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:4,preStudy:0},
+    {name:"سید عبدالعزیز موسوی",attendance:3,absence:-4,classActivity:1.75,science:null,creativity:null,challenge:4,service:null,discipline:3,preStudy:0},
+    {name:"توفیق زویداوی",attendance:4,absence:-3,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"کاظم عیدان",attendance:4,absence:-3,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:4,preStudy:0},
+    {name:"مهدی عیدان",attendance:2,absence:-5,classActivity:1,science:null,creativity:null,challenge:null,service:null,discipline:2,preStudy:0},
+    {name:"الیاس کرمی",attendance:1,absence:-6,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0},
+    {name:"مهدی تحقیق زاده",attendance:1,absence:-6,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1,preStudy:0}
+  ]},
+  { weekNo:7, date:"۱۴۰۵/۰۹/۱۴", hasChallenge:true, hasPreStudy:false, students:[
+    {name:"حسن بنی مالک",attendance:8,absence:null,classActivity:13,science:2.25,creativity:null,challenge:17.95,service:0.25,discipline:7},
+    {name:"عماد زویدات",attendance:8,absence:null,classActivity:12,science:1.75,creativity:null,challenge:17.55,service:null,discipline:7},
+    {name:"خالد متقیان هاشمی",attendance:8,absence:null,classActivity:10.5,science:null,creativity:null,challenge:19.4,service:0.5,discipline:7},
+    {name:"عزیز هاشمی خیط",attendance:8,absence:null,classActivity:6,science:2,creativity:null,challenge:19.7,service:0.25,discipline:7},
+    {name:"احمد هاشمی",attendance:8,absence:null,classActivity:3,science:1.5,creativity:null,challenge:19.9,service:0.5,discipline:7},
+    {name:"علی نادر سعیدی",attendance:8,absence:null,classActivity:5.5,science:4,creativity:null,challenge:15,service:null,discipline:7},
+    {name:"احسان زویدات",attendance:6,absence:-2,classActivity:5,science:1,creativity:null,challenge:16.1,service:null,discipline:5},
+    {name:"علیرضا مجدمی",attendance:7,absence:-1,classActivity:3,science:0.5,creativity:null,challenge:10,service:null,discipline:7.5},
+    {name:"محمدعلی هاشمی",attendance:8,absence:null,classActivity:2.75,science:null,creativity:null,challenge:7.55,service:null,discipline:6.5},
+    {name:"علی هاشمی",attendance:7,absence:-1,classActivity:2.5,science:1.5,creativity:null,challenge:6.5,service:1.5,discipline:6},
+    {name:"حسن یزدانی هاشمی",attendance:7,absence:-1,classActivity:4,science:null,creativity:null,challenge:6.45,service:null,discipline:7},
+    {name:"مجتبی هاشمی",attendance:7,absence:-1,classActivity:3,science:null,creativity:null,challenge:8.65,service:0.25,discipline:4},
+    {name:"کرار زویدات",attendance:6,absence:-2,classActivity:2,science:null,creativity:null,challenge:10.7,service:null,discipline:5},
+    {name:"احمد دواری",attendance:7,absence:-1,classActivity:2.5,science:0.5,creativity:null,challenge:4.4,service:1.5,discipline:5.5},
+    {name:"مهدی خلفی",attendance:7,absence:-1,classActivity:4.5,science:null,creativity:null,challenge:4,service:null,discipline:5.5},
+    {name:"علیرضا هاشمی",attendance:5,absence:-3,classActivity:1.5,science:null,creativity:null,challenge:11.25,service:null,discipline:5},
+    {name:"ناجی هاشمی",attendance:6,absence:-2,classActivity:2,science:null,creativity:null,challenge:5.05,service:null,discipline:5},
+    {name:"دانیال هاشمی",attendance:6,absence:-2,classActivity:7,science:null,creativity:null,challenge:null,service:null,discipline:4},
+    {name:"محمد هاشمی",attendance:5,absence:-3,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:4},
+    {name:"سید عبدالعزیز موسوی",attendance:3,absence:-5,classActivity:1.75,science:null,creativity:null,challenge:4,service:null,discipline:3},
+    {name:"کاظم عیدان",attendance:4,absence:-4,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:4},
+    {name:"توفیق زویداوی",attendance:3,absence:-5,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:2},
+    {name:"مهدی عیدان",attendance:2,absence:-6,classActivity:1,science:null,creativity:null,challenge:2.6,service:null,discipline:2},
+    {name:"مهدی تحقیق زاده",attendance:2,absence:-6,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1},
+    {name:"الیاس کرمی",attendance:1,absence:-7,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1}
+  ]}
+];
+
+const AVATARS = ['🌾','🚜','🌱','⚙️','🔧','🛠️','🌿','🪴','🌻','🍀','🚛','🔩','⚡','🌳','🌵','🎋','🪾','🌴','🎍','🍃','🌺','🌼','🌷','🌹','💐'];
+const AVATAR_MAP = {}; let avIdx = 0;
+WEEKS_DATA.forEach(w => w.students.forEach(s => {
+  if(!AVATAR_MAP[s.name]){ AVATAR_MAP[s.name] = AVATARS[avIdx++ % AVATARS.length]; }
+  s.avatar = AVATAR_MAP[s.name];
+}));
+
+const BASE_CATS = [
+  {key:"attendance",label:"حضور",icon:"📅"},{key:"absence",label:"غیبت",icon:"🚫",neg:true},
+  {key:"classActivity",label:"فعالیت کلاسی",icon:"✍️"},{key:"science",label:"فعالیت علمی",icon:"🔬"},
+  {key:"creativity",label:"خلاقیت",icon:"💡"},{key:"challenge",label:"چالش هفته",icon:"🎮",optional:true},
+  {key:"service",label:"خدمت",icon:"🤝"},{key:"discipline",label:"انضباط",icon:"🎯"},
+  {key:"preStudy",label:"پیش‌مطالعه",icon:"📚",optional:true}
+];
+const num = v => (v===null||v===undefined||v==="") ? 0 : Number(v);
+const round2 = x => Math.round(x*100)/100;
+function fa(x){if(x===null||x===undefined)return "–";let s=String(round2(x));s=s.replace("-","−");return s.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace(".","٫")}
+const KEYS = BASE_CATS.map(c=>c.key);
+const totalOf = s => KEYS.reduce((a,k) => a + num(s[k]), 0);
+const posCatsFor = w => BASE_CATS.filter(c => !c.neg && (!c.optional || (c.key === 'challenge' && w.hasChallenge) || (c.key === 'preStudy' && w.hasPreStudy)));
+
+function buildWeek(w, prev){
+  const list = w.students.map(s => ({...s, total: round2(totalOf(s))}));
+  const sorted = [...list].sort((a,b) => b.total - a.total || a.name.localeCompare(b.name,"fa"));
+  sorted.forEach((s,i) => s.rank = i + 1);
+  list.forEach(s => {
+    const p = prev ? prev.list.find(o => o.name === s.name) : null;
+    s.prevTotal = p ? p.total : null; s.prevRank = p ? p.rank : null;
+    s.rankChange = p ? (p.rank - s.rank) : 0;
+    s.scoreChange = p ? round2(s.total - p.total) : 0;
+  });
+  return { weekNo: w.weekNo, date: w.date, hasChallenge: !!w.hasChallenge, hasPreStudy: !!w.hasPreStudy, list, sorted };
+}
+const BUILT = []; WEEKS_DATA.forEach((w,i) => BUILT.push(buildWeek(w, i>0?BUILT[i-1]:null)));
+const CURRENT = BUILT[BUILT.length-1], PREV = BUILT[BUILT.length-2];
+const N = CURRENT.list.length;
+const SUM = round2(CURRENT.list.reduce((a,s)=>a+s.total,0));
+const AVG = round2(SUM/N);
+const MAXTOTAL = Math.max(...CURRENT.list.map(s=>s.total), 1);
+const BEST = CURRENT.sorted[0];
+const NOABS = CURRENT.list.filter(s=>num(s.absence)===0).length;
+const CHAL_COUNT = CURRENT.list.filter(s=>s.challenge!=null).length;
+const PREV_AVG = round2(PREV.list.reduce((a,s)=>a+s.total,0)/PREV.list.length);
+const AVG_GROWTH = PREV_AVG > 0 ? round2(((AVG - PREV_AVG)/PREV_AVG)*100) : 0;
+
+function rankClass(r){return r===1?"rank-gold":r===2?"rank-silver":r===3?"rank-bronze":r<=10?"rank-top":r<=18?"rank-mid":"rank-low"}
+
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  const label = next === 'dark' ? 'حالت روشن' : 'حالت تاریک';
+  document.getElementById('themeLabel').textContent = label;
+  document.getElementById('themeLabel').parentElement.setAttribute('aria-label',label);
+  document.getElementById('themeLabel').parentElement.setAttribute('title',label);
+}
+if(localStorage.getItem('theme') === 'dark'){
+  document.documentElement.setAttribute('data-theme','dark');
+  document.getElementById('themeLabel').textContent = 'حالت روشن';
+  document.getElementById('themeLabel').parentElement.setAttribute('aria-label','حالت روشن');
+  document.getElementById('themeLabel').parentElement.setAttribute('title','حالت روشن');
+}
+let clickSoundEnabled = true;
+let clickAudioContext = null;
+function getClickAudioContext(){
+  if(!clickSoundEnabled) return null;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if(!AudioContextClass) return null;
+  clickAudioContext = clickAudioContext || new AudioContextClass();
+  if(clickAudioContext.state === 'suspended') clickAudioContext.resume();
+  return clickAudioContext;
+}
+function toggleClickSound(){
+  clickSoundEnabled = !clickSoundEnabled;
+  const label = `صدای کلیک: ${clickSoundEnabled ? 'روشن' : 'خاموش'}`;
+  document.getElementById('soundLabel').textContent = label;
+  document.getElementById('soundToggle').setAttribute('aria-label',label);
+  document.getElementById('soundToggle').setAttribute('title',label);
+}
+function playClickSound(){
+  const audioContext = getClickAudioContext();
+  if(!audioContext) return;
+  const now = audioContext.currentTime;
+  const oscillator = clickAudioContext.createOscillator();
+  const gain = clickAudioContext.createGain();
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(740, now);
+  oscillator.frequency.exponentialRampToValueAtTime(520, now + 0.055);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.035, now + 0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start(now);
+  oscillator.stop(now + 0.075);
+}
+function playQuizFeedbackSound(isCorrect){
+  const audioContext = getClickAudioContext();
+  if(!audioContext) return;
+  const now = audioContext.currentTime;
+  const notes = isCorrect
+    ? [{frequency:660,offset:0,duration:0.12},{frequency:880,offset:0.12,duration:0.16}]
+    : [{frequency:310,offset:0,duration:0.13},{frequency:185,offset:0.13,duration:0.2}];
+  notes.forEach(note => {
+    const start = now + note.offset;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = isCorrect ? 'sine' : 'triangle';
+    oscillator.frequency.setValueAtTime(note.frequency,start);
+    oscillator.frequency.exponentialRampToValueAtTime(note.frequency * (isCorrect ? 1.12 : 0.78),start + note.duration);
+    gain.gain.setValueAtTime(0.0001,start);
+    gain.gain.exponentialRampToValueAtTime(0.045,start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001,start + note.duration);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start(start);
+    oscillator.stop(start + note.duration);
+  });
+}
+document.addEventListener('click', event => {
+  const target = event.target instanceof Element ? event.target : null;
+  const control = target && target.closest('button,a[href],[role="button"],[onclick],[data-view],input,select,summary');
+  if(control && control.id !== 'soundToggle' && !control.matches('.qopt,.fill-submit,.match-submit,.order-submit')) playClickSound();
+});
+function confetti(){
+  const box = document.getElementById('confetti');
+  const colors = ['#2e9e4f','#f4c95d','#3fa9e0','#e2725b','#8ede5b','#ffcf3f'];
+  for(let i=0;i<60;i++){
+    const p = document.createElement('i');
+    p.style.left = Math.random()*100 + '%';
+    p.style.background = colors[i%colors.length];
+    p.style.animationDuration = (2 + Math.random()*2) + 's';
+    p.style.animationDelay = Math.random()*0.5 + 's';
+    box.appendChild(p);
+  }
+  setTimeout(()=>box.innerHTML='', 4500);
+}
+function showView(id, btn){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const el = document.getElementById('view-' + id);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const isHome = id === 'home';
+  document.body.classList.toggle('has-home-return',!isHome);
+  document.getElementById('returnHomeButton').hidden = isHome;
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(id === 'analysis') renderAnalysis();
+  if(id === 'table') drawFullTable();
+}
+function returnHome(){
+  if(document.getElementById('quizModal').classList.contains('open')) closeQuiz();
+  showView('home',document.querySelector('[data-view="home"]'));
+}
+function openDashboardDetails(){
+  showView('analysis',document.querySelector('[data-view="analysis"]'));
+}
+function showGuide(){
+  alert("📖 راهنمای لیگ هفتهٔ ۷:\n\n"+
+  "🎮 چالش هفته: ۳۰ سؤال متنوع از صفحات ۴۳ تا ۶۳ کتاب کاربرد و تعمیر ماشین‌های داشت زراعی و باغی. امتیاز هر سؤال با سختی آن از ۲ تا ۶ تعیین می‌شود و حداکثر امتیاز ۱۲۰ است.\n\n"+
+  "⚠️ بدون پاسخ دادن به هر سوال، نمی‌تونی به بعدی بروی.\n\n"+
+  "💡 راهنما به صفحه‌ای از کتاب هدایت می‌کند و استفاده از آن ۱ امتیاز از همان سؤال کم می‌کند.\n\n"+
+  "🎲 ترتیب سؤال‌ها در هر نوبت جابه‌جا می‌شود.\n\n"+
+  "📚 موضوع‌ها: انتخاب سم‌پاش، کالیبراسیون و نگهداری، راه‌اندازی و تعمیر پمپ.\n\n"+
+  "🌙 حالت تاریک هم دارد. موفق باشی! 🌾");
+}
+
+let currentHighlight = 0;
+function showHighlight(index){
+  const slides = document.querySelectorAll('.highlight-slide');
+  const dots = document.querySelectorAll('.highlight-dot');
+  currentHighlight = (index + slides.length) % slides.length;
+  slides.forEach((slide,i) => {
+    const active = i === currentHighlight;
+    slide.classList.toggle('active',active);
+    slide.setAttribute('aria-hidden',String(!active));
+  });
+  dots.forEach((dot,i) => {
+    const active = i === currentHighlight;
+    dot.classList.toggle('active',active);
+    if(active) dot.setAttribute('aria-current','true');
+    else dot.removeAttribute('aria-current');
+  });
+}
+setInterval(() => showHighlight(currentHighlight + 1),4000);
+
+const MEDALS = ["🥇","🥈","🥉"];
+const POD_CLASSES = ["first","second","third"];
+const STUDENT_PROFILE_PHOTOS = {
+  "حسن بنی مالک":"images/حسن بنی مالک.jpg",
+  "عماد زویدات":"images/عماد زویدات.jpg",
+  "خالد متقیان هاشمی":"images/خالد متقیان هاشمی.jpg"
+};
+function profilePhotoFor(student){
+  return STUDENT_PROFILE_PHOTOS[student.name] || "images/student-default.png";
+}
+function profilePhotoAlt(student){
+  return `تصویر پروفایل ${student.name}`;
+}
+document.getElementById('topList').innerHTML = CURRENT.sorted.slice(0,3).map((s,i) => `
+  <article class="top-row ${POD_CLASSES[i]}">
+    <div class="top-photo">
+      <img src="${profilePhotoFor(s)}" alt="${profilePhotoAlt(s)}">
+      <div class="top-medal" aria-hidden="true">${MEDALS[i]}</div>
+    </div>
+    <div class="top-info">
+      <div class="top-name">${s.name}</div>
+      <div class="top-points">با ${fa(s.total)} امتیاز</div>
+      <div class="top-badge ${i===1?'silver':i===2?'bronze':''}">رتبه ${['اول','دوم','سوم'][i]}</div>
+    </div>
+  </article>
+`).join("");
+
+const WEEKLY_AWARD_CATEGORIES = [
+  {key:"attendance",label:"بیشترین حضور",icon:"📅",unit:"جلسه"},
+  {key:"classActivity",label:"فعالیت کلاسی",icon:"✍️",unit:"امتیاز"},
+  {key:"science",label:"فعالیت علمی",icon:"🔬",unit:"امتیاز"},
+  {key:"creativity",label:"خلاقیت",icon:"💡",unit:"امتیاز"},
+  {key:"challenge",label:"چالش هفته",icon:"🎮",unit:"امتیاز"},
+  {key:"service",label:"خدمت به مدرسه",icon:"🤝",unit:"امتیاز"},
+  {key:"discipline",label:"انضباط",icon:"🎯",unit:"امتیاز"}
+];
+function movementCard(student,title,value,detail,kind,icon){
+  return `<article class="award-kpi ${kind}">
+    <img src="${profilePhotoFor(student)}" alt="${profilePhotoAlt(student)}">
+    <div class="award-kpi-copy">
+      <span class="award-kpi-label">${title}</span>
+      <strong class="award-kpi-value">${value}</strong>
+      <span class="award-kpi-name">${student.name}</span>
+      <small class="award-kpi-detail">${detail}</small>
+    </div>
+    <span class="award-kpi-mark" aria-hidden="true">${icon}</span>
+  </article>`;
+}
+function awardLeader(student){
+  return `<span class="award-leader"><img src="${profilePhotoFor(student)}" alt=""><span>${student.name}</span></span>`;
+}
+function renderTopAchievements(){
+  const rankJump = [...CURRENT.list].filter(student => student.prevRank !== null)
+    .sort((a,b) => b.rankChange-a.rankChange || b.scoreChange-a.scoreChange)[0];
+  const scoreGrowth = [...CURRENT.list].filter(student => student.prevTotal !== null)
+    .sort((a,b) => b.scoreChange-a.scoreChange || b.rankChange-a.rankChange)[0];
+  const movementCards = [
+    rankJump && rankJump.rankChange > 0
+      ? movementCard(rankJump,"بیشترین جهش رتبه",`${fa(rankJump.rankChange)} پله صعود`,`رتبهٔ ${fa(rankJump.prevRank)} ← ${fa(rankJump.rank)}`,"rank","↗")
+      : "",
+    scoreGrowth && scoreGrowth.scoreChange > 0
+      ? movementCard(scoreGrowth,"بیشترین رشد امتیاز",`+${fa(scoreGrowth.scoreChange)}`,"امتیاز بیشتر نسبت به هفتهٔ قبل","score","✦")
+      : ""
+  ].filter(Boolean).join("");
+  const categoryCards = WEEKLY_AWARD_CATEGORIES.map(category => {
+    const scored = CURRENT.list.filter(student => student[category.key] !== null && student[category.key] !== undefined);
+    if(!scored.length || scored.every(student => num(student[category.key]) === 0)){
+      return `<article class="award-category"><div class="award-category-head"><span class="award-category-icon">${category.icon}</span><span class="award-category-title">${category.label}</span></div><p class="award-empty">هنوز امتیازی در این بخش ثبت نشده است.</p></article>`;
+    }
+    const highest = Math.max(...scored.map(student => num(student[category.key])));
+    const winners = scored.filter(student => num(student[category.key]) === highest);
+    return `<article class="award-category">
+      <div class="award-category-head">
+        <span class="award-category-icon">${category.icon}</span>
+        <span class="award-category-title">${category.label}</span>
+        <strong class="award-category-score">${fa(highest)}<small class="award-category-unit">${category.unit}</small></strong>
+      </div>
+      <div class="award-leaders">${winners.map(awardLeader).join("")}</div>
+    </article>`;
+  }).join("");
+  const fewestAbsences = Math.min(...CURRENT.list.map(student => Math.max(0,-num(student.absence))));
+  const absenceWinners = CURRENT.list.filter(student => Math.max(0,-num(student.absence)) === fewestAbsences);
+  document.getElementById("topAchievements").innerHTML = `
+    <section class="award-dashboard" aria-label="داشبورد برترین‌های هفته">
+      <header class="award-dashboard-head">
+        <div><h4 class="award-dashboard-title">داشبورد درخشش هنرجویان</h4><p class="award-dashboard-subtitle">جهش هفتگی و پیشتازان هر آیتم</p></div>
+        <span class="award-week-chip">هفتهٔ ${fa(CURRENT.weekNo)}</span>
+      </header>
+      <div class="award-kpis">${movementCards || '<div class="award-empty">این هفته جهش رتبه یا رشد امتیاز ثبت نشده است.</div>'}</div>
+      <button class="award-more-btn" id="awardDetailsToggle" type="button" aria-controls="awardDetails" aria-expanded="false" onclick="toggleAwardDetails()">ادامهٔ مشاهدهٔ جزئیات ↓</button>
+      <div id="awardDetails" hidden>
+        <section class="award-categories" aria-label="برترین‌های هر آیتم">
+          <div class="award-categories-head"><h4>🏅 پیشتازان هر آیتم</h4><span>امتیازهای برابر هم نمایش داده می‌شوند</span></div>
+          <div class="award-category-grid">${categoryCards}</div>
+        </section>
+        <div class="absence-award">
+          <span class="absence-icon" aria-hidden="true">✅</span>
+          <div class="absence-copy"><b>کمترین غیبت · ${fa(fewestAbsences)} جلسه</b><div class="award-leaders">${absenceWinners.map(awardLeader).join("")}</div></div>
+        </div>
+        <p class="award-dashboard-note">رتبه و جهش رتبه براساس مجموع امتیازهای ثبت‌شده محاسبه شده‌اند. برای هنرجویانی که تصویر اختصاصی ندارند، تصویر پیش‌فرض نمایش داده می‌شود.</p>
+      </div>
+    </section>`;
+}
+renderTopAchievements();
+
+function toggleAwardDetails(){
+  const details = document.getElementById("awardDetails");
+  const button = document.getElementById("awardDetailsToggle");
+  const expanded = button.getAttribute("aria-expanded") !== "true";
+  details.hidden = !expanded;
+  button.setAttribute("aria-expanded",String(expanded));
+  button.textContent = expanded ? "بستن جزئیات ↑" : "ادامهٔ مشاهدهٔ جزئیات ↓";
+}
+
+const top5 = CURRENT.sorted.slice(0,5);
+document.getElementById('miniTable').innerHTML = top5.map((s,i) => `
+  <tr class="${i===0?'gold':i===1?'silver':i===2?'bronze':''}">
+    <td><span class="rk-badge">${fa(s.rank)}</span></td>
+    <td class="name-cell">${s.avatar} ${s.name}</td>
+    <td>${fa(s.total)}</td>
+  </tr>
+`).join("") + `<tr><td><span class="rk-badge">…</span></td><td class="name-cell" style="color:var(--muted)">سایر هنرجویان</td><td style="color:var(--muted)">…</td></tr>`;
+
+function attendanceStatsFor(week){
+  const students = week.list;
+  const sessionsPerStudent = Math.max(0,...students.map(s => num(s.attendance) + Math.max(0,-num(s.absence))));
+  const possible = sessionsPerStudent * students.length;
+  const attended = students.reduce((sum,s) => sum + num(s.attendance),0);
+  const absences = students.reduce((sum,s) => sum + Math.max(0,-num(s.absence)),0);
+  return {
+    sessionsPerStudent,
+    possible,
+    attended,
+    absences,
+    unrecorded:Math.max(0,possible-attended-absences),
+    fullAttendance:students.filter(s => num(s.attendance) === sessionsPerStudent && num(s.absence) === 0).length
+  };
+}
+let activeWeekIdx = BUILT.length - 1;
+function participationCategoriesFor(week){
+  return BASE_CATS.filter(category =>
+  ["classActivity","science","creativity","challenge","service","preStudy"].includes(category.key) &&
+  (!category.optional || (category.key === "challenge" && week.hasChallenge) || (category.key === "preStudy" && week.hasPreStudy))
+  );
+}
+const participationCounts = (week,category) => week.list.filter(student => num(student[category.key]) > 0).length;
+function participantChangeLabel(change){
+  if(change === 0) return "بدون تغییر نسبت به هفتهٔ قبل";
+  return `${change > 0 ? "▲" : "▼"} ${fa(Math.abs(change))} نفر نسبت به هفتهٔ قبل`;
+}
+function renderDashboard(){
+  const week = BUILT[activeWeekIdx];
+  const previousWeek = activeWeekIdx > 0 ? BUILT[activeWeekIdx-1] : null;
+  const students = week.list;
+  const studentCount = students.length;
+  const weekSum = round2(students.reduce((sum,student) => sum + student.total,0));
+  const average = studentCount ? round2(weekSum/studentCount) : 0;
+  const previousAverage = previousWeek && previousWeek.list.length
+    ? round2(previousWeek.list.reduce((sum,student) => sum + student.total,0)/previousWeek.list.length)
+    : null;
+  const averageChange = previousAverage === null ? null : round2(average-previousAverage);
+  const averageGrowth = previousAverage > 0 ? round2(averageChange/previousAverage*100) : null;
+  const attendance = attendanceStatsFor(week);
+  const attendanceRate = attendance.possible ? attendance.attended/attendance.possible*100 : 0;
+  const previousAttendance = previousWeek ? attendanceStatsFor(previousWeek) : null;
+  const previousAttendanceRate = previousAttendance && previousAttendance.possible
+    ? previousAttendance.attended/previousAttendance.possible*100
+    : null;
+  const attendanceRateChange = previousAttendanceRate === null ? null : round2(attendanceRate-previousAttendanceRate);
+  const categories = participationCategoriesFor(week);
+  const leader = week.sorted[0];
+  document.getElementById('statGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-label">تعداد شرکت‌کنندگان</div><div class="stat-value">${fa(studentCount)}</div><div class="stat-sub">هفتهٔ ${fa(week.weekNo)}</div></div>
+    <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-label">میانگین امتیاز</div><div class="stat-value gold">${fa(average)}</div><div class="stat-sub">هفتهٔ ${fa(week.weekNo)}</div></div>
+    <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-label">رشد میانگین</div><div class="stat-value green">${averageGrowth === null ? "—" : `${averageGrowth>=0?'+':''}${fa(averageGrowth)}٪`}</div><div class="stat-sub">${previousWeek ? `نسبت به هفتهٔ ${fa(previousWeek.weekNo)}` : "هفتهٔ قبل برای مقایسه نیست"}</div></div>
+    <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-label">بیشترین امتیاز</div><div class="stat-value gold">${fa(leader ? leader.total : 0)}</div><div class="stat-sub">${leader ? leader.name : "—"}</div></div>
+  `;
+  document.getElementById('progressCard').innerHTML = `
+    <div class="dashboard-heading">
+      <h3>📊 داشبورد هفتهٔ ${fa(week.weekNo)}</h3>
+      <select class="dashboard-week-select" aria-label="انتخاب هفتهٔ داشبورد" onchange="switchWeek(Number(this.value))">
+        ${BUILT.map((item,index) => `<option value="${index}" ${index===activeWeekIdx?'selected':''}>هفتهٔ ${fa(item.weekNo)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="dashboard-summary">
+      <div class="dashboard-metric">
+        <div class="dashboard-metric-label">✅ مجموع حضورها</div>
+        <div class="dashboard-metric-value">${fa(attendance.attended)} جلسه</div>
+        <div class="dashboard-metric-detail">${fa(round2(attendanceRate))}٪ از ${fa(attendance.possible)} جلسهٔ قابل ثبت${attendanceRateChange === null ? " · مقایسه موجود نیست" : ` · ${attendanceRateChange > 0 ? "+" : ""}${fa(attendanceRateChange)} واحد درصد نسبت به هفتهٔ قبل`}</div>
+      </div>
+      <div class="dashboard-metric">
+        <div class="dashboard-metric-label">🚫 مجموع غیبت‌ها</div>
+        <div class="dashboard-metric-value">${fa(attendance.absences)} جلسه</div>
+        <div class="dashboard-metric-detail">${fa(students.filter(s => num(s.absence) < 0).length)} نفر دارای غیبت · ${fa(attendance.unrecorded)} وضعیت ثبت‌نشده</div>
+      </div>
+      <div class="dashboard-metric">
+        <div class="dashboard-metric-label">🌟 حضور کامل</div>
+        <div class="dashboard-metric-value">${fa(attendance.fullAttendance)} از ${fa(studentCount)} نفر</div>
+        <div class="dashboard-metric-detail">حاضر در تمام ${fa(attendance.sessionsPerStudent)} جلسه</div>
+      </div>
+      <div class="dashboard-metric">
+        <div class="dashboard-metric-label">🏆 میانگین امتیاز</div>
+        <div class="dashboard-metric-value">${fa(average)} امتیاز</div>
+        <div class="dashboard-metric-detail">${averageChange === null ? "هفتهٔ قبل برای مقایسه موجود نیست" : `${averageChange > 0 ? "+" : ""}${fa(averageChange)} امتیاز (${averageGrowth > 0 ? "+" : ""}${fa(averageGrowth)}٪) نسبت به هفتهٔ ${fa(previousWeek.weekNo)}`}</div>
+      </div>
+    </div>
+    <div class="dashboard-section-title">👥 هنرجویان دارای امتیاز در هر بخش</div>
+    <div class="dashboard-activities">
+      ${categories.map(category => {
+        const currentCount = participationCounts(week,category);
+        const previousCount = previousWeek ? participationCounts(previousWeek,category) : null;
+        const percent = studentCount ? Math.round(currentCount/studentCount*100) : 0;
+        return `<div class="dashboard-activity">
+          <div class="dashboard-activity-heading"><span>${category.icon} ${category.label}</span><span class="dashboard-activity-count">${fa(currentCount)} / ${fa(studentCount)}</span></div>
+          <div class="dashboard-track" aria-label="${fa(percent)} درصد"><span style="width:${percent}%"></span></div>
+          <div class="dashboard-delta">${previousCount === null ? "هفتهٔ قبل برای مقایسه موجود نیست" : participantChangeLabel(currentCount-previousCount)}</div>
+        </div>`;
+      }).join("")}
+    </div>
+    <button class="dashboard-details" type="button" onclick="openDashboardDetails()">🔍 مشاهدهٔ نمودارها و جزئیات</button>
+  `;
+}
+renderDashboard();
+
+function renderWeekTabs(){
+  document.getElementById('weekTabs').innerHTML = BUILT.map((w,idx) =>
+    `<button class="wt-btn ${idx===activeWeekIdx?'active':''}" onclick="switchWeek(${idx})">هفتهٔ ${fa(w.weekNo)}</button>`
+  ).join("");
+}
+function switchWeek(idx){
+  if(!Number.isInteger(idx) || !BUILT[idx]) return;
+  activeWeekIdx = idx;
+  renderWeekTabs();
+  drawFullTable();
+  renderDashboard();
+  if(document.getElementById('view-analysis').classList.contains('active')) renderAnalysis();
+}
+function drawFullTable(){
+  const week = BUILT[activeWeekIdx];
+  const hasChal = week.hasChallenge;
+  const hasPre = week.hasPreStudy;
+  const q = (document.getElementById('searchInput')?.value || '').trim();
+  const sk = document.getElementById('sortSelect')?.value || 'total';
+  let rows = week.sorted.filter(s => s.name.includes(q));
+  if(sk !== "total"){
+    if(sk === "rankChange") rows = [...rows].sort((a,b)=>b.rankChange-a.rankChange);
+    else if(sk === "scoreChange") rows = [...rows].sort((a,b)=>b.scoreChange-a.scoreChange);
+    else rows = [...rows].sort((a,b)=>num(b[sk])-num(a[sk]));
+  }
+  document.getElementById('fullThead').innerHTML = `<tr><th>رتبه</th><th style="text-align:right">هنرجو</th><th>📅 حضور</th><th>🚫 غیبت</th><th>✍️ کلاسی</th><th>🔬 علمی</th><th>💡 خلاقیت</th>${hasChal?'<th>🎮 چالش</th>':''}${hasPre?'<th>📚 پیش‌مطالعه</th>':''}<th>🤝 خدمت</th><th>🎯 انضباط</th><th>🏆 مجموع</th><th>📈 تغییر</th><th>💯 رشد</th></tr>`;
+  document.getElementById('fullTbody').innerHTML = rows.map(s => {
+    const delta = s.prevRank===null ? `<span class="delta none">—</span>` : s.prevRank-s.rank>0 ? `<span class="delta up">▲ ${fa(s.prevRank-s.rank)}</span>` : s.prevRank-s.rank<0 ? `<span class="delta down">▼ ${fa(Math.abs(s.prevRank-s.rank))}</span>` : `<span class="delta none">ثابت</span>`;
+    const sd = s.prevTotal===null ? `<span class="delta none">—</span>` : s.scoreChange>0 ? `<span class="delta up">+${fa(s.scoreChange)}</span>` : s.scoreChange<0 ? `<span class="delta down">${fa(s.scoreChange)}</span>` : `<span class="delta none">ثابت</span>`;
+    return `<tr class="${rankClass(s.rank)}">
+      <td><span class="rk-badge">${fa(s.rank)}</span></td>
+      <td class="name-cell">${s.avatar} ${s.name}</td>
+      <td>${s.attendance==null?"–":fa(s.attendance)}</td>
+      <td class="${num(s.absence)<0?'neg':''}">${s.absence==null?"–":fa(s.absence)}</td>
+      <td>${s.classActivity==null?"–":fa(s.classActivity)}</td>
+      <td>${s.science==null?"–":fa(s.science)}</td>
+      <td>${s.creativity==null?"–":fa(s.creativity)}</td>
+      ${hasChal?`<td>${s.challenge==null?"–":fa(s.challenge)}</td>`:''}
+      ${hasPre?`<td>${s.preStudy==null?"–":fa(s.preStudy)}</td>`:''}
+      <td>${s.service==null?"–":fa(s.service)}</td>
+      <td>${s.discipline==null?"–":fa(s.discipline)}</td>
+      <td style="font-weight:900;color:var(--grass-dark)">${fa(s.total)}</td>
+      <td>${delta}</td><td>${sd}</td>
+    </tr>`;
+  }).join("");
+}
+renderWeekTabs();
+document.getElementById('searchInput')?.addEventListener('input', drawFullTable);
+document.getElementById('sortSelect')?.addEventListener('change', drawFullTable);
+
+/* ANALYSIS VIEW */
+const COLORS = ['#2e9e4f','#3fa9e0','#f4c95d','#e2725b','#8e7cc3','#d9a52a','#4cb85c','#d99455'];
+function renderAnalysis(){
+  const week = BUILT[activeWeekIdx];
+  const previousWeek = activeWeekIdx > 0 ? BUILT[activeWeekIdx-1] : null;
+  const students = week.list;
+  const studentCount = students.length;
+  const totalPoints = round2(students.reduce((sum,student)=>sum+student.total,0));
+  const average = studentCount ? round2(totalPoints/studentCount) : 0;
+  const leader = week.sorted[0];
+  const maxScore = Math.max(...students.map(student=>student.total),1);
+  const attendance = attendanceStatsFor(week);
+  const attendanceRate = attendance.possible ? round2(attendance.attended/attendance.possible*100) : 0;
+  const categories = posCatsFor(week);
+  document.getElementById("analysisTitle").textContent = `📈 تحلیل آماری هفتهٔ ${fa(week.weekNo)}`;
+  document.getElementById("analysisWeekSelect").innerHTML = BUILT.map((item,index)=>
+    `<option value="${index}" ${index===activeWeekIdx?'selected':''}>هفتهٔ ${fa(item.weekNo)}</option>`
+  ).join("");
+
+  const donutItems = categories.map(c => ({icon:c.icon,label:c.label,v:students.reduce((a,s)=>a+num(s[c.key]),0)})).filter(d=>d.v>0);
+  const dTotal = donutItems.reduce((a,d)=>a+d.v,0)||1;
+  const CIRC = 2*Math.PI*54; let off = 0;
+  document.getElementById("donutSvg").innerHTML = donutItems.map((d,i)=>{
+    const len = d.v/dTotal*CIRC;
+    const seg = `<circle cx="60" cy="60" r="54" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${(CIRC-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"></circle>`;
+    off += len; return seg;
+  }).join("");
+  document.getElementById("donutLegend").innerHTML = donutItems.map((d,i)=>`<li class="lg-item"><span class="dot" style="background:${COLORS[i%COLORS.length]}"></span>${d.icon} ${d.label}<span class="lp">${fa(Math.round(d.v/dTotal*100))}٪</span></li>`).join("");
+  document.getElementById("donutTotal").textContent = fa(totalPoints);
+
+  document.getElementById("catChart").innerHTML = categories.map(c => {
+    const vals = students.map(s=>num(s[c.key]));
+    const avg = studentCount ? vals.reduce((a,b)=>a+b,0)/studentCount : 0;
+    const max = Math.max(...vals,0);
+    const pct = max>0?Math.round((avg/max)*100):0;
+    return `<div class="crow"><div class="cl">${c.icon} ${c.label}</div><div class="ct"><i class="${pct===0?'zero':c.key==='challenge'?'chal':''}" style="width:${pct}%"></i></div><div class="cv">${fa(round2(avg))}</div></div>`;
+  }).join("");
+
+  document.getElementById("facts").innerHTML = [
+    `مجموع امتیاز: <b>${fa(totalPoints)}</b>`,
+    `بیشترین امتیاز: <b>${fa(leader ? leader.total : 0)}</b> (${leader ? leader.name : "—"})`,
+    `میانگین هر هنرجو: <b>${fa(average)}</b>`,
+    `حضور کامل: <b>${fa(attendance.fullAttendance)}</b> از ${fa(studentCount)} نفر`,
+    `نرخ حضور ثبت‌شده: <b>${fa(attendanceRate)}٪</b>`,
+    `وضعیت ثبت‌نشدهٔ حضور: <b>${fa(attendance.unrecorded)}</b> جلسه`
+  ].map((t,i)=>`<div class="fact ${i>=4?'gold':''}">🌾<span>${t}</span></div>`).join("");
+
+  const top8 = week.sorted.slice(0,8);
+  document.getElementById("race").innerHTML = top8.map((s,i)=>{
+    let gap = `<b>صدر</b>`;
+    if(i>0){ const above = top8[i-1]; const d = round2(above.total-s.total); gap = d>0?`<b>${fa(d)}</b> تا بالا`:`هم‌امتیاز`; }
+    const pct = Math.max(3, Math.min(100, (Math.max(s.total,0)/maxScore)*100));
+    return `<div class="rrow"><div class="rrank ${s.rank<=3?'g':''}">${fa(s.rank)}</div><div><div class="rname">${s.avatar} ${s.name}</div><div class="rtrack"><i style="width:${pct}%"></i></div></div><div class="rgap">${gap}</div></div>`;
+  }).join("");
+
+  drawParticipationComparison(week,previousWeek);
+  drawWeeklyTrend();
+  drawCompare();
+}
+
+function drawParticipationComparison(week,previousWeek){
+  const categories = participationCategoriesFor(week);
+  const currentCount = week.list.length;
+  document.getElementById("participationLegend").innerHTML =
+    `<span><i class="participation-swatch current"></i>هفتهٔ ${fa(week.weekNo)}</span>`+
+    (previousWeek ? `<span><i class="participation-swatch previous"></i>هفتهٔ ${fa(previousWeek.weekNo)}</span>` : "");
+  document.getElementById("participationChart").innerHTML = categories.map(category=>{
+    const currentParticipants = participationCounts(week,category);
+    const currentPercent = currentCount ? Math.round(currentParticipants/currentCount*100) : 0;
+    const previousCount = previousWeek ? previousWeek.list.length : 0;
+    const previousParticipants = previousWeek ? participationCounts(previousWeek,category) : 0;
+    const previousPercent = previousCount ? Math.round(previousParticipants/previousCount*100) : 0;
+    return `<div class="participation-row">
+      <div class="participation-label">${category.icon} ${category.label}</div>
+      <div class="participation-bars">
+        <div class="participation-track" aria-label="هفتهٔ ${fa(week.weekNo)}: ${fa(currentPercent)}٪"><span class="current" style="width:${currentPercent}%"></span></div>
+        ${previousWeek ? `<div class="participation-track" aria-label="هفتهٔ ${fa(previousWeek.weekNo)}: ${fa(previousPercent)}٪"><span class="previous" style="width:${previousPercent}%"></span></div>` : ""}
+      </div>
+      <div class="participation-counts">${fa(currentParticipants)} / ${fa(currentCount)}${previousWeek ? `<br>${fa(previousParticipants)} / ${fa(previousCount)}` : ""}</div>
+    </div>`;
+  }).join("");
+}
+
+function drawWeeklyTrend(){
+  const weeks = BUILT.slice(0,activeWeekIdx+1);
+  const averages = weeks.map(week => week.list.length
+    ? week.list.reduce((sum,student)=>sum+student.total,0)/week.list.length
+    : 0
+  );
+  const maxAverage = Math.max(...averages,0.01);
+  document.getElementById("weeklyTrendChart").innerHTML = weeks.map((week,index)=>{
+    const percent = Math.max(0,Math.round(averages[index]/maxAverage*100));
+    return `<div class="weekly-trend-row ${index===activeWeekIdx?'active':''}">
+      <span class="weekly-trend-label">هفتهٔ ${fa(week.weekNo)}</span>
+      <div class="weekly-trend-track" aria-label="${fa(round2(averages[index]))} امتیاز میانگین"><span style="width:${percent}%"></span></div>
+      <span class="weekly-trend-value">${fa(round2(averages[index]))}</span>
+    </div>`;
+  }).join("");
+}
+
+function drawCompare(){
+  const week = BUILT[activeWeekIdx];
+  const previousWeek = activeWeekIdx > 0 ? BUILT[activeWeekIdx-1] : null;
+  document.getElementById("compareCurrentHeading").textContent = `هفتهٔ ${fa(week.weekNo)}`;
+  document.getElementById("comparePrevHeading").textContent = previousWeek ? `هفتهٔ ${fa(previousWeek.weekNo)}` : "هفتهٔ قبل";
+  document.getElementById("compareTitle").textContent = previousWeek
+    ? `🔍 مقایسهٔ هفتهٔ ${fa(previousWeek.weekNo)} و ${fa(week.weekNo)}`
+    : `🔍 مقایسهٔ هفتهٔ ${fa(week.weekNo)}`;
+  if(!previousWeek){
+    document.getElementById("compareBody").innerHTML = `<tr><td colspan="4">برای هفتهٔ اول، دادهٔ هفتهٔ قبل جهت مقایسه موجود نیست.</td></tr>`;
+    return;
+  }
+  const currentAttendance = attendanceStatsFor(week);
+  const previousAttendance = attendanceStatsFor(previousWeek);
+  const currentRate = currentAttendance.possible ? round2(currentAttendance.attended/currentAttendance.possible*100) : 0;
+  const previousRate = previousAttendance.possible ? round2(previousAttendance.attended/previousAttendance.possible*100) : 0;
+  const rows = [
+    {l:"مجموع امتیاز",v1:round2(previousWeek.list.reduce((a,s)=>a+s.total,0)),v2:round2(week.list.reduce((a,s)=>a+s.total,0))},
+    {l:"میانگین امتیاز",v1:round2(previousWeek.list.reduce((a,s)=>a+s.total,0)/previousWeek.list.length),v2:round2(week.list.reduce((a,s)=>a+s.total,0)/week.list.length)},
+    {l:"بیشترین امتیاز",v1:previousWeek.sorted[0].total,v2:week.sorted[0].total},
+    {l:"حضور کامل (نفر)",v1:previousAttendance.fullAttendance,v2:currentAttendance.fullAttendance},
+    {l:"نرخ حضور (درصد)",v1:previousRate,v2:currentRate},
+    ...participationCategoriesFor(week).map(category=>({
+      l:`امتیازدار در ${category.label}`,
+      v1:participationCounts(previousWeek,category),
+      v2:participationCounts(week,category)
+    }))
+  ];
+  document.getElementById("compareBody").innerHTML = rows.map(r=>{
+    const d = round2(r.v2-r.v1);
+    return `<tr><td>${r.l}</td><td>${fa(r.v1)}</td><td>${fa(r.v2)}</td><td class="${d>0?'up':d<0?'down':''}">${d>0?'▲ +':d<0?'▼ ':''}${fa(Math.abs(d))}</td></tr>`;
+  }).join("");
+}
+
+/* PROFILE + ANALYSIS */
+const profileSelect = document.getElementById('profileSelect');
+CURRENT.sorted.forEach(s => {
+  const opt = document.createElement('option');
+  opt.value = s.name; opt.textContent = `${s.avatar} ${s.name}`;
+  profileSelect.appendChild(opt);
+});
+
+function getCategoryAdvice(s, catKey){
+  const val = num(s[catKey]);
+  const vals = CURRENT.list.map(x => num(x[catKey]));
+  const avg = vals.reduce((a,b)=>a+b,0)/N;
+  const max = Math.max(...vals, 0.01);
+
+  if(catKey === "attendance"){
+    if(val >= 7) return {cls:"good", txt:"🌟 حضور کامل داشتی! این یعنی تعهد و نظم. قدر این عادت رو بدون و همین‌طور ادامه بده."};
+    if(val >= 5) return {cls:"warn", txt:`حضورت خوبه (${fa(val)} از ۷) ولی می‌تونی کامل‌تر باشی. هفتهٔ بعد سعی کن همهٔ جلسات رو حاضر باشی.`};
+    return {cls:"bad", txt:"⚠️ حضور کم تو روی امتیاز کل تأثیر منفی داره. هفتهٔ بعد همون تعداد جلسهٔ قبلی رو حاضر شو و جبران کن."};
+  }
+  if(catKey === "absence"){
+    if(val === 0) return {cls:"good", txt:"✅ بدون غیبت! این یعنی تو قابل اعتمادی — همیشه سر کلاس."};
+    return {cls:"bad", txt:`${fa(Math.abs(val))} جلسه غیبت داشتی. غیبت هم امتیاز منفی داره و هم درس رو از دست می‌دی. سعی کن تا آخر ماه صفر بشه.`};
+  }
+  if(catKey === "classActivity"){
+    if(val >= 9) return {cls:"good", txt:`🌟 فوق‌العاده! ${fa(val)} امتیاز از فعالیت کلاسی — تو یکی از فعال‌ترین‌های کلاسی. این انرژی رو حفظ کن.`};
+    if(val >= 5) return {cls:"warn", txt:`فعالیت کلاسیت ${fa(val)} از ۱۱ هست. با یک سوال بیشتر در هر جلسه، راحت می‌تونی به بالای ۹ برسی.`};
+    return {cls:"bad", txt:"⚠️ فعالیت کلاسی کم تو (زیر ۵) روی رتبه اثر گذاشته. هر جلسه حداقل یک سوال بپرس یا یک فعالیت انجام بده."};
+  }
+  if(catKey === "science"){
+    if(val >= 3) return {cls:"good", txt:`🔬 ${fa(val)} امتیاز علمی — عالیه! تو یکی از دانش‌پژوهان کلاسی. به همین مسیر ادامه بده.`};
+    if(val > 0) return {cls:"warn", txt:`فعالیت علمی ${fa(val)} داری، ولی می‌تونی بیشتر باشی. یک تحقیق کوچک یا ارائهٔ کوتاه دربارهٔ ماشین‌های کشاورزی، امتیازت رو دوبرابر می‌کنه.`};
+    return {cls:"bad", txt:"💡 هنوز امتیاز علمی نداری! این ساده‌ترین راه برای جهش رتبه‌ست. یک مقالهٔ کوتاه، یک ویدیو، یا یک توضیح فنی — هرچی — ثبت کن."};
+  }
+  if(catKey === "creativity"){
+    if(val > 0) return {cls:"good", txt:`💡 ${fa(val)} امتیاز خلاقیت — تو جزء معدود هنرجویانی هستی که این ستون رو فعال کرده. افتخار کن!`};
+    return {cls:"bad", txt:"🎨 خلاقیت هنوز صفره! ساده‌ترین راه جهش رتبه — یک ایده، یک راه‌حل تازه، یک ابتکار. فقط ثبتش کن."};
+  }
+  if(catKey === "challenge"){
+    if(!CURRENT.hasChallenge) return {cls:"warn", txt:"این هفته چالش فعال نبود."};
+    if(val >= 12) return {cls:"good", txt:`🎮 ${fa(val)} امتیاز از چالش — عالی! تو یکی از قهرمانان چالش هفته‌ای. این یعنی مطالب کتاب رو عمیق یاد گرفتی.`};
+    if(val >= 6) return {cls:"warn", txt:`چالشت ${fa(val)} از ۲۰. خوبه، ولی می‌تونی بالاتر بری. قبل از چالش، صفحات ۴۱–۵۱ کتاب رو با دقت مرور کن.`};
+    if(val > 0) return {cls:"warn", txt:`فقط ${fa(val)} امتیاز چالش. دو سه بار دیگه امتحان کن — هر بار سوالات تصادفی هستن و شانست بالاتر می‌ره.`};
+    return {cls:"bad", txt:"🎯 هنوز چالش رو شروع نکردی! این بزرگ‌ترین فرصت هفته‌ست. حداقل ۲۰ امتیاز از چالش می‌تونه رتبه‌ت رو چند پله جابه‌جا کنه."};
+  }
+  if(catKey === "service"){
+    if(val > 0) return {cls:"good", txt:`🤝 ${fa(val)} امتیاز خدمت — کار خوبی کردی! یاور مدرسه بودی.`};
+    return {cls:"warn", txt:"🤝 می‌تونی با یک خدمت کوچک به کارگاه یا مدرسه، این ستون رو از صفر تکون بدی. کمک به مرتب‌سازی ابزار یا هم‌کلاسی، یک امتیاز ساده‌ست."};
+  }
+  if(catKey === "discipline"){
+    if(val >= 5.5) return {cls:"good", txt:`🎯 ${fa(val)} از ۶.۵ انضباط — فوق‌العاده! تو نمونهٔ نظم و ادب در کلاسی.`};
+    if(val >= 4) return {cls:"warn", txt:`انضباط ${fa(val)} از ۶.۵ — خوبه. برای کامل شدن، سعی کن به‌موقع سر کلاس باشی و تکالیف رو کامل تحویل بدی.`};
+    return {cls:"bad", txt:"⚠️ انضباط کم تو (زیر ۴) روی خیلی چیزها اثر می‌ذاره. یک هفته تمرین کن همیشه به‌موقع و منظم باشی — تفاوت رو می‌بینی."};
+  }
+  if(catKey === "preStudy"){
+    return {cls:"warn", txt:"این هفته ثبت نشده. از هفته آینده فعال می‌شه!"};
+  }
+  return {cls:"warn", txt:""};
+}
+
+function showProfile(name){
+  const view = document.getElementById('profileView');
+  if(!name){ view.classList.remove('show'); return; }
+  const s = CURRENT.list.find(x => x.name === name);
+  if(!s) return;
+
+  const cats = posCatsFor(CURRENT);
+  const catCards = cats.map(c => {
+    const val = num(s[c.key]);
+    const avg = CURRENT.list.reduce((a,x)=>a+num(x[c.key]),0)/N;
+    const max = Math.max(...CURRENT.list.map(x=>num(x[c.key])), 0.01);
+    const pctV = Math.min(100, (val/max)*100);
+    const pctAvg = Math.min(100, (avg/max)*100);
+    const advice = getCategoryAdvice(s, c.key);
+    return `<div class="pv-cat">
+      <div class="pv-cat-head"><span class="pv-cat-name">${c.icon} ${c.label}</span><span class="pv-cat-val">${fa(val)}</span></div>
+      <div class="pv-cat-bar"><i style="width:${pctV}%"></i><i class="avg" style="width:${pctAvg}%"></i></div>
+      <div class="pv-cat-txt ${advice.cls}">${advice.txt}</div>
+    </div>`;
+  }).join("");
+
+  const badges = s.badges ? s.badges.map(b=>`<span class="chip-b ${b.label.includes('چالش')?'chal':''}">${b.icon} ${b.label}</span>`).join('') : '<span class="chip-b empty">هنوز نشانی ندارد</span>';
+
+  view.innerHTML = `
+    <div class="pv-head"><div class="pv-avatar">${s.avatar}</div><div><div class="pv-name">${s.name}</div><div class="pv-meta">رتبهٔ ${fa(s.rank)} از ${fa(N)} • ${s.prevRank!==null?`${s.rankChange>0?'▲ '+fa(s.rankChange)+' پله':s.rankChange<0?'▼ '+fa(Math.abs(s.rankChange))+' پله':'بدون تغییر'}`:'جدید'}</div></div></div>
+    <div class="pv-stats">
+      <div class="pv-stat"><div class="l">امتیاز کل</div><div class="v">${fa(s.total)}</div></div>
+      <div class="pv-stat"><div class="l">رشد این هفته</div><div class="v">${s.scoreChange>0?'+'+fa(s.scoreChange):fa(s.scoreChange)}</div></div>
+      <div class="pv-stat"><div class="l">نشان‌ها</div><div class="v">${fa(s.badges?s.badges.length:0)}</div></div>
+      <div class="pv-stat"><div class="l">چالش</div><div class="v">${s.challenge==null?'—':fa(s.challenge)}</div></div>
+    </div>
+    <div class="pv-chart">
+      <div class="pv-chart-title">📈 روند ${fa(BUILT.length)} هفته — رتبه (بنفش) و امتیاز (سبز)</div>
+      ${drawIndividualChart(s)}
+    </div>
+    <div style="margin-top:14px;margin-bottom:8px;display:flex;gap:5px;flex-wrap:wrap">${badges}</div>
+    <div class="pv-cats">${catCards}</div>
+    <div style="margin-top:12px;font-size:0.72rem;color:var(--muted);font-weight:700;text-align:center">میلهٔ سبز: تو • میلهٔ آبی کم‌رنگ: میانگین کلاس</div>
+    <div style="display:flex;gap:10px;margin-top:20px;justify-content:center;flex-wrap:wrap">
+      <button class="qw-start" style="width:auto;padding:10px 20px" onclick="shareProfileResult('${s.name}')">📤 اشتراک‌گذاری کارنامه</button>
+      <button class="qw-secondary" style="width:auto;padding:10px 20px" onclick="downloadProfileReportImage('${s.name}')">🖼️ ذخیرهٔ تصویر کارنامه</button>
+      <button class="qw-secondary" style="width:auto;padding:10px 20px" onclick="copyProfileResult('${s.name}')">📋 کپی کارنامه</button>
+      <button class="qw-secondary" style="width:auto;padding:10px 20px" onclick="emailProfileResult('${s.name}')">✉️ ارسال ایمیل</button>
+    </div>
+  `;
+  view.classList.add('show');
+}
+
+function drawIndividualChart(s){
+  const w=560, h=280, pad={l:60,r:40,t:20,b:40};
+  const iW=w-pad.l-pad.r, iH=h-pad.t-pad.b;
+  const maxRank = N + 2;
+  const allScores=[]; BUILT.forEach(wk=>{const st=wk.list.find(x=>x.name===s.name); if(st) allScores.push(st.total);});
+  const maxScore = Math.max(...allScores, 1);
+  const xScale = i => pad.l + (i/(BUILT.length-1))*iW;
+  const yScaleRank = r => pad.t + ((r-1)/(maxRank-1))*iH;
+  const yScaleScore = v => pad.t + iH - (v/maxScore)*iH;
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">`;
+  // Grid
+  for(let i=0;i<=4;i++){
+    const y = pad.t + (i/4)*iH;
+    svg += `<line x1="${pad.l}" y1="${y}" x2="${w-pad.r}" y2="${y}" stroke="rgba(46,158,79,0.08)"/>`;
+  }
+  // X labels
+  BUILT.forEach((wk,i)=>{ svg+=`<text x="${xScale(i)}" y="${h-pad.b+22}" text-anchor="middle" font-size="11" fill="var(--ink)" font-weight="900">هفتهٔ ${fa(wk.weekNo)}</text>`; });
+  // Rank line (inverted so rank 1 is high)
+  const rankPts = []; const scorePts = [];
+  BUILT.forEach((wk,i)=>{
+    const st = wk.list.find(x=>x.name===s.name);
+    if(st){
+      rankPts.push({x:xScale(i), y:yScaleRank(st.rank), v:st.rank});
+      scorePts.push({x:xScale(i), y:yScaleScore(st.total), v:st.total});
+    }
+  });
+  if(rankPts.length>1){
+    svg += `<path d="${rankPts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="none" stroke="#8e7cc3" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4"/>`;
+    rankPts.forEach(p=>{ svg+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="#8e7cc3" stroke="#fff" stroke-width="2"/><text x="${p.x}" y="${p.y-10}" text-anchor="middle" font-size="9" fill="#8e7cc3" font-weight="900">${fa(p.v)}</text>`; });
+  }
+  if(scorePts.length>1){
+    svg += `<path d="${scorePts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="none" stroke="#2e9e4f" stroke-width="3.5" stroke-linecap="round"/>`;
+    scorePts.forEach(p=>{ svg+=`<circle cx="${p.x}" cy="${p.y}" r="6" fill="#2e9e4f" stroke="#fff" stroke-width="2.5"/><text x="${p.x}" y="${p.y-12}" text-anchor="middle" font-size="10" fill="#2e9e4f" font-weight="900">${fa(p.v)}</text>`; });
+  }
+  svg += `</svg>`;
+  return svg;
+}
+
+/* BADGES */
+const BADGE_DEFS = [
+  {icon:"👑",label:"قهرمان هفته",test:s=>s.rank===1},
+  {icon:"📅",label:"حضور کامل",test:s=>num(s.attendance)===attendanceStatsFor(CURRENT).sessionsPerStudent&&num(s.absence)===0},
+  {icon:"✅",label:"بدون غیبت",test:s=>num(s.absence)===0},
+  {icon:"✍️",label:"کلاس‌یار",test:s=>num(s.classActivity)>=5},
+  {icon:"🔬",label:"دانش‌پژوه",test:s=>num(s.science)>0},
+  {icon:"🎮",label:"چالش‌باز",test:s=>s.challenge!=null&&num(s.challenge)>=5},
+  {icon:"🏆",label:"قهرمان چالش",test:s=>s.challenge!=null&&num(s.challenge)>=12},
+  {icon:"🤝",label:"یاور مدرسه",test:s=>num(s.service)>0},
+  {icon:"🎯",label:"منظم",test:s=>num(s.discipline)>=5.5},
+  {icon:"🚀",label:"رو به رشد",test:s=>s.scoreChange>0},
+  {icon:"⬆️",label:"جهش رتبه",test:s=>s.rankChange>=3}
+];
+CURRENT.list.forEach(s => s.badges = BADGE_DEFS.filter(b=>b.test(s)));
+document.getElementById("badgesWall").innerHTML = [...CURRENT.list].sort((a,b)=>b.badges.length-a.badges.length||b.total-a.total).map(s =>
+  `<div class="bcard ${s.rank<=3?'top':''}"><div class="bhead"><span class="bname"><span class="rk-badge">${fa(s.rank)}</span>${s.avatar} <span class="t">${s.name}</span></span><span class="btotal">${fa(s.total)}</span></div><div class="chips">${s.badges.length?s.badges.map(b=>`<span class="chip-b ${b.label.includes('چالش')?'chal':''}">${b.icon} ${b.label}</span>`).join(''):'<span class="chip-b empty">🌱 در انتظار</span>'}</div></div>`
+).join("");
+
+/* QUIZ ENGINE - Module 2 Pages 41-51 */
+let QUIZ_BANK = [];
+let currentQuiz = [];
+let qIndex = 0;
+let score = 0;
+let questionAnswered = false;
+let hintUsedForQuestion = false;
+let stageScores = {2:0, 3:0, 4:0, 5:0, 6:0};
+let userName = '';
+
+function initQuizBank() {
+  QUIZ_BANK = [
+    {type:"mc",level:2,page:43,hint:"در صفحهٔ ۴۳ ببین چه ویژگی‌های مزرعه و محصول در انتخاب وسیلهٔ پاشش مطرح شده‌اند.",q:"برای انتخاب سم‌پاش یک مزرعه، کدام بررسی نقطهٔ شروع بهتری است؟",opts:["نوع محصول و شرایط زمین","رنگ و سال ساخت دستگاه به‌تنهایی","نام سازنده بدون توجه به کاربرد","اندازهٔ مخزن به‌تنهایی"],ans:0},
+    {type:"tf",level:2,page:43,hint:"بخش معرفی انتخاب سم‌پاش را بخوان و ببین آیا یک دستگاه برای همهٔ زمین‌ها مناسب معرفی شده است.",q:"شرایط زمین و نوع محصول در انتخاب سم‌پاش اهمیت دارند.",opts:["صحیح","غلط"],ans:0},
+    {type:"fill",level:2,page:44,hint:"در صفحهٔ ۴۴ به معیارهای انتخاب سم‌پاش و مقیاس زمینی که قرار است پوشش داده شود توجه کن.",q:"یکی از اطلاعات پایه برای برآورد کار سم‌پاشی، .......... زمینی است که باید پوشش داده شود.",ans:"مساحت"},
+    {type:"mc",level:2,page:45,hint:"تصویرها و توضیح‌های صفحهٔ ۴۵ را با نیاز به پوشش تاج درخت مقایسه کن.",q:"هنگام انتخاب دستگاه برای باغ درختی، کدام نیاز را باید جدی‌تر سنجید؟",opts:["رسیدن پاشش به بخش‌های مختلف تاج درخت","رنگ بدنهٔ تراکتور","تعداد چراغ‌های دستگاه","سرعت حرکت در جاده"],ans:0},
+    {type:"tf",level:2,page:53,hint:"صفحهٔ ۵۳ را ببین؛ رابطهٔ سطح زمین با مقدار محلول موردنیاز را دنبال کن.",q:"برای برآورد محلول موردنیاز، مقدار مصرف در هر هکتار باید با مساحت کار در نظر گرفته شود.",opts:["صحیح","غلط"],ans:0},
+    {type:"match",level:2,page:43,hint:"به مثال‌ها و توصیه‌های انتخاب دستگاه در صفحات ۴۳ تا ۴۵ برگرد.",q:"هر نیاز را با تصمیم مناسب در انتخاب سم‌پاش جفت کن:",pairs:[["باغ درختی","توجه به پوشش تاج درخت"],["زمین زراعی ردیفی","توجه به پوشش یکنواخت ردیف‌ها"],["قطعهٔ کوچک","توجه به دسترسی و ظرفیت موردنیاز"]]},
+
+    {type:"mc",level:3,page:44,hint:"در صفحات ۴۳ و ۴۴، معیارهای انتخاب را از جنبهٔ هدف و شرایط اجرای کار بررسی کن.",q:"چرا انتخاب سم‌پاش فقط بر اساس قیمت اولیه تصمیم کاملی نیست؟",opts:["چون تناسب دستگاه با زمین، محصول و کیفیت پوشش هم مهم است","چون قیمت همیشه کیفیت پاشش را تعیین می‌کند","چون مخزن دستگاه هیچ اثری بر کار ندارد","چون همهٔ سم‌پاش‌ها خروجی یکسان دارند"],ans:0},
+    {type:"fill",level:3,page:53,hint:"در متن صفحهٔ ۵۳ واژه‌ای را پیدا کن که مقدار خروجی در واحد زمان را بیان می‌کند.",q:"مقدار مایعی که از نازل در واحد زمان خارج می‌شود، .......... نازل نام دارد.",ans:"دبی"},
+    {type:"match",level:3,page:53,hint:"تعریف‌های مربوط به تنظیم مقدار پاشش را در صفحهٔ ۵۳ مرور کن.",q:"هر اصطلاح را با معنای کاربردی آن تطبیق بده:",pairs:[["دبی","حجم خروجی در واحد زمان"],["کالیبراسیون","تنظیم و سنجش خروجی برای رسیدن به مقدار هدف"],["مقدار مصرف سطحی","حجم محلول برای واحد سطح"]]},
+    {type:"order",level:3,page:60,hint:"راهنمای راه‌اندازی پمپ در صفحهٔ ۶۰ را بخوان؛ راه‌اندازی با آب و تنظیم فشار را از ترتیب کار جدا نکن.",q:"ترتیب منطقی آماده‌سازی و آزمایش پمپ را مرتب کن:",opts:["پمپ را با آب تمیز آزمایشی به کار اندازید","فشار کاری را مطابق راهنمای دستگاه تنظیم کنید","مخزن را با آب پر کنید","اتصالات و وضعیت پمپ را بازبینی کنید"],correctOrder:[2,3,0,1]},
+    {type:"tf",level:3,page:60,hint:"به شکل و توضیح منظم‌کنندهٔ فشار در صفحهٔ ۶۰ رجوع کن.",q:"برای رسیدن به فشار کاری، باید از وسیلهٔ تنظیم فشار و راهنمای دستگاه کمک گرفت، نه از حدس.",opts:["صحیح","غلط"],ans:0},
+    {type:"scenario",level:3,page:44,hint:"معیارهای انتخاب سم‌پاش در صفحات ۴۳ تا ۴۵ را در این موقعیت واقعی به کار ببر.",context:"یک باغدار می‌خواهد در باغی با ردیف‌های درخت و مسیرهای باریک کار کند.",q:"کدام تصمیم پیش از تهیهٔ دستگاه منطقی‌تر است؟",opts:["بررسی دسترسی مسیر و نیاز پوشش تاج درخت","خرید بزرگ‌ترین مخزن موجود","نادیده‌گرفتن فاصلهٔ ردیف‌ها","انتخاب دستگاه فقط بر اساس رنگ"],ans:0},
+
+    {type:"num",level:4,page:53,hint:"رابطهٔ مقدار محلول در هر هکتار و مساحت کل را در صفحهٔ ۵۳ پیدا کن.",q:"اگر مقدار محلول هدف ۱۲ لیتر در هکتار و مساحت کار ۲٫۵ هکتار باشد، حجم کل محلول چند لیتر است؟",ans:30},
+    {type:"scenario",level:4,page:60,hint:"هشدار راه‌اندازی پمپ در صفحهٔ ۶۰ را بخوان و علت آن را به این موقعیت ربط بده.",context:"مخزن خالی است، اما اپراتور می‌خواهد پمپ را برای آزمایش روشن کند.",q:"اقدام درست چیست؟",opts:["ابتدا مخزن را با آب پر کند و طبق راهنما آزمایش کند","پمپ را چند دقیقه خشک روشن کند","فشار را تا بیشترین مقدار بالا ببرد","با بازکردن شیلنگ، جریان را آزمایش کند"],ans:0},
+    {type:"mc",level:4,page:60,hint:"به تصویر گیج و تنظیم‌کنندهٔ فشار و جدول همان صفحه رجوع کن.",q:"وظیفهٔ اصلی تنظیم‌کنندهٔ فشار در مدار سم‌پاش چیست؟",opts:["تنظیم فشار کاری در محدودهٔ موردنیاز","افزایش همیشگی فشار تا بیشترین مقدار","جایگزینی فیلتر و نازل","اندازه‌گیری مساحت زمین"],ans:0},
+    {type:"fill",level:4,page:60,hint:"جملهٔ هشدار پایین صفحهٔ ۶۰ را پیدا کن؛ چه چیزی نباید هنگام کار پمپ کم باشد؟",q:"پمپ را نباید بدون .......... به کار انداخت؛ این کار می‌تواند به آن آسیب بزند.",ans:"آب"},
+    {type:"order",level:4,page:63,hint:"در صفحهٔ ۶۳ ترتیب بازکردن و تعویض دیافراگم را با نکتهٔ ایمنی پیش از شروع مرور کن.",q:"مراحل کلی تعویض دیافراگم را به ترتیب ایمن مرتب کن:",opts:["فشار را تخلیه و منبع نیرو را قطع کنید","روغن پمپ را طبق دستور تخلیه کنید","درپوش و اجزای لازم را باز کنید","دیافراگم مناسب را نصب و پمپ را طبق دستور ببندید"],correctOrder:[0,1,2,3]},
+    {type:"think",level:4,page:53,hint:"توضیح کالیبراسیون و مقدار مصرف در صفحهٔ ۵۳ را با پیامد کم‌پاشی و بیش‌پاشی مقایسه کن.",q:"کالیبراسیون پیش از کار چه کمکی می‌کند؟",opts:["نزدیک‌کردن مقدار پاشش به مقدار هدف و سطح موردنظر","افزایش بی‌قیدوشرط مقدار محلول","حذف نیاز به شناخت محصول","یکسان‌کردن همهٔ دستگاه‌ها بدون اندازه‌گیری"],ans:0},
+
+    {type:"scenario",level:5,page:53,hint:"محاسبهٔ مقدار محلول را در صفحهٔ ۵۳ دنبال کن و واحد لیتر در هکتار را با سطح مزرعه ترکیب کن.",context:"مقدار هدف ۱۸ لیتر در هکتار است و قرار است ۳٫۵ هکتار سم‌پاشی شود.",q:"چه حجمی از محلول برای کل سطح برآورد می‌شود؟",opts:["۶۳ لیتر","۲۱ لیتر","۱۸ لیتر","۶٫۳ لیتر"],ans:0},
+    {type:"scenario",level:5,page:60,hint:"جدول و توضیح کنترل فشار در صفحهٔ ۶۰ را بررسی کن؛ پیش از هر تنظیم، از ایمنی و دستورالعمل پیروی کن.",context:"فشارسنج هنگام کار نوسان دارد و الگوی پاشش یکنواخت نیست.",q:"بهترین واکنش اولیه چیست؟",opts:["کار را ایمن متوقف و پس از بررسی اتصالات و تنظیم فشار طبق راهنما عیب‌یابی کنید","فشار را بی‌درنگ تا بیشترین حد افزایش دهید","فشارسنج را از مدار جدا کنید","سرعت کار را زیاد کنید و ادامه دهید"],ans:0},
+    {type:"match",level:5,page:60,hint:"نام اجزا و برچسب‌های شکل پمپ در صفحهٔ ۶۰ را بخوان.",q:"هر جزء را با نقشی که در شکل و توضیح آمده جفت کن:",pairs:[["فشارسنج","نشان‌دادن فشار مدار"],["تنظیم‌کنندهٔ فشار","تنظیم فشار کاری"],["مسیر برگشت","بازگرداندن جریان اضافی به مخزن"]]},
+    {type:"order",level:5,page:63,hint:"توضیح و شکل‌های صفحات ۶۲ و ۶۳ را مرور کن و ترتیب ایمن را از ترتیب بازکردن قطعات تشخیص بده.",q:"برای بازبینی و تعویض دیافراگم، ترتیب مناسب را مرتب کن:",opts:["پمپ را از منبع نیرو جدا و فشار را تخلیه کنید","روغن را طبق دستور تخلیه و محل کار را آماده کنید","قطعات پوشاننده را باز و دیافراگم را بررسی کنید","دیافراگم را جایگزین و پس از مونتاژ طبق راهنما آزمایش کنید"],correctOrder:[0,1,2,3]},
+    {type:"mc",level:5,page:60,hint:"جدول فشار صفحهٔ ۶۰ را همراه با مشخصات همان پمپ بخوان؛ به تفاوت فشار مجاز در حالت کاسه‌بادی و کار توجه کن.",q:"چرا فشار کاری را نباید بدون توجه به جدول یا مشخصات پمپ انتخاب کرد؟",opts:["محدودهٔ فشار به نوع پمپ و وضعیت کار وابسته است","بیشترین فشار همیشه بهترین پوشش را می‌دهد","فشارسنج فقط برای زیبایی نصب شده است","فشار هیچ ارتباطی با کیفیت پاشش ندارد"],ans:0},
+    {type:"tf",level:5,page:60,hint:"هشدار راه‌اندازی پایین صفحهٔ ۶۰ را دوباره بخوان.",q:"اگر پمپ برای مدت کوتاه روشن باشد، کارکردن آن بدون آب بی‌خطر است.",opts:["صحیح","غلط"],ans:1},
+
+    {type:"think",level:6,page:43,hint:"صفحات ۴۳ تا ۴۵ را برای معیارهای انتخاب مرور کن و هر گزینه را با شرایط زمین و هدف کار بسنج.",context:"یک گروه هم زمین زراعی ردیفی و هم باغ درختی دارد.",q:"چرا انتخاب یک دستگاه بر اساس نیاز یکی از این دو محیط ممکن است برای محیط دیگر مناسب نباشد؟",opts:["الگوی پوشش، دسترسی و ویژگی محصول در دو محیط متفاوت است و باید با کاربرد تطبیق داده شود","چون همهٔ محصولات به یک نوع پوشش نیاز دارند","چون فقط اندازهٔ مخزن تعیین‌کننده است","چون نوع زمین هیچ اثری بر انتخاب ندارد"],ans:0},
+    {type:"scenario",level:6,page:53,hint:"به بخش مقدار مصرف و محاسبهٔ سطح در صفحهٔ ۵۳ برگرد؛ پاسخ باید مقدار هدف را با مساحت واقعی هماهنگ کند.",context:"اپراتور متوجه می‌شود سطح باقی‌مانده کمتر از برآورد اولیه است، ولی محلول برای کل سطح قبلی آماده شده است.",q:"پیش از ادامه چه تصمیمی از نظر کالیبراسیون و مقدار مصرف درست‌تر است؟",opts:["برآورد را با سطح واقعی بازبینی و مقدار پاشش را طبق دستور تنظیم کند","همهٔ محلول را روی بخش باقی‌مانده تخلیه کند","سرعت را بدون اندازه‌گیری تغییر دهد","محاسبهٔ مقدار مصرف را کنار بگذارد"],ans:0},
+    {type:"num",level:6,page:53,hint:"واحد مصرف در هکتار را در مساحت ضرب کن و حاصل را با واحد لیتر گزارش بده.",q:"برای مصرف ۱۶ لیتر در هکتار در زمینی به مساحت ۲٫۷۵ هکتار، حجم کل محلول چند لیتر می‌شود؟",ans:44},
+    {type:"match",level:6,page:60,hint:"شکل پمپ و جدول صفحهٔ ۶۰ را با پرسش تشخیصی تطبیق بده؛ از تنظیم خودسرانه پرهیز کن.",q:"هر مشاهده را با بررسی مناسب آن مرتبط کن:",pairs:[["خوانش فشار","مقایسه با محدودهٔ جدول و تنظیم‌کننده"],["نوسان فشار","بازبینی ایمن اتصالات و عملکرد مدار"],["پمپ پیش از راه‌اندازی","اطمینان از وجود آب در مخزن"]]},
+    {type:"order",level:6,page:63,hint:"با مراجعه به شکل‌ها و دستورهای صفحات ۶۰ تا ۶۳، از ایمن‌سازی تا آزمایش نهایی را بازسازی کن.",q:"مسیر کامل و ایمن کار روی پمپ را مرتب کن:",opts:["توقف دستگاه، قطع نیرو و تخلیهٔ فشار","بررسی و تعویض قطعه طبق دستور کتاب و مشخصات سازنده","مونتاژ مجدد و کنترل روغن طبق راهنما","آزمایش کنترل‌شده با آب تمیز و بررسی نشتی"],correctOrder:[0,1,2,3]},
+    {type:"think",level:6,page:63,hint:"صفحهٔ ۶۳ و شکل‌های نصب دیافراگم را بخوان؛ به آب‌بندی، ترتیب قطعات و پیامد مونتاژ نادرست فکر کن.",q:"چرا در تعویض دیافراگم باید ترتیب نصب و بستن قطعات مطابق دستور رعایت شود؟",opts:["برای حفظ آب‌بندی و عملکرد درست پمپ و جلوگیری از نشتی یا آسیب","چون ترتیب فقط ظاهر دستگاه را تغییر می‌دهد","برای اینکه فشار پمپ همیشه بیشینه شود","چون قطعات پس از بازشدن دیگر نیازی به بازبینی ندارند"],ans:0}
+  ];
+}
+
+// فهرست مجاز از اسامی واقعی هنرجویان همین هفته ساخته می‌شود.
+// محدودیت تلاش در این نسخه در مرورگر هر دستگاه نگهداری می‌شود.
+const QUIZ_MAX_ATTEMPTS = 2;
+const QUIZ_ATTEMPT_PREFIX = 'agriLeague_quiz_week7_attempts_';
+function normalizeStudentName(value) {
+  return String(value || '')
+    .replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک')
+    .replace(/[\u200c\u200f\u200e]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function findRegisteredStudent(value) {
+  const wanted = normalizeStudentName(value);
+  if (!wanted) return null;
+  return CURRENT.list.find(s => normalizeStudentName(s.name) === wanted) || null;
+}
+function attemptStorageKey(studentName) {
+  return QUIZ_ATTEMPT_PREFIX + encodeURIComponent(normalizeStudentName(studentName));
+}
+function getQuizAttempts(studentName) {
+  try { return Math.max(0, Math.min(999, parseInt(localStorage.getItem(attemptStorageKey(studentName)) || '0', 10) || 0)); }
+  catch (e) { return 0; }
+}
+function setQuizAttempts(studentName, count) {
+  try { localStorage.setItem(attemptStorageKey(studentName), String(count)); return true; }
+  catch (e) { return false; }
+}
+function updateQuizAttemptHint() {
+  const input = document.getElementById('quizName');
+  const hint = document.getElementById('quizEntryHint');
+  if (!input || !hint) return;
+  const student = findRegisteredStudent(input.value);
+  if (!student) {
+    hint.textContent = '🔒 فقط نام دقیق هنرجویان ثبت‌شده در فهرست کلاس پذیرفته می‌شود.';
+    hint.style.color = '#9b6b16';
+    return;
+  }
+  const left = QUIZ_MAX_ATTEMPTS - getQuizAttempts(student.name);
+  hint.textContent = left > 0 ? `✅ ${student.name}؛ ${fa(left)} نوبت شرکت باقی مانده است.` : '⛔ سهمیه دو نوبت شرکت شما تکمیل شده است.';
+  hint.style.color = left > 0 ? '#218447' : '#c0392b';
+}
+const REPAIR_CASE_STAGES = [
+  {
+    prompt: 'پمپ صدای غیرعادی دارد و فشار خروجی نوسان می‌کند. محتمل‌ترین سرنخ چیست؟',
+    options: [
+      'پهن بودن بوم سم‌پاش',
+      'ورود هوا به مسیر مکش یا ایراد شیر یک‌طرفه',
+      'پر بودن مخزن آب',
+      'رنگ بدنهٔ دستگاه'
+    ],
+    answer: 1,
+    explanation: 'ورود هوا یا ایراد شیرهای یک‌طرفه می‌تواند باعث افت و نوسان فشار شود؛ برای تشخیص قطعی باید راهنمای سازنده و نظر مربی بررسی شود.'
+  },
+  {
+    prompt: 'پیش از هر بررسی فنی، کدام کار ایمن‌تر است؟',
+    options: [
+      'دستگاه را خاموش و منبع نیرو را قطع کنیم؛ سپس طبق دفترچه از بی‌فشار بودن آن مطمئن شویم.',
+      'فشار پمپ را بیشتر کنیم تا عیب مشخص شود.',
+      'هنگام کار دستگاه، اتصال شیلنگ را باز کنیم.',
+      'برای آزمایش، مخزن را با سم پر کنیم.'
+    ],
+    answer: 0,
+    explanation: 'خاموش‌کردن و ایمن‌سازی دستگاه مقدم است. بررسی واقعی باید با تجهیزات خالی و آب تمیز، طبق دفترچه و زیر نظر مربی انجام شود.'
+  },
+  {
+    prompt: 'پس از ایمن‌سازی، کدام بررسی اولیه منطقی‌تر است؟',
+    options: [
+      'بازکردن پمپ در حالی که هنوز فشار دارد.',
+      'بالابردن خودسرانهٔ فشار کاری.',
+      'بررسی گرفتگی فیلتر و اتصالات مسیر مکش طبق راهنمای دستگاه.',
+      'آزمایش پاشش سم در محیط کارگاه.'
+    ],
+    answer: 2,
+    explanation: 'فیلتر یا اتصال نامناسب در مسیر مکش می‌تواند جریان را مختل کند. هر بازبینی باید فقط پس از ایمن‌سازی و با نظارت مربی انجام شود.'
+  }
+];
+let repairCaseIndex = 0;
+let repairCaseScore = 0;
+let repairCaseAnswered = false;
+
+function openRepairCase() {
+  repairCaseIndex = 0;
+  repairCaseScore = 0;
+  repairCaseAnswered = false;
+  document.querySelector('.quiz-head h3').textContent = '🧩 پروندهٔ مرموز تعمیرگاه';
+  document.getElementById('quizModal').classList.add('open');
+  renderRepairCase();
+}
+
+function renderRepairCase() {
+  const body = document.getElementById('quizBody');
+  if(repairCaseIndex >= REPAIR_CASE_STAGES.length) {
+    renderRepairCaseResult();
+    return;
+  }
+  const stage = REPAIR_CASE_STAGES[repairCaseIndex];
+  const progress = Math.round(((repairCaseIndex + 1) / REPAIR_CASE_STAGES.length) * 100);
+  body.innerHTML = `
+    <div class="case-brief">
+      <div class="case-icon" aria-hidden="true">🧰</div>
+      <div><h4>پرونده: پمپ کم‌فشار</h4><p>پمپ صدای غیرعادی دارد و فشار خروجی گاهی کم‌وزیاد می‌شود. برای حل پرونده، سرنخ‌ها را بررسی کن.</p></div>
+    </div>
+    <div class="case-safety">⚠️ این یک شبیه‌سازی آموزشی است؛ برای کار واقعی از سم استفاده نکن و هر بررسی را فقط طبق دفترچه و با نظارت مربی انجام بده.</div>
+    <div class="case-progress"><span>مرحلهٔ ${fa(repairCaseIndex + 1)} از ${fa(REPAIR_CASE_STAGES.length)}</span><span>امتیاز تمرینی: ${fa(repairCaseScore)} از ${fa(REPAIR_CASE_STAGES.length * 10)}</span></div>
+    <div class="qp-bar"><i style="width:${progress}%"></i></div>
+    <section class="case-question">
+      <span class="stage-badge">🔎 بررسی سرنخ</span>
+      <h4>${stage.prompt}</h4>
+      <div class="case-options">${stage.options.map((option, index) => `<button type="button" class="qopt case-option" onclick="answerRepairCase(${index})">${option}</button>`).join('')}</div>
+      <div id="repairCaseFeedback" aria-live="polite"></div>
+    </section>
+  `;
+}
+
+function answerRepairCase(selectedIndex) {
+  if(repairCaseAnswered) return;
+  repairCaseAnswered = true;
+  const stage = REPAIR_CASE_STAGES[repairCaseIndex];
+  const isCorrect = selectedIndex === stage.answer;
+  if(isCorrect) repairCaseScore += 10;
+  playQuizFeedbackSound(isCorrect);
+  document.querySelectorAll('.case-option').forEach((button, index) => {
+    button.disabled = true;
+    if(index === stage.answer) button.classList.add('correct');
+    else if(index === selectedIndex) button.classList.add('wrong');
+  });
+  const feedback = document.getElementById('repairCaseFeedback');
+  feedback.className = `case-feedback ${isCorrect ? 'ok' : 'no'}`;
+  feedback.innerHTML = `${isCorrect ? '✅ انتخاب درست بود.' : `❌ پاسخ بهتر: ${stage.options[stage.answer]}.`} ${stage.explanation}`;
+  const nextButton = document.createElement('button');
+  nextButton.type = 'button';
+  nextButton.className = 'qnext';
+  nextButton.textContent = repairCaseIndex === REPAIR_CASE_STAGES.length - 1 ? 'دیدن نتیجهٔ پرونده' : 'سرنخ بعدی';
+  nextButton.onclick = advanceRepairCase;
+  feedback.appendChild(nextButton);
+}
+
+function advanceRepairCase() {
+  repairCaseIndex += 1;
+  repairCaseAnswered = false;
+  renderRepairCase();
+}
+
+function renderRepairCaseResult() {
+  const title = repairCaseScore === 30 ? 'استاد عیب‌یابی!' : repairCaseScore >= 20 ? 'کارآموز دقیق!' : 'تلاشگر تعمیرگاه!';
+  const icon = repairCaseScore === 30 ? '🏆' : repairCaseScore >= 20 ? '🌟' : '🔧';
+  document.getElementById('quizBody').innerHTML = `
+    <div class="quiz-result">
+      <div class="qr-level">${icon}</div>
+      <div class="qr-title">${title}</div>
+      <div class="qr-score">${fa(repairCaseScore)} از ${fa(REPAIR_CASE_STAGES.length * 10)} امتیاز تمرینی</div>
+      <p class="qr-marks">دقت در عیب‌یابی و ایمنی، هر دو مهم‌اند.</p>
+      <div class="case-safety">این امتیاز تمرینی است و به جدول رسمی لیگ اضافه نمی‌شود.</div>
+      <button class="qw-start" onclick="openRepairCase()">🔁 بازی دوباره</button>
+      <button class="qw-secondary" onclick="closeQuiz()">بستن</button>
+    </div>
+  `;
+}
+
+function openQuiz() {
+  document.querySelector('.quiz-head h3').textContent = '🔥 چالش هفته — ص ۴۳ تا ۶۳';
+  const modal = document.getElementById('quizModal');
+  modal.classList.add('open');
+  document.getElementById('quizBody').innerHTML = `
+    <div class="quiz-welcome">
+      <div class="challenge-sticker" role="img" aria-label="راهنمای تصویری چالش کاربرد و تعمیر ماشین‌های داشت زراعی و باغی"><img src="images/challenge-photo.jpg.png" alt=""><span aria-hidden="true">راهنمای چالش</span></div>
+      <h4>چالش هفتهٔ ۷ — کاربرد و تعمیر ماشین‌های داشت زراعی و باغی</h4>
+      <p>۳۰ سؤال از صفحات ۴۳ تا ۶۳ کتاب<br>حداکثر ۱۲۰ امتیاز، معادل ۴ نمره • امتیاز هر سؤال متناسب با سختی: ۲ تا ۶</p>
+      <p>راهنمای هر سؤال به صفحه و بخش مرتبط کتاب هدایت می‌کند؛ استفاده از راهنما یک امتیاز از همان سؤال کم می‌کند.</p>
+      <input type="text" id="quizName" autocomplete="name" placeholder="نام و نام خانوادگی دقیق خود را وارد کنید..." oninput="updateQuizAttemptHint()" onblur="updateQuizAttemptHint()" />
+      <p id="quizEntryHint" style="font-size:.82rem;font-weight:800;margin:8px 0 12px">🔒 فقط هنرجویان ثبت‌شده در فهرست کلاس مجاز به ورود هستند.</p>
+      <button class="qw-start" onclick="startQuiz()">شروع چالش</button>
+      <button class="qw-secondary" onclick="closeQuiz()">انصراف</button>
+    </div>
+  `;
+}
+
+function closeQuiz() {
+  document.getElementById('quizModal').classList.remove('open');
+  document.querySelector('.quiz-head h3').textContent = '🔥 چالش هفته — ص ۴۳ تا ۶۳';
+  document.getElementById('confetti').innerHTML = '';
+}
+
+function shuffleArray(arr) {
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startQuiz() {
+  const enteredName = document.getElementById('quizName')?.value || '';
+  const registeredStudent = findRegisteredStudent(enteredName);
+  if (!registeredStudent) {
+    const hint = document.getElementById('quizEntryHint');
+    if (hint) { hint.textContent = '⛔ این نام در فهرست هنرجویان وجود ندارد. نام و نام خانوادگی را دقیقاً مطابق فهرست وارد کنید.'; hint.style.color = '#c0392b'; }
+    document.getElementById('quizName')?.focus();
+    return;
+  }
+  userName = registeredStudent.name;
+  const usedAttempts = getQuizAttempts(userName);
+  if (usedAttempts >= QUIZ_MAX_ATTEMPTS) {
+    const hint = document.getElementById('quizEntryHint');
+    if (hint) { hint.textContent = '⛔ هر هنرجو فقط دو بار مجاز به شرکت است و سهمیه شما تکمیل شده است.'; hint.style.color = '#c0392b'; }
+    return;
+  }
+  if (!setQuizAttempts(userName, usedAttempts + 1)) {
+    alert('ذخیره سهمیه شرکت در این مرورگر امکان‌پذیر نیست. لطفاً تنظیمات مرورگر را بررسی کنید.');
+    return;
+  }
+  
+  currentQuiz = shuffleArray([...QUIZ_BANK]);
+  qIndex = 0;
+  score = 0;
+  stageScores = {2:0, 3:0, 4:0, 5:0, 6:0};
+  
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const body = document.getElementById('quizBody');
+  if (qIndex >= currentQuiz.length) {
+    showResult();
+    return;
+  }
+  
+  const q = currentQuiz[qIndex];
+  questionAnswered = false;
+  hintUsedForQuestion = false;
+  const progress = ((qIndex) / currentQuiz.length) * 100;
+  
+  let qTypeLabel = '';
+  let qTypeClass = '';
+  if (q.type === 'mc') { qTypeLabel = 'چهارگزینه‌ای'; qTypeClass = ''; }
+  else if (q.type === 'tf') { qTypeLabel = 'صحیح / غلط'; qTypeClass = 'tf'; }
+  else if (q.type === 'fill') { qTypeLabel = 'جای خالی'; qTypeClass = 'fill'; }
+  else if (q.type === 'num') { qTypeLabel = 'محاسباتی'; qTypeClass = 'num'; }
+  else if (q.type === 'match') { qTypeLabel = 'تطبیق'; qTypeClass = 'match'; }
+  else if (q.type === 'order') { qTypeLabel = 'مرتب‌سازی'; qTypeClass = 'order'; }
+  else if (q.type === 'scenario') { qTypeLabel = 'سناریو'; qTypeClass = 'scenario'; }
+  else if (q.type === 'think') { qTypeLabel = 'مفهومی'; qTypeClass = 'think'; }
+
+  let html = `
+    <div class="score-live">
+      <span class="sl-lbl">امتیاز شما: <span class="sl-val">${score}</span></span>
+      <span class="sl-marks">سوال ${qIndex + 1} از ${currentQuiz.length}</span>
+    </div>
+    <div class="quiz-progress">
+      <div class="qp-bar"><i style="width:${progress}%"></i></div>
+      <div class="qp-info"><span>مرحله ${q.level}</span><span>${qTypeLabel}</span></div>
+    </div>
+    <div class="quiz-question">
+      <span class="stage-badge s${q.level}">سختی: ${q.level}</span>
+      <span class="q-points">${q.level} امتیاز</span>
+      <span class="qtype ${qTypeClass}">${qTypeLabel}</span>
+      ${q.context ? `<div class="scenario-context">📋 ${q.context}</div>` : ''}
+      <h4>${q.q}</h4>
+      ${q.page ? `<div class="q-book-reference">📚 ارجاع کتاب: صفحهٔ ${fa(q.page)}</div>` : ''}
+  `;
+
+  if (q.type === 'mc' || q.type === 'tf' || q.type === 'scenario' || q.type === 'think') {
+    const opts = q.type === 'tf' ? ['صحیح', 'غلط'] : q.opts;
+    html += `<div class="quiz-options" id="quizOptions">`;
+    opts.forEach((opt, i) => {
+      html += `<button class="qopt" onclick="answerMC(${i}, ${q.ans}, ${q.level})">${opt}</button>`;
+    });
+    html += `</div>`;
+  } else if (q.type === 'fill' || q.type === 'num') {
+    html += `
+      <input type="text" class="fill-input" id="fillInput" placeholder="پاسخ خود را وارد کنید..." onkeypress="if(event.key==='Enter') answerFill(${q.level})">
+      <button class="fill-submit" onclick="answerFill(${q.level})">ثبت پاسخ</button>
+    `;
+  } else if (q.type === 'match') {
+    html += `<div class="match-wrap">`;
+    html += `<div class="match-col">` + q.pairs.map((p, i) => `<button class="match-item" data-side="left" data-idx="${i}" onclick="selectMatch(this)">${p[0]}</button>`).join('') + `</div>`;
+    html += `<div class="match-col">` + shuffleArray([...q.pairs]).map(p => `<button class="match-item" data-side="right" data-val="${p[1]}" onclick="selectMatch(this)">${p[1]}</button>`).join('') + `</div>`;
+    html += `</div><button class="match-submit" onclick="submitMatch(${q.level})">ثبت تطبیق‌ها</button>`;
+  } else if (q.type === 'order') {
+    html += `<div class="order-wrap" id="orderWrap">`;
+    const shuffled = shuffleArray(q.opts.map((o, i) => ({ text: o, orig: i })));
+    shuffled.forEach((item, i) => {
+      html += `<div class="order-item" data-id="${item.orig}"><span class="order-num">${i+1}</span><span class="order-txt">${item.text}</span><div class="order-btns"><button class="order-btn" onclick="moveOrder(this,-1)">▲</button><button class="order-btn" onclick="moveOrder(this,1)">▼</button></div></div>`;
+    });
+    html += `</div><button class="order-submit" onclick="submitOrder(${q.level})">ثبت ترتیب</button>`;
+  }
+
+  html += `<div class="hint-row"><button class="btn-hint" onclick="showHint()">💡 راهنمایی</button></div><div class="hint-box" id="hintBox"></div>`;
+  html += `<div class="qfeedback" id="qFeedback"></div></div>`;
+  body.innerHTML = html;
+}
+
+let selectedLeft = null;
+let selectedRight = null;
+
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  const side = el.dataset.side;
+  if (side === 'left') {
+    document.querySelectorAll('.match-item[data-side="left"]').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedLeft = el;
+  } else {
+    document.querySelectorAll('.match-item[data-side="right"]').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedRight = el;
+  }
+  
+  if (selectedLeft && selectedRight) {
+    selectedLeft.classList.remove('selected');
+    selectedRight.classList.remove('selected');
+    selectedLeft.classList.add('matched');
+    selectedRight.classList.add('matched');
+    selectedLeft.dataset.paired = selectedRight.dataset.val;
+    selectedRight.dataset.paired = selectedLeft.dataset.idx;
+    selectedLeft = null;
+    selectedRight = null;
+  }
+}
+
+function submitMatch(level) {
+  if(questionAnswered) return;
+  const q = currentQuiz[qIndex];
+  let correct = 0;
+  document.querySelectorAll('.match-item[data-side="left"]').forEach(el => {
+    const idx = el.dataset.idx;
+    const expected = q.pairs[idx][1];
+    if (el.dataset.paired === expected) correct++;
+  });
+  
+  if (correct === q.pairs.length) {
+    awardQuestionPoints(level);
+    showFeedback(true, `آفرین! همه ${q.pairs.length} مورد درست بود.`);
+  } else {
+    showFeedback(false, `تعداد صحیح: ${correct} از ${q.pairs.length}`);
+  }
+}
+
+function moveOrder(btn, dir) {
+  const item = btn.closest('.order-item');
+  const wrap = document.getElementById('orderWrap');
+  const items = [...wrap.children];
+  const idx = items.indexOf(item);
+  if (dir === -1 && idx > 0) {
+    wrap.insertBefore(item, items[idx - 1]);
+  } else if (dir === 1 && idx < items.length - 1) {
+    wrap.insertBefore(item, items[idx + 1].nextSibling);
+  }
+  updateOrderNums();
+}
+
+function updateOrderNums() {
+  const items = document.querySelectorAll('.order-item');
+  items.forEach((item, i) => item.querySelector('.order-num').textContent = i + 1);
+}
+
+function submitOrder(level) {
+  if(questionAnswered) return;
+  const q = currentQuiz[qIndex];
+  const items = [...document.querySelectorAll('.order-item')];
+  const currentOrder = items.map(item => parseInt(item.dataset.id));
+  const isCorrect = currentOrder.every((val, i) => val === q.correctOrder[i]);
+  
+  if (isCorrect) {
+    awardQuestionPoints(level);
+    showFeedback(true, 'عالی! ترتیب کاملاً درست است.');
+  } else {
+    showFeedback(false, 'ترتیب صحیح نبود. دوباره تلاش کن.');
+  }
+}
+
+function answerMC(selected, correct, level) {
+  if(questionAnswered) return;
+  const btns = document.querySelectorAll('.qopt');
+  btns.forEach(b => b.disabled = true);
+  
+  if (selected === correct) {
+    btns[selected].classList.add('correct');
+    awardQuestionPoints(level);
+    showFeedback(true, 'پاسخ صحیح! 🌟');
+  } else {
+    btns[selected].classList.add('wrong');
+    btns[correct].classList.add('correct');
+    showFeedback(false, `پاسخ صحیح: ${btns[correct].textContent}`);
+  }
+}
+
+
+function answerFill(level) {
+  if(questionAnswered) return;
+  const q = currentQuiz[qIndex];
+  const inputEl = document.getElementById('fillInput');
+  const submitBtn = document.querySelector('.fill-submit');
+
+  if (!inputEl || inputEl.disabled) return;
+
+  const input = inputEl.value.trim();
+  if (!input) {
+    inputEl.focus();
+    return;
+  }
+
+  // تبدیل اعداد فارسی و عربی به انگلیسی
+  function normalizeAnswer(value) {
+    return String(value)
+      .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/٫/g, '.')
+      .replace(/[٬،,]/g, '')
+      .replace(/ي/g, 'ی')
+      .replace(/ك/g, 'ک')
+      .replace(/\s/g, '')
+      .trim();
+  }
+
+  const userAnswer = normalizeAnswer(input);
+  const correctAnswer = normalizeAnswer(q.ans);
+
+  let isCorrect = false;
+
+  if (q.type === 'num') {
+    const userNumber = Number(userAnswer);
+    const correctNumber = Number(correctAnswer);
+
+    isCorrect =
+      Number.isFinite(userNumber) &&
+      Number.isFinite(correctNumber) &&
+      Math.abs(userNumber - correctNumber) < 0.000001;
+  } else {
+    isCorrect = userAnswer === correctAnswer;
+  }
+
+  // جلوگیری از ثبت چندباره پاسخ
+  inputEl.disabled = true;
+  if (submitBtn) submitBtn.disabled = true;
+
+  if (isCorrect) {
+    awardQuestionPoints(level);
+    showFeedback(true, 'پاسخ صحیح! 🎉');
+  } else {
+    showFeedback(false, `پاسخ صحیح: ${q.ans}`);
+  }
+}
+
+
+function showHint() {
+  if(questionAnswered || hintUsedForQuestion) return;
+  const q = currentQuiz[qIndex];
+  const box = document.getElementById('hintBox');
+  box.classList.add('show');
+  box.textContent = `💡 ${q.hint || 'به صفحهٔ ارجاع‌شده در کتاب برگرد و دلیل پاسخ را از متن یا شکل پیدا کن.'}`;
+  hintUsedForQuestion = true;
+  const hintButton = document.querySelector('.btn-hint');
+  if(hintButton) hintButton.disabled = true;
+}
+
+function awardQuestionPoints(level) {
+  const points = Math.max(0, level - (hintUsedForQuestion ? 1 : 0));
+  score += points;
+  stageScores[level] += points;
+}
+
+function showFeedback(isOk, msg) {
+  questionAnswered = true;
+  playQuizFeedbackSound(isOk);
+  document.querySelectorAll('.match-item,.match-submit,.order-btn,.order-submit,.qopt,.fill-input,.fill-submit').forEach(el => el.disabled = true);
+  const fb = document.getElementById('qFeedback');
+  fb.className = 'qfeedback ' + (isOk ? 'ok' : 'no');
+  fb.innerHTML = `${isOk ? '✅' : '❌'} ${msg}<span class="fb-total">امتیاز فعلی: ${score}</span>`;
+  
+  const btn = document.createElement('button');
+  btn.className = 'qnext';
+  btn.textContent = qIndex === currentQuiz.length - 1 ? 'مشاهده نتیجه' : 'سوال بعدی';
+  btn.onclick = () => { qIndex++; renderQuestion(); };
+  fb.appendChild(btn);
+}
+
+function buildQuizShareText() {
+  const totalQ = currentQuiz.length;
+  const maxScore = currentQuiz.reduce((a, q) => a + q.level, 0);
+  const percent = maxScore ? Math.round(score / maxScore * 100) : 0;
+  const grade = maxScore ? score / maxScore * 4 : 0;
+  const used = getQuizAttempts(userName);
+  const left = Math.max(0, QUIZ_MAX_ATTEMPTS - used);
+  return `🏆 کارنامه چالش لیگ ماشین‌های کشاورزی — هفته ${fa(CURRENT.weekNo)}\n` +
+    `👤 هنرجو: ${userName}\n` +
+    `🎯 امتیاز: ${fa(score)} از ${fa(maxScore)}\n` +
+    `🎓 نمره معادل: ${fa(grade)} از ۴\n` +
+    `📊 درصد موفقیت: ${fa(percent)}٪\n` +
+    `📝 تعداد سوالات: ${fa(totalQ)}\n` +
+    `🔁 نوبت باقی‌مانده: ${fa(left)} از ${fa(QUIZ_MAX_ATTEMPTS)}\n` +
+    `🌾 لیگ هنرجویان ماشین‌های کشاورزی` +
+    (getLeagueUrl() ? `\n🔗 لینک لیگ: ${getLeagueUrl()}` : '');
+}
+async function shareQuizResult() {
+  const text = buildQuizShareText();
+  if (navigator.share) {
+    try { await navigator.share({ title: 'کارنامه چالش لیگ ماشین‌های کشاورزی', text, url: getLeagueUrl() || undefined }); return; }
+    catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  try {
+    await downloadQuizReportImage();
+  } catch (error) {
+    alert(`اشتراک‌گذاری در این مرورگر در دسترس نبود و تصویر کارنامه ساخته نشد: ${error.message}`);
+  }
+}
+async function copyQuizResult() {
+  const text = buildQuizShareText();
+  try {
+    await copyText(text);
+    alert('کارنامه کپی شد؛ آن را در پیام‌رسان موردنظر جای‌گذاری کنید.');
+  } catch (error) {
+    prompt('کپی خودکار در دسترس نیست؛ متن کارنامه را کپی کنید:', text);
+  }
+}
+
+function getLeagueUrl() {
+  return /^https?:$/.test(window.location.protocol) ? window.location.href : '';
+}
+
+async function copyText(text) {
+  if(navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  const copied = document.execCommand('copy');
+  area.remove();
+  if(!copied) throw new Error('Clipboard copy was rejected by the browser.');
+}
+
+function buildProfileReport(name) {
+  const student = CURRENT.list.find(item => item.name === name);
+  if(!student) return null;
+  const lines = [
+    `📊 کارنامه لیگ ماشین‌های کشاورزی — هفته ${CURRENT.weekNo}`,
+    `👤 هنرجو: ${student.name}`,
+    `🏆 رتبه: ${student.rank} از ${N}`,
+    `⭐ امتیاز کل: ${student.total}`,
+    `📈 تغییر امتیاز این هفته: ${student.scoreChange > 0 ? '+' : ''}${student.scoreChange}`,
+    `🎮 امتیاز چالش: ${student.challenge == null ? '—' : student.challenge}`,
+    ...posCatsFor(CURRENT).map(category => `${category.label}: ${num(student[category.key])}`),
+    '🌾 لیگ هنرجویان ماشین‌های کشاورزی'
+  ];
+  const url = getLeagueUrl();
+  if(url) lines.push(`🔗 لینک لیگ: ${url}`);
+  return lines.join('\n');
+}
+
+async function shareProfileResult(name) {
+  const text = buildProfileReport(name);
+  if(!text) return;
+  if(navigator.share) {
+    try {
+      await navigator.share({ title: 'کارنامه لیگ ماشین‌های کشاورزی', text, url: getLeagueUrl() || undefined });
+      return;
+    } catch (error) {
+      if(error && error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await downloadProfileReportImage(name);
+  } catch (error) {
+    alert(`اشتراک‌گذاری در این مرورگر در دسترس نبود و تصویر کارنامه ساخته نشد: ${error.message}`);
+  }
+}
+
+function drawReportRoundRect(ctx, x, y, width, height, radius, color) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + width - radius, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+  ctx.lineTo(x + width, y + height - radius);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  ctx.lineTo(x + radius, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function downloadReportImage(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function createQuizReportImage() {
+  const totalQ = currentQuiz.length;
+  const maxScore = currentQuiz.reduce((total, question) => total + question.level, 0);
+  const percent = maxScore ? Math.round(score / maxScore * 100) : 0;
+  const grade = maxScore ? score / maxScore * 4 : 0;
+  const used = getQuizAttempts(userName);
+  const attemptsLeft = Math.max(0, QUIZ_MAX_ATTEMPTS - used);
+  const levels = [2, 3, 4, 5, 6].filter(level => currentQuiz.some(question => question.level === level));
+  const width = 1080;
+  const breakdownTop = 850;
+  const height = breakdownTop + levels.length * 58 + 100;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if(!ctx) return Promise.reject(new Error('مرورگر امکان ساخت تصویر را فراهم نکرد.'));
+
+  const background = ctx.createLinearGradient(0, 0, width, height);
+  background.addColorStop(0, '#eaf5e9');
+  background.addColorStop(1, '#f8f6e8');
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, width, height);
+  drawReportRoundRect(ctx, 32, 32, width - 64, height - 64, 34, '#ffffff');
+  drawReportRoundRect(ctx, 32, 32, width - 64, 270, 34, '#174d37');
+
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#d7efb2';
+  ctx.font = 'bold 28px Tahoma, sans-serif';
+  ctx.fillText(`لیگ هنرجویان ماشین‌های کشاورزی • هفتهٔ ${fa(CURRENT.weekNo)}`, width / 2, 92);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 46px Tahoma, sans-serif';
+  ctx.fillText('کارنامهٔ چالش هفتگی', width / 2, 158);
+  ctx.font = 'bold 36px Tahoma, sans-serif';
+  ctx.fillText(userName, width / 2, 220);
+  ctx.fillStyle = '#d7efb2';
+  ctx.font = 'bold 24px Tahoma, sans-serif';
+  ctx.fillText('نتیجهٔ ثبت‌شده در چالش', width / 2, 270);
+
+  drawReportRoundRect(ctx, 56, 332, width - 112, 190, 24, '#f0f7ef');
+  ctx.fillStyle = '#54715d';
+  ctx.font = 'bold 28px Tahoma, sans-serif';
+  ctx.fillText('امتیاز چالش', width / 2, 390);
+  ctx.fillStyle = '#174d37';
+  ctx.font = 'bold 68px Tahoma, sans-serif';
+  ctx.fillText(`${fa(score)} از ${fa(maxScore)}`, width / 2, 476);
+
+  const metrics = [
+    { label: 'درصد موفقیت', value: `${fa(percent)}٪` },
+    { label: 'نمرهٔ معادل', value: `${fa(grade)} از ۴` },
+    { label: 'تعداد پرسش‌ها', value: fa(totalQ) },
+    { label: 'نوبت باقی‌مانده', value: `${fa(attemptsLeft)} از ${fa(QUIZ_MAX_ATTEMPTS)}` }
+  ];
+  metrics.forEach((metric, index) => {
+    const column = index % 2;
+    const row = Math.floor(index / 2);
+    const x = 56 + column * 500;
+    const y = 548 + row * 136;
+    drawReportRoundRect(ctx, x, y, 468, 116, 20, '#f7faf6');
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#54715d';
+    ctx.font = 'bold 24px Tahoma, sans-serif';
+    ctx.fillText(metric.label, x + 442, y + 42);
+    ctx.fillStyle = '#174d37';
+    ctx.font = 'bold 32px Tahoma, sans-serif';
+    ctx.fillText(metric.value, x + 442, y + 88);
+  });
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#174d37';
+  ctx.font = 'bold 28px Tahoma, sans-serif';
+  ctx.fillText('امتیاز به تفکیک سطح', width - 68, 830);
+  levels.forEach((level, index) => {
+    const y = breakdownTop + index * 58;
+    drawReportRoundRect(ctx, 56, y, width - 112, 48, 14, '#f7faf6');
+    ctx.fillStyle = '#294c38';
+    ctx.font = 'bold 22px Tahoma, sans-serif';
+    ctx.fillText(`سطح ${fa(level)}`, width - 82, y + 32);
+    ctx.textAlign = 'left';
+    ctx.fillText(fa(stageScores[level] || 0), 82, y + 32);
+    ctx.textAlign = 'right';
+  });
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if(blob) resolve(blob);
+      else reject(new Error('خروجی تصویر ساخته نشد.'));
+    }, 'image/png');
+  });
+}
+
+async function downloadQuizReportImage() {
+  const blob = await createQuizReportImage();
+  downloadReportImage(blob, `league-challenge-week-${CURRENT.weekNo}.png`);
+}
+
+function createProfileReportImage(name) {
+  const student = CURRENT.list.find(item => item.name === name);
+  if(!student) return Promise.reject(new Error('هنرجو در کارنامه پیدا نشد.'));
+
+  const categories = posCatsFor(CURRENT);
+  const width = 1080;
+  const categoryTop = 760;
+  const rowHeight = 104;
+  const height = categoryTop + categories.length * rowHeight + 110;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if(!ctx) return Promise.reject(new Error('مرورگر امکان ساخت تصویر را فراهم نکرد.'));
+
+  const background = ctx.createLinearGradient(0, 0, width, height);
+  background.addColorStop(0, '#eaf5e9');
+  background.addColorStop(1, '#f8f6e8');
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, width, height);
+  drawReportRoundRect(ctx, 32, 32, width - 64, height - 64, 34, '#ffffff');
+  drawReportRoundRect(ctx, 32, 32, width - 64, 270, 34, '#174d37');
+
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#d7efb2';
+  ctx.font = 'bold 28px Tahoma, sans-serif';
+  ctx.fillText(`لیگ هنرجویان ماشین‌های کشاورزی • هفتهٔ ${fa(CURRENT.weekNo)}`, width / 2, 92);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 48px Tahoma, sans-serif';
+  ctx.fillText('کارنامهٔ هنرجو', width / 2, 158);
+  ctx.font = 'bold 38px Tahoma, sans-serif';
+  ctx.fillText(student.name, width / 2, 220);
+  ctx.fillStyle = '#d7efb2';
+  ctx.font = 'bold 25px Tahoma, sans-serif';
+  ctx.fillText(`رتبهٔ ${fa(student.rank)} از ${fa(N)}`, width / 2, 270);
+
+  const metrics = [
+    { label: 'امتیاز کل', value: fa(student.total) },
+    { label: 'تغییر امتیاز این هفته', value: `${student.scoreChange > 0 ? '+' : ''}${fa(student.scoreChange)}` },
+    { label: 'امتیاز چالش', value: student.challenge == null ? '—' : fa(student.challenge) },
+    { label: 'نشان‌ها', value: fa(student.badges ? student.badges.length : 0) }
+  ];
+  const cardWidth = 468;
+  const cardHeight = 148;
+  metrics.forEach((metric, index) => {
+    const column = index % 2;
+    const row = Math.floor(index / 2);
+    const x = 56 + column * 500;
+    const y = 332 + row * 168;
+    drawReportRoundRect(ctx, x, y, cardWidth, cardHeight, 22, '#f0f7ef');
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#54715d';
+    ctx.font = 'bold 26px Tahoma, sans-serif';
+    ctx.fillText(metric.label, x + cardWidth - 26, y + 52);
+    ctx.fillStyle = '#174d37';
+    ctx.font = 'bold 42px Tahoma, sans-serif';
+    ctx.fillText(metric.value, x + cardWidth - 26, y + 112);
+  });
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#174d37';
+  ctx.font = 'bold 32px Tahoma, sans-serif';
+  ctx.fillText('شاخص‌های عملکرد', width - 68, 730);
+  categories.forEach((category, index) => {
+    const y = categoryTop + index * rowHeight;
+    const value = num(student[category.key]);
+    const max = Math.max(...CURRENT.list.map(item => num(item[category.key])), 0.01);
+    const barWidth = 900 * Math.min(1, value / max);
+    drawReportRoundRect(ctx, 56, y, width - 112, 88, 18, '#f7faf6');
+    ctx.fillStyle = '#294c38';
+    ctx.font = 'bold 24px Tahoma, sans-serif';
+    ctx.fillText(category.label, width - 82, y + 35);
+    ctx.fillStyle = '#174d37';
+    ctx.textAlign = 'left';
+    ctx.fillText(fa(value), 82, y + 35);
+    drawReportRoundRect(ctx, 82, y + 54, 900, 12, 6, '#dce9dc');
+    if(barWidth > 0) drawReportRoundRect(ctx, 82 + 900 - barWidth, y + 54, barWidth, 12, 6, '#55a95f');
+    ctx.textAlign = 'right';
+  });
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if(blob) resolve(blob);
+      else reject(new Error('خروجی تصویر ساخته نشد.'));
+    }, 'image/png');
+  });
+}
+
+async function downloadProfileReportImage(name) {
+  const blob = await createProfileReportImage(name);
+  downloadReportImage(blob, `league-report-week-${CURRENT.weekNo}.png`);
+}
+
+async function copyProfileResult(name) {
+  const text = buildProfileReport(name);
+  if(!text) return;
+  try {
+    await copyText(text);
+    alert('کارنامه کپی شد؛ آن را در پیام‌رسان موردنظر جای‌گذاری کنید.');
+  } catch (error) {
+    prompt('کپی خودکار در دسترس نیست؛ متن کارنامه را کپی کنید:', text);
+  }
+}
+
+function emailProfileResult(name) {
+  const student = CURRENT.list.find(item => item.name === name);
+  if(!student) return;
+  const text = buildProfileReport(name);
+  window.location.href = `mailto:?subject=${encodeURIComponent(`کارنامه لیگ - ${student.name}`)}&body=${encodeURIComponent(text)}`;
+}
+
+function showResult() {
+  const body = document.getElementById('quizBody');
+  const totalQ = currentQuiz.length;
+  const maxScore = currentQuiz.reduce((a, q) => a + q.level, 0);
+  const percent = maxScore ? Math.round(score / maxScore * 100) : 0;
+  const grade = maxScore ? score / maxScore * 4 : 0;
+  
+  let levelIcon = '🌱';
+  let levelTitle = 'نیاز به تلاش بیشتر';
+  if (percent >= 80) { levelIcon = '🏆'; levelTitle = 'استاد سم‌پاشی!'; }
+  else if (percent >= 50) { levelIcon = '🌟'; levelTitle = 'خوب بود، ادامه بده!'; }
+  
+  if (percent >= 70) confetti();
+  
+  body.innerHTML = `
+    <div class="quiz-result">
+      <div class="qr-level">${levelIcon}</div>
+      <div class="qr-title">${levelTitle}</div>
+      <div class="qr-score">${score} از ${maxScore}</div>
+      <div class="qr-marks">درصد موفقیت: ${percent}%</div>
+      <div class="qr-marks">🎓 نمرهٔ معادل: ${fa(grade)} از ۴</div>
+      <div class="qr-details">
+        <div class="qse-row"><span>سوالات سطح ۲:</span><b>${stageScores[2]}</b></div>
+        <div class="qse-row"><span>سوالات سطح ۳:</span><b>${stageScores[3]}</b></div>
+        <div class="qse-row"><span>سوالات سطح ۴:</span><b>${stageScores[4]}</b></div>
+        <div class="qse-row"><span>سوالات سطح ۵:</span><b>${stageScores[5]}</b></div>
+        <div class="qse-row"><span>سوالات سطح ۶:</span><b>${stageScores[6]}</b></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+        <button class="qw-start" onclick="shareQuizResult()">📤 اشتراک‌گذاری کارنامه</button>
+        <button class="qw-secondary" onclick="copyQuizResult()">📋 کپی کارنامه</button>
+      </div>
+      <button class="qw-secondary" style="width:100%;margin-top:10px" onclick="downloadQuizReportImage()">🖼️ ذخیرهٔ تصویر کارنامه</button>
+      <button class="qw-secondary" style="width:100%;margin-top:10px" onclick="closeQuiz()">بستن</button>
+      <p style="font-size:.72rem;color:#64806d;margin-top:10px">اگر فهرست اشتراک‌گذاری دستگاه در دسترس نبود، تصویر کارنامه را ذخیره و در پیام‌رسان دلخواه ارسال کنید.</p>
+    </div>
+  `;
+}
+
+function initQuizBankWrapper() {
+  initQuizBank();
+}
+
+// Initialize Quiz Bank on load
+initQuizBankWrapper();
+</script>
+</body>
+</html>

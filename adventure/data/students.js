@@ -1,0 +1,2 @@
+var BarkatStudents = [];
+var BarkatAccounts = [];

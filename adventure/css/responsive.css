@@ -1,0 +1,90 @@
+@media(max-width:600px){
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .village-dialog{width:100%;height:min(88dvh,780px);max-height:88dvh;border-radius:22px 22px 0 0;animation:sheet-in .24s ease}
+  .modal-close{top:8px;margin:8px 10px -48px}
+  .group-summary{grid-template-columns:1fr}
+  .village-change-form,.proposal-form{grid-template-columns:1fr}
+  .proposal-options{grid-template-columns:1fr}
+  .proposal-form .full,.proposal-actions.full,.village-change-form .button{grid-column:auto}
+  .map-heading-actions{width:100%;align-items:center;justify-content:space-between}
+}
+@keyframes sheet-in{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+@media(max-width:850px){
+  .welcome-copy{width:min(660px,100%)}
+  .welcome-art{width:min(35vw,350px);left:-2%;bottom:6%;opacity:.55}
+  .game-shell{padding-right:17px;padding-left:17px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .map-viewport{height:62vh;min-height:450px}
+  .station{min-width:68px}
+  .station-label{max-width:110px;font-size:.59rem}
+}
+@media(max-width:600px){
+  .welcome-screen{justify-content:flex-start;padding:95px 22px 66px;background-position:58% center}
+  .welcome-shade{background:linear-gradient(180deg,rgba(8,38,25,.91),rgba(8,38,25,.76) 62%,rgba(8,38,25,.55))}
+  .welcome-brand{top:14px;right:16px;left:16px;gap:7px;font-size:.69rem}
+  .welcome-brand .main-home-link{margin-right:auto;padding:6px 8px;font-size:.62rem}
+  .welcome-copy{width:100%;padding:12px 0}
+  .welcome-copy h1{font-size:2.55rem}
+  .welcome-description{font-size:.8rem}
+  .player-entry{grid-template-columns:1fr;gap:6px}
+  .player-entry label:not(:first-child){margin-top:5px}
+  .welcome-art{width:180px;left:-32px;bottom:38px;opacity:.27}
+  .welcome-foot{right:22px;left:22px;bottom:15px;font-size:.62rem}
+  .game-shell{padding:0 12px 22px}
+  .topbar{min-height:66px;align-items:flex-start;padding:12px 0}
+  .player-summary{flex-wrap:wrap;justify-content:flex-end;gap:5px}
+  .player-summary .main-home-link{min-height:32px;padding:0 8px;font-size:.62rem}
+  .player-name-button,.summary-chip{min-height:32px;padding:0 8px;font-size:.64rem}
+  .audio-toggle{min-height:32px;padding:0 8px;font-size:.62rem}
+  .summary-badge-icon{width:20px;height:20px}
+  .nav-icon{width:18px;height:18px}
+  .game-brand b{font-size:.8rem}
+  .game-brand small{font-size:.58rem}
+  .game-brand .brand-mark{width:32px;height:32px}
+  .main-nav{margin:0 -12px;padding:10px 12px}
+  .nav-tab{padding:9px 11px;font-size:.68rem}
+  .stats-row{gap:7px;margin-bottom:16px}
+  .stat-tile{min-height:87px;padding:10px;grid-template-columns:32px 1fr;column-gap:7px}
+  .stat-icon{width:32px;height:32px;font-size:.95rem}
+  .stat-badge-icon{width:23px;height:23px}
+  .stat-label{font-size:.6rem}
+  .stat-tile>b{font-size:.92rem}
+  .section-header,.map-heading{align-items:flex-start}
+  .section-header h2,.map-heading h2{font-size:1.05rem}
+  .map-heading{flex-direction:column}
+  .map-legend{gap:10px;font-size:.62rem}
+  .map-notice{font-size:.62rem;line-height:1.8}
+  .map-viewport{height:62vh;min-height:410px;border-radius:14px}
+  .map-canvas{background-position:center;background-size:cover}
+  .station-marker{width:31px;height:31px}
+  .station-marker>span{font-size:.82rem}
+  .station.is-north .station-marker{width:26px;height:26px}
+  .station-state-icon{width:20px;height:20px}
+  .station-label{max-width:94px;padding:2px 5px;font-size:.52rem}
+  .station.is-north .station-label{font-size:.49rem}
+  .station{min-width:52px;gap:3px}
+  .station-score{font-size:.52rem}
+  .map-river-label{font-size:.57rem}
+  .map-gesture-hint{font-size:.55rem}
+  .route-captions>div{min-width:100%}
+  .settings-grid{grid-template-columns:1fr}
+  .admin-card{grid-column:auto}
+  .settings-card{min-height:0;padding:16px}
+  .settings-card p{min-height:0}
+  .app-footer{flex-direction:column;text-align:center}
+  .modal-backdrop{padding:0}
+  .village-dialog{width:100%;height:100%;max-height:100dvh;border-radius:0}
+  .village-hero{height:205px}
+  .village-body{padding:15px}
+  .champion-badge{width:62px;height:62px}
+  .station-description{gap:5px}
+  .description-chip{padding:8px}
+  .description-chip b{font-size:.63rem}
+  .mission-grid{grid-template-columns:1fr}
+  .mission-tile{min-height:98px}
+  .admin-form{grid-template-columns:1fr}
+  .admin-form .full{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
