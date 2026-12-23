@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>لیگ ماشین‌های کشاورزی — هفتهٔ ۷</title>
+<title>لیگ ماشین‌های کشاورزی — هفتهٔ ۸</title>
 <style>
 :root{--grass-dark:#0d3f22;--grass:#2e9e4f;--grass-light:#8ede5b;--lime:#c8f5b8;--gold:#f4c95d;--gold-dark:#d9a52a;--cream:#fdfaf1;--ink:#14301f;--muted:#5f7f6b;--line:#e8dcc4;--card:#fffdf7;--sidebar:#14502a;--sidebar-hover:#1c6e3a;--shadow:0 8px 20px rgba(20,80,45,0.08);--shadow-hover:0 14px 30px rgba(20,80,45,0.14)}
 html[data-theme="dark"]{--cream:#0a1a10;--ink:#e8f5ec;--muted:#9ab8a5;--line:#2d4a37;--card:#152b1d}
@@ -13,10 +13,10 @@ body{font-family:"Vazirmatn","IRANSans",Tahoma,sans-serif;color:var(--ink);backg
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('images/bg-main.jpg.png') center/cover no-repeat;opacity:0.3;filter:saturate(0.9)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(253,250,241,0.9) 0%,rgba(253,250,241,0.7) 50%,rgba(253,250,241,0.9) 100%)}
 html[data-theme="dark"] body::after{background:linear-gradient(180deg,rgba(10,26,16,0.9) 0%,rgba(10,26,16,0.7) 50%,rgba(10,26,16,0.9) 100%)}
-.layout{display:grid;grid-template-columns:190px 1fr;min-height:100vh}
-@media(max-width:960px){.layout{grid-template-columns:1fr}.sidebar{position:relative!important;height:auto!important}}
+.layout{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);min-height:100vh}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{position:relative!important;height:auto!important}}
 .sidebar{
-  position:sticky;top:0;height:100vh;
+  min-width:0;position:sticky;top:0;height:100vh;
   background: linear-gradient(180deg, rgba(13, 63, 34, 0.65) 0%, rgba(10, 46, 24, 0.8) 100%), url('images/imagessidebar-bg.png') center/cover no-repeat;
   padding:18px 14px 24px;display:flex;flex-direction:column;gap:6px;
   box-shadow:inset -6px 0 14px rgba(0,0,0,0.15);overflow-y:auto;
@@ -43,7 +43,7 @@ html[data-theme="dark"] body::after{background:linear-gradient(180deg,rgba(10,26
 .nav-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .nav-badge{position:absolute;top:2px;right:2px;background:#ff5a5a;color:#fff;font-size:0.7rem;font-weight:900;min-width:22px;height:22px;padding:0 6px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center}
 .sidebar-footer{margin-top:auto;color:var(--grass-light);font-size:0.72rem;text-align:center;padding:12px 6px;border-top:1px dashed rgba(255,255,255,0.2);font-weight:700;line-height:1.6}
-.content{padding:16px 20px 40px;min-height:100vh}
+.content{min-width:0;padding:16px 20px 40px;min-height:100vh}
 body.has-home-return .content{padding-bottom:92px}
 .return-home{position:fixed;right:20px;bottom:18px;z-index:90;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:linear-gradient(135deg,#2e9e4f,#14502a);color:#fff;font:inherit;font-size:.78rem;font-weight:900;box-shadow:0 6px 18px rgba(13,63,34,.3);cursor:pointer}
 .return-home img{width:24px;height:24px;object-fit:cover;border-radius:7px}
@@ -83,6 +83,10 @@ html[data-theme="dark"] .stat-card{background:linear-gradient(180deg,#152b1d,#0f
 .highlight-overlay h3{font-size:clamp(1rem,2vw,1.35rem);font-weight:900}
 .highlight-kicker{font-size:0.72rem;font-weight:800;color:var(--gold);margin-bottom:3px}
 .highlight-caption{padding:12px 16px 4px;font-size:0.85rem;font-weight:700;color:var(--muted);line-height:1.8}
+.highlight-image.team-league-image{background:radial-gradient(circle at center,#346448,#10291f 72%)}
+.highlight-image.team-league-image img{object-fit:contain;padding:12px}
+.highlight-cta{display:inline-flex;align-items:center;justify-content:center;margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--grass);color:#fff;text-decoration:none;font-size:.78rem;font-weight:900}
+.highlight-cta:hover,.highlight-cta:focus-visible{filter:brightness(1.08);outline:2px solid var(--gold);outline-offset:2px}
 .highlight-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
 .highlight-control{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
 .highlight-control:hover,.highlight-control:focus-visible{border-color:var(--grass);color:var(--grass)}
@@ -100,7 +104,7 @@ html[data-theme="dark"] .top-row.third{background:linear-gradient(180deg,#3a2e1a
 .top-row:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
 .top-photo{width:100%;aspect-ratio:4/3;min-height:145px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:linear-gradient(145deg,#dff2e4,#a8d7b1);background-size:contain;background-repeat:no-repeat;background-position:center;box-shadow:inset 0 0 0 1px rgba(20,80,45,0.12)}
 .top-medal{position:absolute;top:10px;right:10px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border-radius:50%;background:rgba(255,255,255,0.94);box-shadow:0 4px 10px rgba(0,0,0,0.16)}
-.top-photo img{width:100%;height:100%;object-fit:cover}
+.top-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .top-avatar{display:none}
 .top-avatar{font-size:3.5rem;filter:drop-shadow(0 3px 4px rgba(0,0,0,0.15))}
 .top-info{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:12px 4px 2px}
@@ -109,6 +113,10 @@ html[data-theme="dark"] .top-row.third{background:linear-gradient(180deg,#3a2e1a
 .top-badge{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#3b2a00;padding:5px 12px;border-radius:10px;font-size:0.74rem;font-weight:900}
 .top-badge.silver{background:linear-gradient(135deg,#e0e8ec,#a8b4bd);color:#1c2a33}
 .top-badge.bronze{background:linear-gradient(135deg,#e9b48a,#c07a3f);color:#fff}
+.student-name-with-photo{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.student-table-photo{width:32px;height:32px;flex:0 0 32px;object-fit:cover;border-radius:50%;border:1px solid rgba(46,158,79,.3);vertical-align:middle}
+.highlight-image.news-poster{background:#10291f}
+.highlight-image.news-poster img{object-fit:contain}
 #topAchievements{margin-top:16px}
 .award-dashboard{position:relative;overflow:hidden;padding:18px;border:1px solid rgba(46,158,79,.22);border-radius:20px;background:radial-gradient(circle at 100% 0,rgba(244,201,93,.22),transparent 30%),linear-gradient(145deg,#f3faef,#fffdf7 58%,#edf7ef);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
 .award-dashboard::before{content:"";position:absolute;left:0;bottom:-72px;width:180px;height:180px;border:1px solid rgba(46,158,79,.12);border-radius:50%;box-shadow:0 0 0 18px rgba(46,158,79,.035),0 0 0 38px rgba(46,158,79,.025)}
@@ -182,6 +190,12 @@ html[data-theme="dark"] .award-dashboard-note{color:var(--muted)}
 .mission-card ul li::before{content:"✅ ";color:var(--lime)}
 .challenge-card p{font-size:0.76rem;font-weight:700;line-height:1.9;margin-bottom:auto;opacity:0.95}
 .mission-btn{margin-top:12px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#3b2a00;border:none;padding:10px 16px;border-radius:12px;font-family:inherit;font-weight:900;font-size:0.85rem;cursor:pointer;box-shadow:0 6px 14px rgba(217,165,42,0.4)}
+.league-home-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.league-home-links .mission-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.league-options{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.league-option{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--grass-dark);font-size:.82rem;font-weight:900;text-decoration:none}
+.league-option.active{border-color:var(--grass);background:var(--grass);color:#fff}
+.league-option:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .challenge-btn{margin-top:12px;background:linear-gradient(135deg,#8e7cc3,#5e4a9a);color:#fff;border:none;padding:10px 16px;border-radius:12px;font-family:inherit;font-weight:900;font-size:0.85rem;cursor:pointer;box-shadow:0 6px 14px rgba(94,74,154,0.4)}
 .progress-card{background:linear-gradient(180deg,#fffdf7,#f5efe0);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:10px}
 html[data-theme="dark"] .progress-card{background:linear-gradient(180deg,#152b1d,#0f2318)}
@@ -518,6 +532,7 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
 .upload-area{border:3px dashed var(--grass-light);border-radius:20px;padding:40px 20px;text-align:center;background:rgba(142,222,91,0.05);margin-bottom:20px}
 .upload-icon{font-size:3rem;margin-bottom:10px}
 @media(max-width:600px){.hero{padding:16px}.stat-value{font-size:1.15rem}.content{padding:12px}.has-home-return .content{padding-bottom:92px}.nav-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.highlight-image{height:230px}.highlight-overlay{padding:12px 14px}.return-home{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;justify-content:center;padding:0;border-radius:50%}.return-home img{width:27px;height:27px}.return-home span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.quiz-head{padding:12px;gap:6px}.quiz-home{padding:5px 7px;font-size:.65rem}.quiz-home img{width:18px;height:18px}}
+@media(max-width:600px){.league-home-links,.league-options{display:grid;grid-template-columns:1fr}.league-home-links .mission-btn,.league-option{width:100%}}
 </style>
 </head>
 <body>
@@ -526,11 +541,11 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
     <div class="brand">
       <div class="brand-logo"></div>
       <div class="brand-title">لیگ ماشین‌های کشاورزی</div>
-      <div class="brand-sub">هفتهٔ ۷ • ۱۴۰۵/۰۹/۱۴</div>
+      <div class="brand-sub">هفتهٔ ۸ • ۱۴۰۵/۰۹/۲۸</div>
     </div>
     <nav class="nav-grid" aria-label="ناوبری اصلی">
       <button class="nav-item active" data-view="home" aria-label="صفحه اصلی" title="صفحه اصلی" onclick="showView('home',this)"><img class="nav-icon" src="images/nav-home.jpg" alt="" aria-hidden="true"><span class="nav-label">صفحه اصلی</span></button>
-      <button class="nav-item" data-view="table" aria-label="جدول لیگ" title="جدول لیگ" onclick="showView('table',this)"><img class="nav-icon" src="images/nav-league-table.jpg" alt="" aria-hidden="true"><span class="nav-label">جدول لیگ</span></button>
+      <button class="nav-item" data-view="table" aria-label="جداول لیگ" title="جداول لیگ" onclick="showView('table',this)"><img class="nav-icon" src="images/nav-league-table.jpg" alt="" aria-hidden="true"><span class="nav-label">جداول لیگ</span></button>
       <button class="nav-item" data-view="prestudy" aria-label="پیش‌مطالعه" title="پیش‌مطالعه" onclick="showView('prestudy',this)"><img class="nav-icon" src="images/nav-prestudy.jpg" alt="" aria-hidden="true"><span class="nav-label">پیش‌مطالعه</span></button>
       <button class="nav-item" data-view="analysis" aria-label="تحلیل آماری" title="تحلیل آماری" onclick="showView('analysis',this)"><img class="nav-icon" src="images/nav-analysis.jpg" alt="" aria-hidden="true"><span class="nav-label">تحلیل آماری</span></button>
       <button class="nav-item" data-view="profile" aria-label="کارنامه" title="کارنامه" onclick="showView('profile',this)"><img class="nav-icon" src="images/nav-report-card.jpg" alt="" aria-hidden="true"><span class="nav-label">کارنامه</span></button>
@@ -558,26 +573,35 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
       <section class="week-highlights panel" aria-label="خبرها و تصاویر ویژهٔ هفته">
         <h2 class="panel-title">📰 خبرها و تصاویر ویژهٔ هفته</h2>
         <div class="highlight-carousel" id="highlightCarousel" aria-live="off">
-          <article class="highlight-slide active" role="group" aria-roledescription="اسلاید" aria-label="۱ از ۳">
+          <article class="highlight-slide active" role="group" aria-roledescription="اسلاید" aria-label="۱ از ۴">
             <div class="highlight-image">
               <img src="images/mission-photo.jpg.png" alt="تصویر مأموریت هفتگی تعمیر پمپ سم‌پاش">
               <div class="highlight-overlay"><p class="highlight-kicker">خبر ویژهٔ هفته</p><h3>تعمیرکار پمپ سم‌پاش</h3></div>
             </div>
             <p class="highlight-caption">مرور مأموریت این هفته: عیب‌یابی پمپ‌های دیافراگمی و تعویض شیرهای یک‌طرفه.</p>
           </article>
-          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۲ از ۳" aria-hidden="true">
+          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۲ از ۴" aria-hidden="true">
             <div class="highlight-image">
               <img src="images/challenge-photo.jpg.png" alt="تصویر چالش سم‌پاشی مکانیزه">
-              <div class="highlight-overlay"><p class="highlight-kicker">چالش هفتهٔ هفتم</p><h3>کاربرد و تعمیر ماشین‌های داشت زراعی و باغی</h3></div>
+              <div class="highlight-overlay">              <p class="highlight-kicker">چالش هفتهٔ هشتم</p><h3>تعمیر پمپ سم‌پاش</h3></div>
             </div>
-            <p class="highlight-caption">۳۰ پرسش متنوع و مفهومی از صفحات ۴۳ تا ۶۳ کتاب؛ راهنمای هر سؤال مسیر مطالعه در کتاب را نشان می‌دهد.</p>
+              <p class="highlight-caption">۲۵ سؤال متنوع از صفحات ۵۳ تا ۶۶ پودمان دوم؛ پنج پرسش پایانی مفهومی هستند.</p>
           </article>
-          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۳ از ۳" aria-hidden="true">
-            <div class="highlight-image">
-              <img src="images/bg-hero.jpg.png" alt="تصویر ویژهٔ لیگ ماشین‌های کشاورزی">
-              <div class="highlight-overlay"><p class="highlight-kicker">گزارش تصویری</p><h3>دانش، مهارت، پیشرفت</h3></div>
+          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۳ از ۴" aria-hidden="true">
+            <div class="highlight-image news-poster">
+              <img src="images/اخبار/پوستر نمایشگاه.webp" alt="پوستر پانزدهمین نمایشگاه تخصصی و بین‌المللی ماشین‌آلات و ادوات کشاورزی و باغبانی در اهواز">
+              <div class="highlight-overlay"><p class="highlight-kicker">خبر نمایشگاه</p><h3>پانزدهمین نمایشگاه ماشین‌آلات کشاورزی</h3></div>
             </div>
-            <p class="highlight-caption">تصویرها و خبرهای مهم هفته را با جایگزین‌کردن فایل تصویر و متن همین اسلاید ثبت کنید.</p>
+            <p class="highlight-caption">پانزدهمین نمایشگاه تخصصی و بین‌المللی ماشین‌آلات و ادوات کشاورزی و باغبانی، از ۳۰ دسامبر ۲۰۲۶ تا ۲ ژانویهٔ ۲۰۲۷ (۱۲ دی ۱۴۰۵) در محل دائمی نمایشگاه‌های بین‌المللی خوزستان در اهواز برگزار می‌شود؛ برگزارکننده: شرکت آرتا نام‌نگار.</p>
+          </article>
+          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۴ از ۴" aria-hidden="true">
+            <div class="highlight-image team-league-image">
+              <img src="images/village-team-emblem.png" alt="نشان گروهی لیگ تیمی مسیر برکت">
+              <div class="highlight-overlay"><p class="highlight-kicker">رقابت تیمی مسیر برکت</p><h3>شش تیم، یک مسیر تا فینال</h3></div>
+            </div>
+            <div class="highlight-caption">ترکیب تیم‌ها، جدول امتیازها و برنامهٔ رفت‌وبرگشت را ببین؛ در بازی برگشت هر تیم در روستای حریف میزبان می‌شود.
+              <a class="highlight-cta" href="adventure/index.html">مشاهدهٔ داشبورد لیگ تیمی ←</a>
+            </div>
           </article>
         </div>
         <div class="highlight-controls" aria-label="کنترل اسلایدها">
@@ -586,12 +610,13 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
             <button class="highlight-dot active" type="button" aria-label="نمایش اسلاید ۱" aria-current="true" onclick="showHighlight(0)"></button>
             <button class="highlight-dot" type="button" aria-label="نمایش اسلاید ۲" onclick="showHighlight(1)"></button>
             <button class="highlight-dot" type="button" aria-label="نمایش اسلاید ۳" onclick="showHighlight(2)"></button>
+            <button class="highlight-dot" type="button" aria-label="نمایش اسلاید ۴" onclick="showHighlight(3)"></button>
           </div>
           <button class="highlight-control" type="button" aria-label="اسلاید بعدی" onclick="showHighlight(currentHighlight+1)">‹</button>
         </div>
       </section>
       <section class="panel">
-          <h3 class="panel-title">⭐ برترین‌های هفتهٔ ۷</h3>
+          <h3 class="panel-title">⭐ برترین‌های هفتهٔ ۸</h3>
           <div class="top-list" id="topList"></div>
           <div id="topAchievements"></div>
       </section>
@@ -602,8 +627,9 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
             <thead><tr><th>رتبه</th><th>نام هنرجو</th><th>امتیاز</th></tr></thead>
             <tbody id="miniTable"></tbody>
           </table>
-          <div style="text-align:center;margin-top:12px">
-            <button class="mission-btn" onclick="showView('table',document.querySelector('[data-view=table]'))">مشاهدهٔ جدول کامل ←</button>
+          <div class="league-home-links">
+            <button class="mission-btn" onclick="showView('table',document.querySelector('[data-view=table]'))">جدول لیگ هنرجویان ←</button>
+            <a class="mission-btn" href="adventure/index.html">لیگ تیمی مسیر برکت ←</a>
           </div>
         </div>
         <div class="progress-card dashboard-card" id="progressCard"></div>
@@ -625,7 +651,7 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
           <div class="bg"></div>
           <div class="content-z">
             <h3>💡 چالش هفته: کاربرد و تعمیر ماشین‌های داشت زراعی و باغی</h3>
-            <p>۳۰ سؤال از صفحات ۴۳ تا ۶۳ • حداکثر ۱۲۰ امتیاز (معادل ۴ نمره) • امتیاز متناسب با سختی ۲ تا ۶</p>
+            <p>۲۵ سؤال متنوع از صفحات ۵۳ تا ۶۶ پودمان دوم • پنج سؤال پایانی مفهومی • حداکثر ۱۰۰ امتیاز، معادل ۴ نمره</p>
             <button class="challenge-btn" onclick="openQuiz()">🎮 شروع چالش</button>
             <button class="challenge-btn" style="margin-top:8px;background:linear-gradient(135deg,#d9a52a,#a96b12)" onclick="openRepairCase()">🧩 پروندهٔ تعمیرگاه</button>
           </div>
@@ -640,7 +666,12 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
     </div>
 
     <div class="view" id="view-table">
-      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">📊 جدول کامل لیگ — آرشیو هفته‌ها</h2>
+      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">📊 جداول لیگ</h2>
+      <nav class="league-options" aria-label="گزینه‌های جدول لیگ">
+        <span class="league-option active" aria-current="page">جدول لیگ هنرجویان</span>
+        <a class="league-option" href="adventure/index.html">لیگ تیمی مسیر برکت ←</a>
+      </nav>
+      <h3 style="font-size:1rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">جدول کامل لیگ هنرجویان — آرشیو هفته‌ها</h3>
       <div class="motiv-strip">🏆 «مهم‌ترین رقیب تو، خودتِ هفتهٔ قبلیه!»</div>
       <div class="week-tabs" id="weekTabs"></div>
       <div class="toolbar">
@@ -661,15 +692,15 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
     </div>
 
     <div class="view" id="view-prestudy">
-      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">📚 راهنمای مطالعهٔ چالش هفتهٔ ۷</h2>
+      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">📚 راهنمای مطالعهٔ چالش هفتهٔ ۸</h2>
       
       <div class="panel" style="margin-bottom:20px; background: linear-gradient(135deg, rgba(46,158,79,0.1), rgba(244,201,93,0.1)); border-color: var(--grass-light);">
         <div style="text-align:center; padding: 20px;">
           <div style="font-size:3rem; margin-bottom:10px;">🎯</div>
           <h3 style="font-size:1.2rem; font-weight:900; color:var(--grass-dark); margin-bottom:10px;">مسیر مطالعه در کتاب</h3>
           <p style="font-size:1rem; font-weight:800; color:var(--ink); line-height:2;">
-            پودمان دوم، صفحات ۴۳ تا ۶۳<br>
-            <span style="color:var(--gold-dark);">(انتخاب و کالیبراسیون سم‌پاش؛ راه‌اندازی و تعمیر پمپ)</span>
+            پودمان دوم، صفحات ۵۳ تا ۶۶<br>
+            <span style="color:var(--gold-dark);">(راه‌اندازی، عیب‌یابی و تعمیر پمپ سم‌پاش)</span>
           </p>
         </div>
         
@@ -678,9 +709,9 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
             <span>📌</span> نکات کلیدی که باید به آن‌ها توجه کنی:
           </h4>
           <ul style="list-style:none; font-size:0.88rem; font-weight:700; line-height:2.2; color:var(--ink);">
-            <li>🚜 صفحات ۴۳ تا ۵۲: انتخاب سم‌پاش متناسب با محصول، زمین، هدف و شرایط کار</li>
-            <li>📏 صفحات ۵۳ تا ۵۹: حجم محلول، کالیبراسیون و سرویس و نگهداری سم‌پاش</li>
-            <li>🔧 صفحات ۶۰ تا ۶۳: راه‌اندازی، عیب‌یابی اولیه و تعویض دیافراگم و سوپاپ‌ها</li>
+            <li>⚙️ شناخت پمپ‌های دیافراگمی و پیستونی و آشنایی با شیوهٔ کار آن‌ها</li>
+            <li>🔍 عیب‌یابی اولیه، تعویض روغن و هواگیری پمپ</li>
+            <li>🛠️ بازبینی سوپاپ‌ها، دیافراگم و پیستون و رعایت ترتیب تعمیر</li>
             <li>🛡️ هنگام پاسخ‌گویی به نکات ایمنی، ترتیب کار و علت هر اقدام را از متن و شکل‌های کتاب پیدا کن.</li>
           </ul>
         </div>
@@ -743,7 +774,7 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
     </div>
 
     <div class="view" id="view-badges">
-      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">🎖️ دیوار نشان‌ها — هفتهٔ ۷</h2>
+      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">🎖️ دیوار نشان‌ها — هفتهٔ ۸</h2>
       <div class="motiv-strip">💡 «خلاقیت هنوز صفره! اولین نفر باش که این ستون رو تکون می‌ده.»</div>
       <div class="badges-wall" id="badgesWall"></div>
     </div>
@@ -751,7 +782,7 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
 </div>
 
 <button class="return-home" id="returnHomeButton" type="button" aria-label="بازگشت به صفحه اصلی" title="بازگشت به صفحه اصلی" onclick="returnHome()" hidden><img src="images/nav-home.jpg" alt="" aria-hidden="true"><span>صفحه اصلی</span></button>
-<div class="quiz-modal" id="quizModal"><div class="quiz-box"><div class="quiz-head"><h3>🔥 چالش هفته — ص ۴۳ تا ۶۳</h3><div class="quiz-head-actions"><button class="quiz-home" type="button" onclick="returnHome()"><img src="images/nav-home.jpg" alt="" aria-hidden="true"><span>صفحه اصلی</span></button><button class="quiz-close" type="button" aria-label="بستن چالش" onclick="closeQuiz()">✕</button></div></div><div class="quiz-body" id="quizBody"></div></div></div>
+<div class="quiz-modal" id="quizModal"><div class="quiz-box"><div class="quiz-head"><h3>🔥 چالش هفته — ص ۵۳ تا ۶۶</h3><div class="quiz-head-actions"><button class="quiz-home" type="button" onclick="returnHome()"><img src="images/nav-home.jpg" alt="" aria-hidden="true"><span>صفحه اصلی</span></button><button class="quiz-close" type="button" aria-label="بستن چالش" onclick="closeQuiz()">✕</button></div></div><div class="quiz-body" id="quizBody"></div></div></div>
 <div class="confetti" id="confetti"></div>
 
 <script>
@@ -944,6 +975,33 @@ const WEEKS_DATA = [
     {name:"مهدی عیدان",attendance:2,absence:-6,classActivity:1,science:null,creativity:null,challenge:2.6,service:null,discipline:2},
     {name:"مهدی تحقیق زاده",attendance:2,absence:-6,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1},
     {name:"الیاس کرمی",attendance:1,absence:-7,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1}
+  ]},
+  { weekNo:8, date:"۱۴۰۵/۰۹/۲۸", hasChallenge:true, hasPreStudy:false, students:[
+    {name:"حسن بنی مالک",attendance:9,absence:null,classActivity:14,science:3.25,creativity:null,challenge:21.95,service:0.25,discipline:8},
+    {name:"خالد متقیان هاشمی",attendance:9,absence:null,classActivity:11.5,science:null,creativity:null,challenge:23.4,service:0.5,discipline:8},
+    {name:"عماد زویدات",attendance:9,absence:null,classActivity:12,science:1.75,creativity:null,challenge:21.55,service:null,discipline:8},
+    {name:"عزیز هاشمی خیط",attendance:9,absence:null,classActivity:6.5,science:3.5,creativity:null,challenge:22.77,service:0.25,discipline:8},
+    {name:"احمد هاشمی",attendance:9,absence:null,classActivity:3.5,science:1.5,creativity:null,challenge:19.9,service:0.5,discipline:8},
+    {name:"علی نادر سعیدی",attendance:9,absence:null,classActivity:6,science:4,creativity:null,challenge:15,service:null,discipline:8},
+    {name:"علیرضا مجدمی",attendance:8,absence:-1,classActivity:3.5,science:0.5,creativity:null,challenge:13,service:null,discipline:9},
+    {name:"علی هاشمی",attendance:8,absence:-1,classActivity:2.5,science:1.5,creativity:null,challenge:10.5,service:2,discipline:7},
+    {name:"احسان زویدات",attendance:6,absence:-3,classActivity:5,science:1,creativity:null,challenge:16.1,service:null,discipline:5},
+    {name:"کرار زویدات",attendance:7,absence:-2,classActivity:2,science:0.5,creativity:null,challenge:14.13,service:null,discipline:6},
+    {name:"مجتبی هاشمی",attendance:8,absence:-1,classActivity:3,science:null,creativity:null,challenge:11.69,service:0.25,discipline:5},
+    {name:"محمدعلی هاشمی",attendance:9,absence:null,classActivity:2.75,science:null,creativity:null,challenge:7.55,service:null,discipline:7.5},
+    {name:"حسن یزدانی هاشمی",attendance:7,absence:-2,classActivity:4,science:null,creativity:null,challenge:6.45,service:null,discipline:7},
+    {name:"احمد دواری",attendance:8,absence:-1,classActivity:2.5,science:0.5,creativity:null,challenge:4.4,service:1.5,discipline:6},
+    {name:"علیرضا هاشمی",attendance:6,absence:-3,classActivity:1.5,science:null,creativity:null,challenge:11.25,service:null,discipline:6},
+    {name:"مهدی خلفی",attendance:8,absence:-2,classActivity:4.5,science:null,creativity:null,challenge:4,service:null,discipline:5.5},
+    {name:"ناجی هاشمی",attendance:7,absence:-2,classActivity:2,science:null,creativity:null,challenge:5.05,service:null,discipline:5.5},
+    {name:"دانیال هاشمی",attendance:7,absence:-2,classActivity:7,science:null,creativity:null,challenge:null,service:null,discipline:5},
+    {name:"محمد هاشمی",attendance:5,absence:-4,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:4},
+    {name:"سید عبدالعزیز موسوی",attendance:3,absence:-6,classActivity:1.75,science:null,creativity:null,challenge:4,service:null,discipline:3},
+    {name:"کاظم عیدان",attendance:4,absence:-5,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:4},
+    {name:"توفیق زویداوی",attendance:3,absence:-6,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:2},
+    {name:"مهدی عیدان",attendance:2,absence:-7,classActivity:1,science:null,creativity:null,challenge:2.6,service:null,discipline:2},
+    {name:"مهدی تحقیق زاده",attendance:2,absence:-7,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1},
+    {name:"الیاس کرمی",attendance:1,absence:-8,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1}
   ]}
 ];
 
@@ -1106,12 +1164,12 @@ function openDashboardDetails(){
   showView('analysis',document.querySelector('[data-view="analysis"]'));
 }
 function showGuide(){
-  alert("📖 راهنمای لیگ هفتهٔ ۷:\n\n"+
-  "🎮 چالش هفته: ۳۰ سؤال متنوع از صفحات ۴۳ تا ۶۳ کتاب کاربرد و تعمیر ماشین‌های داشت زراعی و باغی. امتیاز هر سؤال با سختی آن از ۲ تا ۶ تعیین می‌شود و حداکثر امتیاز ۱۲۰ است.\n\n"+
+  alert("📖 راهنمای لیگ هفتهٔ ۸:\n\n"+
+  "🎮 چالش هفته: ۲۵ سؤال متنوع از صفحات ۵۳ تا ۶۶ پودمان دوم کتاب کاربرد و تعمیر ماشین‌های داشت زراعی و باغی؛ پنج سؤال پایانی مفهومی هستند. حداکثر امتیاز ۱۰۰ (معادل ۴ نمره) است.\n\n"+
   "⚠️ بدون پاسخ دادن به هر سوال، نمی‌تونی به بعدی بروی.\n\n"+
   "💡 راهنما به صفحه‌ای از کتاب هدایت می‌کند و استفاده از آن ۱ امتیاز از همان سؤال کم می‌کند.\n\n"+
   "🎲 ترتیب سؤال‌ها در هر نوبت جابه‌جا می‌شود.\n\n"+
-  "📚 موضوع‌ها: انتخاب سم‌پاش، کالیبراسیون و نگهداری، راه‌اندازی و تعمیر پمپ.\n\n"+
+  "📚 موضوع‌ها: انواع پمپ، عیب‌یابی، روغن‌کاری و هواگیری، سوپاپ‌ها و تعمیر پمپ.\n\n"+
   "🌙 حالت تاریک هم دارد. موفق باشی! 🌾");
 }
 
@@ -1137,15 +1195,24 @@ setInterval(() => showHighlight(currentHighlight + 1),4000);
 const MEDALS = ["🥇","🥈","🥉"];
 const POD_CLASSES = ["first","second","third"];
 const STUDENT_PROFILE_PHOTOS = {
-  "حسن بنی مالک":"images/حسن بنی مالک.jpg",
-  "عماد زویدات":"images/عماد زویدات.jpg",
-  "خالد متقیان هاشمی":"images/خالد متقیان هاشمی.jpg"
+  "احمد هاشمی":"images/احمد هاشمی.png",
+  "حسن بنی مالک":"images/حسن بنی مالک.png",
+  "خالد متقیان هاشمی":"images/خالد متقیان هاشمی.png",
+  "عزیز هاشمی خیط":"images/عزیز هاشمی خیط.png",
+  "علی نادر سعیدی":"images/علی نادر سعیدی.png",
+  "علیرضا مجدمی":"images/علیرضا مجدمی.png",
+  "علیرضا هاشمی":"images/علیرضا هاشمی.png",
+  "عماد زویدات":"images/عماد زویدات.png",
+  "کرار زویدات":"images/کرار هاشمی.png",
 };
 function profilePhotoFor(student){
   return STUDENT_PROFILE_PHOTOS[student.name] || "images/student-default.png";
 }
 function profilePhotoAlt(student){
   return `تصویر پروفایل ${student.name}`;
+}
+function studentNameWithPhoto(student){
+  return `<span class="student-name-with-photo"><img class="student-table-photo" src="${profilePhotoFor(student)}" alt="" loading="lazy"><span>${student.name}</span></span>`;
 }
 document.getElementById('topList').innerHTML = CURRENT.sorted.slice(0,3).map((s,i) => `
   <article class="top-row ${POD_CLASSES[i]}">
@@ -1252,7 +1319,7 @@ const top5 = CURRENT.sorted.slice(0,5);
 document.getElementById('miniTable').innerHTML = top5.map((s,i) => `
   <tr class="${i===0?'gold':i===1?'silver':i===2?'bronze':''}">
     <td><span class="rk-badge">${fa(s.rank)}</span></td>
-    <td class="name-cell">${s.avatar} ${s.name}</td>
+    <td class="name-cell">${studentNameWithPhoto(s)}</td>
     <td>${fa(s.total)}</td>
   </tr>
 `).join("") + `<tr><td><span class="rk-badge">…</span></td><td class="name-cell" style="color:var(--muted)">سایر هنرجویان</td><td style="color:var(--muted)">…</td></tr>`;
@@ -1389,7 +1456,7 @@ function drawFullTable(){
     const sd = s.prevTotal===null ? `<span class="delta none">—</span>` : s.scoreChange>0 ? `<span class="delta up">+${fa(s.scoreChange)}</span>` : s.scoreChange<0 ? `<span class="delta down">${fa(s.scoreChange)}</span>` : `<span class="delta none">ثابت</span>`;
     return `<tr class="${rankClass(s.rank)}">
       <td><span class="rk-badge">${fa(s.rank)}</span></td>
-      <td class="name-cell">${s.avatar} ${s.name}</td>
+      <td class="name-cell">${studentNameWithPhoto(s)}</td>
       <td>${s.attendance==null?"–":fa(s.attendance)}</td>
       <td class="${num(s.absence)<0?'neg':''}">${s.absence==null?"–":fa(s.absence)}</td>
       <td>${s.classActivity==null?"–":fa(s.classActivity)}</td>
@@ -1557,17 +1624,18 @@ function getCategoryAdvice(s, catKey){
   const max = Math.max(...vals, 0.01);
 
   if(catKey === "attendance"){
-    if(val >= 7) return {cls:"good", txt:"🌟 حضور کامل داشتی! این یعنی تعهد و نظم. قدر این عادت رو بدون و همین‌طور ادامه بده."};
-    if(val >= 5) return {cls:"warn", txt:`حضورت خوبه (${fa(val)} از ۷) ولی می‌تونی کامل‌تر باشی. هفتهٔ بعد سعی کن همهٔ جلسات رو حاضر باشی.`};
-    return {cls:"bad", txt:"⚠️ حضور کم تو روی امتیاز کل تأثیر منفی داره. هفتهٔ بعد همون تعداد جلسهٔ قبلی رو حاضر شو و جبران کن."};
+    const sessions = attendanceStatsFor(CURRENT).sessionsPerStudent;
+    if(val >= sessions && num(s.absence) === 0) return {cls:"good", txt:"🌟 حضور کامل داشتی! این یعنی تعهد و نظم. قدر این عادت رو بدون و همین‌طور ادامه بده."};
+    if(val >= sessions - 2) return {cls:"warn", txt:`حضورت خوبه (${fa(val)} از ${fa(sessions)} جلسه) ولی می‌تونی کامل‌تر باشی.`};
+    return {cls:"bad", txt:"⚠️ حضور کم تو روی امتیاز کل تأثیر منفی داره. هفتهٔ بعد برای جبران تلاش کن."};
   }
   if(catKey === "absence"){
     if(val === 0) return {cls:"good", txt:"✅ بدون غیبت! این یعنی تو قابل اعتمادی — همیشه سر کلاس."};
     return {cls:"bad", txt:`${fa(Math.abs(val))} جلسه غیبت داشتی. غیبت هم امتیاز منفی داره و هم درس رو از دست می‌دی. سعی کن تا آخر ماه صفر بشه.`};
   }
   if(catKey === "classActivity"){
-    if(val >= 9) return {cls:"good", txt:`🌟 فوق‌العاده! ${fa(val)} امتیاز از فعالیت کلاسی — تو یکی از فعال‌ترین‌های کلاسی. این انرژی رو حفظ کن.`};
-    if(val >= 5) return {cls:"warn", txt:`فعالیت کلاسیت ${fa(val)} از ۱۱ هست. با یک سوال بیشتر در هر جلسه، راحت می‌تونی به بالای ۹ برسی.`};
+    if(val >= max*0.7) return {cls:"good", txt:`🌟 فوق‌العاده! ${fa(val)} امتیاز فعالیت کلاسی — تو یکی از فعال‌ترین‌های کلاسی. این انرژی رو حفظ کن.`};
+    if(val >= max*0.4) return {cls:"warn", txt:`فعالیت کلاسیت ${fa(val)} از ${fa(max)} امتیاز ثبت‌شده است. با مشارکت بیشتر می‌تونی رشد کنی.`};
     return {cls:"bad", txt:"⚠️ فعالیت کلاسی کم تو (زیر ۵) روی رتبه اثر گذاشته. هر جلسه حداقل یک سوال بپرس یا یک فعالیت انجام بده."};
   }
   if(catKey === "science"){
@@ -1581,8 +1649,8 @@ function getCategoryAdvice(s, catKey){
   }
   if(catKey === "challenge"){
     if(!CURRENT.hasChallenge) return {cls:"warn", txt:"این هفته چالش فعال نبود."};
-    if(val >= 12) return {cls:"good", txt:`🎮 ${fa(val)} امتیاز از چالش — عالی! تو یکی از قهرمانان چالش هفته‌ای. این یعنی مطالب کتاب رو عمیق یاد گرفتی.`};
-    if(val >= 6) return {cls:"warn", txt:`چالشت ${fa(val)} از ۲۰. خوبه، ولی می‌تونی بالاتر بری. قبل از چالش، صفحات ۴۱–۵۱ کتاب رو با دقت مرور کن.`};
+    if(val >= max*0.6) return {cls:"good", txt:`🎮 ${fa(val)} امتیاز از چالش — عالی! تو یکی از قهرمانان چالش هفته‌ای. این یعنی مطالب کتاب رو عمیق یاد گرفتی.`};
+    if(val >= max*0.3) return {cls:"warn", txt:`چالشت ${fa(val)} امتیاز از ${fa(max)} امتیاز ثبت‌شده است. صفحات ۵۳ تا ۶۶ کتاب رو مرور کن.`};
     if(val > 0) return {cls:"warn", txt:`فقط ${fa(val)} امتیاز چالش. دو سه بار دیگه امتحان کن — هر بار سوالات تصادفی هستن و شانست بالاتر می‌ره.`};
     return {cls:"bad", txt:"🎯 هنوز چالش رو شروع نکردی! این بزرگ‌ترین فرصت هفته‌ست. حداقل ۲۰ امتیاز از چالش می‌تونه رتبه‌ت رو چند پله جابه‌جا کنه."};
   }
@@ -1591,8 +1659,8 @@ function getCategoryAdvice(s, catKey){
     return {cls:"warn", txt:"🤝 می‌تونی با یک خدمت کوچک به کارگاه یا مدرسه، این ستون رو از صفر تکون بدی. کمک به مرتب‌سازی ابزار یا هم‌کلاسی، یک امتیاز ساده‌ست."};
   }
   if(catKey === "discipline"){
-    if(val >= 5.5) return {cls:"good", txt:`🎯 ${fa(val)} از ۶.۵ انضباط — فوق‌العاده! تو نمونهٔ نظم و ادب در کلاسی.`};
-    if(val >= 4) return {cls:"warn", txt:`انضباط ${fa(val)} از ۶.۵ — خوبه. برای کامل شدن، سعی کن به‌موقع سر کلاس باشی و تکالیف رو کامل تحویل بدی.`};
+    if(val >= max*0.85) return {cls:"good", txt:`🎯 ${fa(val)} از ${fa(max)} امتیاز انضباط — فوق‌العاده! تو نمونهٔ نظم و ادب در کلاسی.`};
+    if(val >= max*0.6) return {cls:"warn", txt:`انضباط ${fa(val)} از ${fa(max)} امتیاز — خوبه. برای کامل شدن، سعی کن منظم و به‌موقع باشی.`};
     return {cls:"bad", txt:"⚠️ انضباط کم تو (زیر ۴) روی خیلی چیزها اثر می‌ذاره. یک هفته تمرین کن همیشه به‌موقع و منظم باشی — تفاوت رو می‌بینی."};
   }
   if(catKey === "preStudy"){
@@ -1707,7 +1775,7 @@ document.getElementById("badgesWall").innerHTML = [...CURRENT.list].sort((a,b)=>
   `<div class="bcard ${s.rank<=3?'top':''}"><div class="bhead"><span class="bname"><span class="rk-badge">${fa(s.rank)}</span>${s.avatar} <span class="t">${s.name}</span></span><span class="btotal">${fa(s.total)}</span></div><div class="chips">${s.badges.length?s.badges.map(b=>`<span class="chip-b ${b.label.includes('چالش')?'chal':''}">${b.icon} ${b.label}</span>`).join(''):'<span class="chip-b empty">🌱 در انتظار</span>'}</div></div>`
 ).join("");
 
-/* QUIZ ENGINE - Module 2 Pages 41-51 */
+/* QUIZ ENGINE - Module 2 Pages 53-66 */
 let QUIZ_BANK = [];
 let currentQuiz = [];
 let qIndex = 0;
@@ -1719,47 +1787,42 @@ let userName = '';
 
 function initQuizBank() {
   QUIZ_BANK = [
-    {type:"mc",level:2,page:43,hint:"در صفحهٔ ۴۳ ببین چه ویژگی‌های مزرعه و محصول در انتخاب وسیلهٔ پاشش مطرح شده‌اند.",q:"برای انتخاب سم‌پاش یک مزرعه، کدام بررسی نقطهٔ شروع بهتری است؟",opts:["نوع محصول و شرایط زمین","رنگ و سال ساخت دستگاه به‌تنهایی","نام سازنده بدون توجه به کاربرد","اندازهٔ مخزن به‌تنهایی"],ans:0},
-    {type:"tf",level:2,page:43,hint:"بخش معرفی انتخاب سم‌پاش را بخوان و ببین آیا یک دستگاه برای همهٔ زمین‌ها مناسب معرفی شده است.",q:"شرایط زمین و نوع محصول در انتخاب سم‌پاش اهمیت دارند.",opts:["صحیح","غلط"],ans:0},
-    {type:"fill",level:2,page:44,hint:"در صفحهٔ ۴۴ به معیارهای انتخاب سم‌پاش و مقیاس زمینی که قرار است پوشش داده شود توجه کن.",q:"یکی از اطلاعات پایه برای برآورد کار سم‌پاشی، .......... زمینی است که باید پوشش داده شود.",ans:"مساحت"},
-    {type:"mc",level:2,page:45,hint:"تصویرها و توضیح‌های صفحهٔ ۴۵ را با نیاز به پوشش تاج درخت مقایسه کن.",q:"هنگام انتخاب دستگاه برای باغ درختی، کدام نیاز را باید جدی‌تر سنجید؟",opts:["رسیدن پاشش به بخش‌های مختلف تاج درخت","رنگ بدنهٔ تراکتور","تعداد چراغ‌های دستگاه","سرعت حرکت در جاده"],ans:0},
-    {type:"tf",level:2,page:53,hint:"صفحهٔ ۵۳ را ببین؛ رابطهٔ سطح زمین با مقدار محلول موردنیاز را دنبال کن.",q:"برای برآورد محلول موردنیاز، مقدار مصرف در هر هکتار باید با مساحت کار در نظر گرفته شود.",opts:["صحیح","غلط"],ans:0},
-    {type:"match",level:2,page:43,hint:"به مثال‌ها و توصیه‌های انتخاب دستگاه در صفحات ۴۳ تا ۴۵ برگرد.",q:"هر نیاز را با تصمیم مناسب در انتخاب سم‌پاش جفت کن:",pairs:[["باغ درختی","توجه به پوشش تاج درخت"],["زمین زراعی ردیفی","توجه به پوشش یکنواخت ردیف‌ها"],["قطعهٔ کوچک","توجه به دسترسی و ظرفیت موردنیاز"]]},
+    {type:"mc",level:2,page:53,hint:"تعریف و وظیفهٔ پمپ را در ابتدای مبحث مرور کن.",q:"وظیفهٔ اصلی پمپ در مدار سم‌پاش چیست؟",opts:["تغییر اندازهٔ نازل‌ها","فرستادن محلول به مدار پاشش با جریان و فشار لازم","تنظیم ارتفاع بوم","فیلترکردن سوخت تراکتور"],ans:1},
+    {type:"tf",level:2,page:53,hint:"به حرکت دیافراگم و جابه‌جایی مایع در پمپ توجه کن.",q:"در پمپ دیافراگمی، حرکت رفت‌وبرگشتی دیافراگم در جابه‌جایی مایع نقش دارد.",opts:["صحیح","غلط"],ans:0},
+    {type:"fill",level:2,page:54,hint:"بخش نگهداری پمپ و نقش روان‌کاری را بخوان.",q:"برای روان‌کاری بخش‌های متحرک، سطح و کیفیت .......... پمپ باید طبق دستور بررسی شود.",ans:"روغن"},
+    {type:"match",level:2,page:55,hint:"تفاوت ساختمان و کار پمپ‌های دیافراگمی و پیستونی را مرور کن.",q:"هر جزء یا نوع پمپ را با نقش آن تطبیق بده:",pairs:[["پمپ دیافراگمی","جابه‌جایی مایع با حرکت دیافراگم"],["پمپ پیستونی","مکش و دهش با حرکت رفت‌وبرگشتی پیستون"],["سوپاپ یک‌طرفه","هدایت مایع در یک جهت"]]},
+    {type:"mc",level:2,page:56,hint:"نکات ایمنی تعمیر را پیش از بازکردن قطعات مرور کن.",q:"پیش از بازکردن پمپ برای تعمیر، کدام کار ضروری‌تر است؟",opts:["بازکردن مدار در حال کار","افزایش فشار برای پیدا کردن نشتی","پرکردن مخزن با سم","قطع منبع نیرو و اطمینان از تخلیهٔ فشار"],ans:3},
 
-    {type:"mc",level:3,page:44,hint:"در صفحات ۴۳ و ۴۴، معیارهای انتخاب را از جنبهٔ هدف و شرایط اجرای کار بررسی کن.",q:"چرا انتخاب سم‌پاش فقط بر اساس قیمت اولیه تصمیم کاملی نیست؟",opts:["چون تناسب دستگاه با زمین، محصول و کیفیت پوشش هم مهم است","چون قیمت همیشه کیفیت پاشش را تعیین می‌کند","چون مخزن دستگاه هیچ اثری بر کار ندارد","چون همهٔ سم‌پاش‌ها خروجی یکسان دارند"],ans:0},
-    {type:"fill",level:3,page:53,hint:"در متن صفحهٔ ۵۳ واژه‌ای را پیدا کن که مقدار خروجی در واحد زمان را بیان می‌کند.",q:"مقدار مایعی که از نازل در واحد زمان خارج می‌شود، .......... نازل نام دارد.",ans:"دبی"},
-    {type:"match",level:3,page:53,hint:"تعریف‌های مربوط به تنظیم مقدار پاشش را در صفحهٔ ۵۳ مرور کن.",q:"هر اصطلاح را با معنای کاربردی آن تطبیق بده:",pairs:[["دبی","حجم خروجی در واحد زمان"],["کالیبراسیون","تنظیم و سنجش خروجی برای رسیدن به مقدار هدف"],["مقدار مصرف سطحی","حجم محلول برای واحد سطح"]]},
-    {type:"order",level:3,page:60,hint:"راهنمای راه‌اندازی پمپ در صفحهٔ ۶۰ را بخوان؛ راه‌اندازی با آب و تنظیم فشار را از ترتیب کار جدا نکن.",q:"ترتیب منطقی آماده‌سازی و آزمایش پمپ را مرتب کن:",opts:["پمپ را با آب تمیز آزمایشی به کار اندازید","فشار کاری را مطابق راهنمای دستگاه تنظیم کنید","مخزن را با آب پر کنید","اتصالات و وضعیت پمپ را بازبینی کنید"],correctOrder:[2,3,0,1]},
-    {type:"tf",level:3,page:60,hint:"به شکل و توضیح منظم‌کنندهٔ فشار در صفحهٔ ۶۰ رجوع کن.",q:"برای رسیدن به فشار کاری، باید از وسیلهٔ تنظیم فشار و راهنمای دستگاه کمک گرفت، نه از حدس.",opts:["صحیح","غلط"],ans:0},
-    {type:"scenario",level:3,page:44,hint:"معیارهای انتخاب سم‌پاش در صفحات ۴۳ تا ۴۵ را در این موقعیت واقعی به کار ببر.",context:"یک باغدار می‌خواهد در باغی با ردیف‌های درخت و مسیرهای باریک کار کند.",q:"کدام تصمیم پیش از تهیهٔ دستگاه منطقی‌تر است؟",opts:["بررسی دسترسی مسیر و نیاز پوشش تاج درخت","خرید بزرگ‌ترین مخزن موجود","نادیده‌گرفتن فاصلهٔ ردیف‌ها","انتخاب دستگاه فقط بر اساس رنگ"],ans:0},
+    {type:"order",level:3,page:56,hint:"از ایمن‌سازی دستگاه تا آزمایش پس از بستن قطعات را مرتب کن.",q:"ترتیب ایمن بررسی یک پمپ را مرتب کن:",opts:["قطع منبع نیرو و ایمن‌کردن دستگاه","تخلیهٔ فشار و اطمینان از بی‌فشار بودن مدار","بازبینی قطعهٔ موردنظر طبق راهنما","مونتاژ و آزمایش کنترل‌شده با آب تمیز"],correctOrder:[0,1,2,3]},
+    {type:"tf",level:3,page:57,hint:"هشدارهای راه‌اندازی پمپ را بخوان.",q:"اگر پمپ فقط برای چند لحظه روشن شود، کارکردن بدون مایع همیشه بی‌خطر است.",opts:["صحیح","غلط"],ans:1},
+    {type:"mc",level:3,page:57,hint:"در عیب‌یابی افت یا نوسان جریان، مسیر مکش و سوپاپ‌ها را در نظر بگیر.",q:"در صورت افت یا نوسان خروجی، کدام بررسی اولیه منطقی‌تر است؟",opts:["تغییر خودسرانهٔ فشار تا بیشترین مقدار","افزایش دور موتور بدون بررسی","بازکردن اتصال پمپ هنگام کار","بررسی ایمن مسیر مکش، هواگرفتگی و سوپاپ‌ها"],ans:3},
+    {type:"fill",level:3,page:58,hint:"نام فرایند خارج‌کردن هوای محبوس از مدار را به یاد بیاور.",q:"خارج‌کردن هوای محبوس از مدار پمپ را .......... می‌نامند.",ans:"هواگیری"},
+    {type:"num",level:3,page:58,hint:"حجم جابه‌جا شده را بر زمان تقسیم کن.",q:"پمپ در ۲ دقیقه ۱۲ لیتر آب جابه‌جا می‌کند. میانگین خروجی آن در هر دقیقه چند لیتر است؟",ans:6},
 
-    {type:"num",level:4,page:53,hint:"رابطهٔ مقدار محلول در هر هکتار و مساحت کل را در صفحهٔ ۵۳ پیدا کن.",q:"اگر مقدار محلول هدف ۱۲ لیتر در هکتار و مساحت کار ۲٫۵ هکتار باشد، حجم کل محلول چند لیتر است؟",ans:30},
-    {type:"scenario",level:4,page:60,hint:"هشدار راه‌اندازی پمپ در صفحهٔ ۶۰ را بخوان و علت آن را به این موقعیت ربط بده.",context:"مخزن خالی است، اما اپراتور می‌خواهد پمپ را برای آزمایش روشن کند.",q:"اقدام درست چیست؟",opts:["ابتدا مخزن را با آب پر کند و طبق راهنما آزمایش کند","پمپ را چند دقیقه خشک روشن کند","فشار را تا بیشترین مقدار بالا ببرد","با بازکردن شیلنگ، جریان را آزمایش کند"],ans:0},
-    {type:"mc",level:4,page:60,hint:"به تصویر گیج و تنظیم‌کنندهٔ فشار و جدول همان صفحه رجوع کن.",q:"وظیفهٔ اصلی تنظیم‌کنندهٔ فشار در مدار سم‌پاش چیست؟",opts:["تنظیم فشار کاری در محدودهٔ موردنیاز","افزایش همیشگی فشار تا بیشترین مقدار","جایگزینی فیلتر و نازل","اندازه‌گیری مساحت زمین"],ans:0},
-    {type:"fill",level:4,page:60,hint:"جملهٔ هشدار پایین صفحهٔ ۶۰ را پیدا کن؛ چه چیزی نباید هنگام کار پمپ کم باشد؟",q:"پمپ را نباید بدون .......... به کار انداخت؛ این کار می‌تواند به آن آسیب بزند.",ans:"آب"},
-    {type:"order",level:4,page:63,hint:"در صفحهٔ ۶۳ ترتیب بازکردن و تعویض دیافراگم را با نکتهٔ ایمنی پیش از شروع مرور کن.",q:"مراحل کلی تعویض دیافراگم را به ترتیب ایمن مرتب کن:",opts:["فشار را تخلیه و منبع نیرو را قطع کنید","روغن پمپ را طبق دستور تخلیه کنید","درپوش و اجزای لازم را باز کنید","دیافراگم مناسب را نصب و پمپ را طبق دستور ببندید"],correctOrder:[0,1,2,3]},
-    {type:"think",level:4,page:53,hint:"توضیح کالیبراسیون و مقدار مصرف در صفحهٔ ۵۳ را با پیامد کم‌پاشی و بیش‌پاشی مقایسه کن.",q:"کالیبراسیون پیش از کار چه کمکی می‌کند؟",opts:["نزدیک‌کردن مقدار پاشش به مقدار هدف و سطح موردنظر","افزایش بی‌قیدوشرط مقدار محلول","حذف نیاز به شناخت محصول","یکسان‌کردن همهٔ دستگاه‌ها بدون اندازه‌گیری"],ans:0},
+    {type:"match",level:4,page:59,hint:"کارکرد سوپاپ‌های ورودی و خروجی را در چرخهٔ مکش و دهش مرور کن.",q:"هر سوپاپ را با نقش آن در حرکت مایع تطبیق بده:",pairs:[["سوپاپ مکش","ورود مایع به محفظهٔ پمپ"],["سوپاپ دهش","خروج مایع از محفظه به سمت مدار"],["سوپاپ یک‌طرفه","جلوگیری از برگشت جریان"]]},
+    {type:"mc",level:4,page:59,hint:"دستور سازنده دربارهٔ نوع و مقدار روغن را مبنا قرار بده.",q:"هنگام تعویض روغن پمپ، کدام روش درست‌تر است؟",opts:["استفاده از نوع و مقدار توصیه‌شده در دستورالعمل پمپ","استفاده از هر روغن موجود در کارگاه","پرکردن محفظه تا بیشترین حد ممکن","ترکیب روغن نو با روغن نامشخص"],ans:0},
+    {type:"scenario",level:4,page:60,hint:"پس از سرویس، نشانه‌های هواگرفتگی و روش هواگیری توصیه‌شده را بررسی کن.",context:"پس از بازبینی اتصالات، خروجی پمپ هنوز یکنواخت نیست و در مسیر مایع حباب دیده می‌شود.",q:"اقدام بعدی مناسب چیست؟",opts:["فشار را بی‌درنگ تا بیشترین حد بالا ببرید","هواگیری و آماده‌سازی پمپ را طبق دستورالعمل و با آب تمیز انجام دهید","پمپ را بدون مایع روشن بگذارید","محافظ‌ها را باز و دستگاه را در حال کار بررسی کنید"],ans:1},
+    {type:"fill",level:4,page:61,hint:"قطعه‌ای را نام ببر که مسیر برگشت مایع را می‌بندد.",q:"برای جلوگیری از برگشت مایع در مسیر، عملکرد درست .......... یک‌طرفه اهمیت دارد.",ans:"سوپاپ"},
+    {type:"tf",level:4,page:62,hint:"قطعهٔ جایگزین باید با مشخصات پمپ سازگار باشد.",q:"در تعویض دیافراگم یا سوپاپ، باید از قطعهٔ سازگار با مشخصات پمپ استفاده کرد.",opts:["صحیح","غلط"],ans:0},
 
-    {type:"scenario",level:5,page:53,hint:"محاسبهٔ مقدار محلول را در صفحهٔ ۵۳ دنبال کن و واحد لیتر در هکتار را با سطح مزرعه ترکیب کن.",context:"مقدار هدف ۱۸ لیتر در هکتار است و قرار است ۳٫۵ هکتار سم‌پاشی شود.",q:"چه حجمی از محلول برای کل سطح برآورد می‌شود؟",opts:["۶۳ لیتر","۲۱ لیتر","۱۸ لیتر","۶٫۳ لیتر"],ans:0},
-    {type:"scenario",level:5,page:60,hint:"جدول و توضیح کنترل فشار در صفحهٔ ۶۰ را بررسی کن؛ پیش از هر تنظیم، از ایمنی و دستورالعمل پیروی کن.",context:"فشارسنج هنگام کار نوسان دارد و الگوی پاشش یکنواخت نیست.",q:"بهترین واکنش اولیه چیست؟",opts:["کار را ایمن متوقف و پس از بررسی اتصالات و تنظیم فشار طبق راهنما عیب‌یابی کنید","فشار را بی‌درنگ تا بیشترین حد افزایش دهید","فشارسنج را از مدار جدا کنید","سرعت کار را زیاد کنید و ادامه دهید"],ans:0},
-    {type:"match",level:5,page:60,hint:"نام اجزا و برچسب‌های شکل پمپ در صفحهٔ ۶۰ را بخوان.",q:"هر جزء را با نقشی که در شکل و توضیح آمده جفت کن:",pairs:[["فشارسنج","نشان‌دادن فشار مدار"],["تنظیم‌کنندهٔ فشار","تنظیم فشار کاری"],["مسیر برگشت","بازگرداندن جریان اضافی به مخزن"]]},
-    {type:"order",level:5,page:63,hint:"توضیح و شکل‌های صفحات ۶۲ و ۶۳ را مرور کن و ترتیب ایمن را از ترتیب بازکردن قطعات تشخیص بده.",q:"برای بازبینی و تعویض دیافراگم، ترتیب مناسب را مرتب کن:",opts:["پمپ را از منبع نیرو جدا و فشار را تخلیه کنید","روغن را طبق دستور تخلیه و محل کار را آماده کنید","قطعات پوشاننده را باز و دیافراگم را بررسی کنید","دیافراگم را جایگزین و پس از مونتاژ طبق راهنما آزمایش کنید"],correctOrder:[0,1,2,3]},
-    {type:"mc",level:5,page:60,hint:"جدول فشار صفحهٔ ۶۰ را همراه با مشخصات همان پمپ بخوان؛ به تفاوت فشار مجاز در حالت کاسه‌بادی و کار توجه کن.",q:"چرا فشار کاری را نباید بدون توجه به جدول یا مشخصات پمپ انتخاب کرد؟",opts:["محدودهٔ فشار به نوع پمپ و وضعیت کار وابسته است","بیشترین فشار همیشه بهترین پوشش را می‌دهد","فشارسنج فقط برای زیبایی نصب شده است","فشار هیچ ارتباطی با کیفیت پاشش ندارد"],ans:0},
-    {type:"tf",level:5,page:60,hint:"هشدار راه‌اندازی پایین صفحهٔ ۶۰ را دوباره بخوان.",q:"اگر پمپ برای مدت کوتاه روشن باشد، کارکردن آن بدون آب بی‌خطر است.",opts:["صحیح","غلط"],ans:1},
+    {type:"mc",level:5,page:62,hint:"آسیب دیافراگم را با نشانه‌های نشتی یا اختلال عملکرد مرتبط کن.",q:"اگر دیافراگم آسیب دیده باشد، کدام نشانه می‌تواند نیاز به بازبینی را مطرح کند؟",opts:["تغییر رنگ بدنهٔ تراکتور","افزایش باد تایر","روشن‌نشدن چراغ کارگاه","نشتی یا اختلال در کارکرد پمپ"],ans:3},
+    {type:"scenario",level:5,page:63,hint:"اولویت نخست در هر تعمیر را با اصول ایمنی تطبیق بده.",context:"اپراتور پیش از بازکردن پمپ متوجه می‌شود دستگاه هنوز به منبع نیرو متصل است.",q:"پیش از ادامهٔ تعمیر چه باید کرد؟",opts:["اتصال را همان‌طور رها و قطعات را باز کند","ابتدا فشار کاری را افزایش دهد","منبع نیرو را قطع و فشار را طبق روش ایمن تخلیه کند","پمپ را برای تخلیهٔ سریع‌تر روشن کند"],ans:2},
+    {type:"order",level:5,page:64,hint:"مراحل بازبینی و بستن سوپاپ‌ها را با رعایت ایمنی مرتب کن.",q:"ترتیب مناسب بازبینی سوپاپ را مرتب کن:",opts:["ایمن‌کردن و بی‌فشارکردن پمپ","بازکردن و بررسی سوپاپ طبق راهنما","تعویض قطعهٔ معیوب با نمونهٔ سازگار","مونتاژ و آزمایش کنترل‌شده"],correctOrder:[0,1,2,3]},
+    {type:"match",level:5,page:65,hint:"نشانه‌ها را به مسیر یا قطعهٔ مرتبط با آن وصل کن.",q:"هر نشانه را به بررسی اولیهٔ مناسب وصل کن:",pairs:[["افت جریان","بازبینی مسیر مکش و گرفتگی"],["نوسان خروجی","بررسی هواگرفتگی و عملکرد سوپاپ‌ها"],["نشتی یا اختلال پمپ","بازبینی دیافراگم طبق راهنما"]]},
+    {type:"mc",level:5,page:66,hint:"روش آزمایش نهایی را پس از مونتاژ با رعایت ایمنی مرور کن.",q:"پس از مونتاژ پمپ، کدام آزمایش مناسب‌تر است؟",opts:["آزمایش با سم و بدون حفاظ","افزایش فشار تا بالاترین حد","آزمایش کنترل‌شده با آب تمیز و بررسی نشتی","بازکردن اتصال‌ها هنگام کار"],ans:2},
 
-    {type:"think",level:6,page:43,hint:"صفحات ۴۳ تا ۴۵ را برای معیارهای انتخاب مرور کن و هر گزینه را با شرایط زمین و هدف کار بسنج.",context:"یک گروه هم زمین زراعی ردیفی و هم باغ درختی دارد.",q:"چرا انتخاب یک دستگاه بر اساس نیاز یکی از این دو محیط ممکن است برای محیط دیگر مناسب نباشد؟",opts:["الگوی پوشش، دسترسی و ویژگی محصول در دو محیط متفاوت است و باید با کاربرد تطبیق داده شود","چون همهٔ محصولات به یک نوع پوشش نیاز دارند","چون فقط اندازهٔ مخزن تعیین‌کننده است","چون نوع زمین هیچ اثری بر انتخاب ندارد"],ans:0},
-    {type:"scenario",level:6,page:53,hint:"به بخش مقدار مصرف و محاسبهٔ سطح در صفحهٔ ۵۳ برگرد؛ پاسخ باید مقدار هدف را با مساحت واقعی هماهنگ کند.",context:"اپراتور متوجه می‌شود سطح باقی‌مانده کمتر از برآورد اولیه است، ولی محلول برای کل سطح قبلی آماده شده است.",q:"پیش از ادامه چه تصمیمی از نظر کالیبراسیون و مقدار مصرف درست‌تر است؟",opts:["برآورد را با سطح واقعی بازبینی و مقدار پاشش را طبق دستور تنظیم کند","همهٔ محلول را روی بخش باقی‌مانده تخلیه کند","سرعت را بدون اندازه‌گیری تغییر دهد","محاسبهٔ مقدار مصرف را کنار بگذارد"],ans:0},
-    {type:"num",level:6,page:53,hint:"واحد مصرف در هکتار را در مساحت ضرب کن و حاصل را با واحد لیتر گزارش بده.",q:"برای مصرف ۱۶ لیتر در هکتار در زمینی به مساحت ۲٫۷۵ هکتار، حجم کل محلول چند لیتر می‌شود؟",ans:44},
-    {type:"match",level:6,page:60,hint:"شکل پمپ و جدول صفحهٔ ۶۰ را با پرسش تشخیصی تطبیق بده؛ از تنظیم خودسرانه پرهیز کن.",q:"هر مشاهده را با بررسی مناسب آن مرتبط کن:",pairs:[["خوانش فشار","مقایسه با محدودهٔ جدول و تنظیم‌کننده"],["نوسان فشار","بازبینی ایمن اتصالات و عملکرد مدار"],["پمپ پیش از راه‌اندازی","اطمینان از وجود آب در مخزن"]]},
-    {type:"order",level:6,page:63,hint:"با مراجعه به شکل‌ها و دستورهای صفحات ۶۰ تا ۶۳، از ایمن‌سازی تا آزمایش نهایی را بازسازی کن.",q:"مسیر کامل و ایمن کار روی پمپ را مرتب کن:",opts:["توقف دستگاه، قطع نیرو و تخلیهٔ فشار","بررسی و تعویض قطعه طبق دستور کتاب و مشخصات سازنده","مونتاژ مجدد و کنترل روغن طبق راهنما","آزمایش کنترل‌شده با آب تمیز و بررسی نشتی"],correctOrder:[0,1,2,3]},
-    {type:"think",level:6,page:63,hint:"صفحهٔ ۶۳ و شکل‌های نصب دیافراگم را بخوان؛ به آب‌بندی، ترتیب قطعات و پیامد مونتاژ نادرست فکر کن.",q:"چرا در تعویض دیافراگم باید ترتیب نصب و بستن قطعات مطابق دستور رعایت شود؟",opts:["برای حفظ آب‌بندی و عملکرد درست پمپ و جلوگیری از نشتی یا آسیب","چون ترتیب فقط ظاهر دستگاه را تغییر می‌دهد","برای اینکه فشار پمپ همیشه بیشینه شود","چون قطعات پس از بازشدن دیگر نیازی به بازبینی ندارند"],ans:0}
+    {type:"think",level:6,page:60,hint:"پیامدهای کارکرد پمپ بدون مایع را از نظر روان‌کاری و آسیب قطعات تحلیل کن.",q:"چرا نباید پمپ را بدون مایع به کار انداخت؟",opts:["چون عملکرد و روان‌کاری مناسب مختل می‌شود و امکان آسیب به اجزا وجود دارد","چون رنگ بدنه تغییر می‌کند","چون فشارسنج از کار می‌افتد","چون مخزن بیش از اندازه پر می‌شود"],ans:0},
+    {type:"think",level:6,page:61,hint:"به ترتیب عیب‌یابی و فایدهٔ بررسی علت‌های ساده‌تر پیش از بازکردن پمپ فکر کن.",q:"چرا بهتر است پیش از بازکردن کامل پمپ، مسیر مکش، هوا و سوپاپ‌ها به‌ترتیب بررسی شوند؟",opts:["چون این بررسی‌ها جای دستورالعمل تعمیر را می‌گیرند","چون بازکردن کامل همیشه نخستین راه‌حل است","چون فشار بیشتر هر عیبی را برطرف می‌کند","چون ممکن است علت اختلال در مسیر یا اجزای ساده‌تر باشد و بازکردن بی‌مورد خطر و هزینه دارد"],ans:3},
+    {type:"think",level:6,page:64,hint:"اثر تنظیم یا مونتاژ نادرست را بر آب‌بندی و فشار پمپ بسنج.",q:"پس از تعویض قطعه، اگر عملکرد پمپ هنوز ناپایدار باشد، کدام تصمیم نشان‌دهندهٔ عیب‌یابی اصولی است؟",opts:["افزایش فشار تا حد نهایی","کنترل نصب و آب‌بندی قطعه و ادامهٔ بررسی طبق راهنما","حذف سوپاپ از مدار","ادامهٔ کار بدون آزمایش"],ans:1},
+    {type:"think",level:6,page:65,hint:"ثبت وضعیت روغن در بازدیدهای دوره‌ای را با تشخیص نشتی یا فرسودگی مرتبط کن.",q:"ثبت سطح و وضعیت روغن هنگام سرویس دوره‌ای چه فایده‌ای دارد؟",opts:["نیاز به بازرسی پمپ را برای همیشه حذف می‌کند","فشار کاری را خودکار افزایش می‌دهد","به پیگیری تغییرات و تشخیص زودتر نشتی یا فرسودگی کمک می‌کند","نوع پمپ را عوض می‌کند"],ans:2},
+    {type:"think",level:6,page:66,hint:"ویژگی‌های کار، مشخصات فنی و راهنمای سازنده را در انتخاب روش تعمیر کنار هم بگذار.",q:"چرا در تعمیر پمپ باید نوع آن و دستورالعمل سازنده را در نظر گرفت؟",opts:["چون ساختمان و روش سرویس اجزای پمپ‌ها یکسان نیست و روش نامتناسب می‌تواند به خرابی یا نشتی منجر شود","چون همهٔ پمپ‌ها قطعات و تنظیم‌های یکسان دارند","چون نوع پمپ فقط بر ظاهر دستگاه اثر دارد","چون پس از بازکردن، دستورالعمل دیگر کاربردی ندارد"],ans:0}
   ];
 }
 
 // فهرست مجاز از اسامی واقعی هنرجویان همین هفته ساخته می‌شود.
 // محدودیت تلاش در این نسخه در مرورگر هر دستگاه نگهداری می‌شود.
 const QUIZ_MAX_ATTEMPTS = 2;
-const QUIZ_ATTEMPT_PREFIX = 'agriLeague_quiz_week7_attempts_';
+const QUIZ_ATTEMPT_PREFIX = 'agriLeague_quiz_week8_attempts_';
 function normalizeStudentName(value) {
   return String(value || '')
     .replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک')
@@ -1915,14 +1978,14 @@ function renderRepairCaseResult() {
 }
 
 function openQuiz() {
-  document.querySelector('.quiz-head h3').textContent = '🔥 چالش هفته — ص ۴۳ تا ۶۳';
+  document.querySelector('.quiz-head h3').textContent = '🔥 چالش هفته — ص ۵۳ تا ۶۶';
   const modal = document.getElementById('quizModal');
   modal.classList.add('open');
   document.getElementById('quizBody').innerHTML = `
     <div class="quiz-welcome">
       <div class="challenge-sticker" role="img" aria-label="راهنمای تصویری چالش کاربرد و تعمیر ماشین‌های داشت زراعی و باغی"><img src="images/challenge-photo.jpg.png" alt=""><span aria-hidden="true">راهنمای چالش</span></div>
-      <h4>چالش هفتهٔ ۷ — کاربرد و تعمیر ماشین‌های داشت زراعی و باغی</h4>
-      <p>۳۰ سؤال از صفحات ۴۳ تا ۶۳ کتاب<br>حداکثر ۱۲۰ امتیاز، معادل ۴ نمره • امتیاز هر سؤال متناسب با سختی: ۲ تا ۶</p>
+      <h4>چالش هفتهٔ ۸ — کاربرد و تعمیر ماشین‌های داشت زراعی و باغی</h4>
+      <p>۲۵ سؤال از صفحات ۵۳ تا ۶۶ پودمان دوم<br>پنج سؤال پایانی مفهومی است • حداکثر ۱۰۰ امتیاز (معادل ۴ نمره)</p>
       <p>راهنمای هر سؤال به صفحه و بخش مرتبط کتاب هدایت می‌کند؛ استفاده از راهنما یک امتیاز از همان سؤال کم می‌کند.</p>
       <input type="text" id="quizName" autocomplete="name" placeholder="نام و نام خانوادگی دقیق خود را وارد کنید..." oninput="updateQuizAttemptHint()" onblur="updateQuizAttemptHint()" />
       <p id="quizEntryHint" style="font-size:.82rem;font-weight:800;margin:8px 0 12px">🔒 فقط هنرجویان ثبت‌شده در فهرست کلاس مجاز به ورود هستند.</p>
@@ -1934,7 +1997,7 @@ function openQuiz() {
 
 function closeQuiz() {
   document.getElementById('quizModal').classList.remove('open');
-  document.querySelector('.quiz-head h3').textContent = '🔥 چالش هفته — ص ۴۳ تا ۶۳';
+  document.querySelector('.quiz-head h3').textContent = '🔥 چالش هفته — ص ۵۳ تا ۶۶';
   document.getElementById('confetti').innerHTML = '';
 }
 
@@ -1967,7 +2030,7 @@ function startQuiz() {
     return;
   }
   
-  currentQuiz = shuffleArray([...QUIZ_BANK]);
+  currentQuiz = [...shuffleArray(QUIZ_BANK.slice(0, -5)), ...QUIZ_BANK.slice(-5)];
   qIndex = 0;
   score = 0;
   stageScores = {2:0, 3:0, 4:0, 5:0, 6:0};

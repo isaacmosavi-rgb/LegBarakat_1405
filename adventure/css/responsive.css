@@ -10,8 +10,10 @@
 }
 @keyframes sheet-in{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
 @media(max-width:850px){
-  .welcome-copy{width:min(660px,100%)}
-  .welcome-art{width:min(35vw,350px);left:-2%;bottom:6%;opacity:.55}
+  .welcome-layout{grid-template-columns:1fr;gap:15px;padding-top:54px}
+  .welcome-copy{width:100%;max-width:660px;padding:8px 0}
+  .welcome-art{width:min(25vw,250px);left:-2%;bottom:6%;opacity:.18}
+  .public-team-dashboard{width:100%;max-width:1000px;margin:0 auto}
   .game-shell{padding-right:17px;padding-left:17px}
   .stats-row{grid-template-columns:repeat(2,1fr)}
   .map-viewport{height:62vh;min-height:450px}
@@ -19,17 +21,29 @@
   .station-label{max-width:110px;font-size:.59rem}
 }
 @media(max-width:600px){
-  .welcome-screen{justify-content:flex-start;padding:95px 22px 66px;background-position:58% center}
+  .welcome-screen{padding:95px 14px 20px;background-position:58% center}
   .welcome-shade{background:linear-gradient(180deg,rgba(8,38,25,.91),rgba(8,38,25,.76) 62%,rgba(8,38,25,.55))}
   .welcome-brand{top:14px;right:16px;left:16px;gap:7px;font-size:.69rem}
   .welcome-brand .main-home-link{margin-right:auto;padding:6px 8px;font-size:.62rem}
-  .welcome-copy{width:100%;padding:12px 0}
+  .welcome-layout{padding:0 0 8px}
+  .welcome-copy{width:100%;padding:8px 0}
   .welcome-copy h1{font-size:2.55rem}
   .welcome-description{font-size:.8rem}
   .player-entry{grid-template-columns:1fr;gap:6px}
   .player-entry label:not(:first-child){margin-top:5px}
-  .welcome-art{width:180px;left:-32px;bottom:38px;opacity:.27}
-  .welcome-foot{right:22px;left:22px;bottom:15px;font-size:.62rem}
+  .welcome-art{width:150px;left:-32px;bottom:38px;opacity:.12}
+  .welcome-foot{position:relative;right:auto;left:auto;bottom:auto;margin:8px 3px 0;font-size:.62rem}
+  .public-team-dashboard{padding:12px;border-radius:17px}
+  .public-dashboard-heading h2{font-size:1.2rem}
+  .public-team-grid,.public-fixture-grid{grid-template-columns:1fr}
+  .public-team-card{padding:9px}
+  .public-member-list{grid-template-columns:1fr 1fr}
+  .public-section-heading{align-items:flex-start;flex-direction:column}
+  .public-section-heading label{grid-template-columns:auto auto;align-items:center}
+  .public-final-flow{grid-template-columns:1fr;gap:6px}
+  .public-flow-arrow{justify-self:center;transform:rotate(-90deg)}
+  .public-team-dashboard .table-wrap{border-radius:11px}
+  .public-standings-table{min-width:440px}
   .game-shell{padding:0 12px 22px}
   .topbar{min-height:66px;align-items:flex-start;padding:12px 0}
   .player-summary{flex-wrap:wrap;justify-content:flex-end;gap:5px}
@@ -84,6 +98,15 @@
   .mission-tile{min-height:98px}
   .admin-form{grid-template-columns:1fr}
   .admin-form .full{grid-column:auto}
+  .team-roster-grid{grid-template-columns:1fr}
+  .team-roster summary{align-items:flex-start;flex-direction:column;gap:4px}
+  .team-roster li{align-items:flex-start;flex-direction:column;gap:2px}
+  .league-summary{gap:5px;padding:8px}
+  .league-summary span{font-size:.61rem}
+  .admin-station-options{grid-template-columns:1fr}
+  .home-team-league{padding:12px}
+  .home-team-league .section-header{flex-direction:column;align-items:stretch}
+  .home-team-league #open-team-league{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}

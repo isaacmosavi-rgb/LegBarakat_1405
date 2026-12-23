@@ -58,6 +58,7 @@ var BarkatAdmin = (function () {
       '<button class="button button-primary full" type="submit">ذخیرهٔ چالش</button></form></section>' +
       proposalReviewSection() +
       villageRequestSection() +
+      teamLeagueSection() +
       '<section class="admin-section"><h4>تنظیم وضعیت نمایشی ایستگاه</h4><form id="status-edit-form" class="admin-form">' +
       '<label>ایستگاه<select name="station">' + allStationOptions() + '</select></label><label>وضعیت<select name="status"><option value="default">وضعیت خودکار بازی</option><option value="active">فعال</option><option value="locked">قفل‌شده</option><option value="completed">تکمیل‌شده</option></select></label>' +
       '<button class="button button-primary full" type="submit">اعمال وضعیت</button></form></section>' +
@@ -76,6 +77,106 @@ var BarkatAdmin = (function () {
     return BarkatNorthernRoute.concat(BarkatVillages).map(function (v) {
       return '<option value="' + v.id + '">' + BarkatApp.escape(v.name) + "</option>";
     }).join("");
+  }
+
+  function currentTeamLeague() {
+    return BarkatTeamLeague.normalize(BarkatApp.state.teamLeague || BarkatTeamLeagueData);
+  }
+
+  function leagueTeamOptions(data) {
+    return data.teams.map(function (team) {
+      return '<option value="' + BarkatApp.escape(team.id) + '">' + BarkatApp.escape(team.name) + "</option>";
+    }).join("");
+  }
+
+  function leagueStationOptions(selectedId) {
+    return BarkatTeamLeague.stations.map(function (station) {
+      var selected = station.id === selectedId ? " selected" : "";
+      return '<option value="' + BarkatApp.escape(station.id) + '"' + selected + ">" +
+        BarkatApp.escape(station.name + " · مسیر " + BarkatTeamLeague.stationRoute(station.id)) + "</option>";
+    }).join("");
+  }
+
+  function fixtureOptions(round, data, selectedId) {
+    return BarkatTeamLeague.roundFixtures(round).map(function (fixture) {
+      var result = data.results.find(function (item) { return item.id === fixture.id; });
+      var selected = fixture.id === selectedId ? " selected" : "";
+      var status = result ? " · ثبت‌شده " + result.homeScore + "-" + result.awayScore : " · ثبت‌نشده";
+      return '<option value="' + BarkatApp.escape(fixture.id) + '"' + selected + ">" +
+        BarkatApp.escape(BarkatTeamLeague.teamName(data, fixture.homeTeamId) + " × " +
+          BarkatTeamLeague.teamName(data, fixture.awayTeamId) + status) + "</option>";
+    }).join("");
+  }
+
+  function leagueBaseStationOptions(team) {
+    return BarkatTeamLeague.stations.filter(function (station) { return station.route !== "shared"; }).map(function (station) {
+      var checked = team.stationIds.indexOf(station.id) !== -1 ? " checked" : "";
+      return '<label><input type="checkbox" name="stationIds" value="' + BarkatApp.escape(station.id) + '"' +
+        checked + ">" + BarkatApp.escape(station.name + " · " + BarkatTeamLeague.stationRoute(station.id)) + "</label>";
+    }).join("");
+  }
+
+  function teamLeagueSection() {
+    var data = currentTeamLeague();
+    var standings = BarkatTeamLeague.standings(data);
+    var nextRound = BarkatTeamLeague.nextRound(data) || BarkatTeamLeague.regularRounds;
+    var fixture = BarkatTeamLeague.roundFixtures(nextRound)[0];
+    var selectedResult = fixture && data.results.find(function (result) { return result.id === fixture.id; });
+    var firstTeam = standings[0] && standings[0].team;
+    var secondTeam = standings[1] && standings[1].team;
+    var finalResult = data.finalResult;
+    var finalForm = data.results.length === BarkatTeamLeague.regularRounds * 3 && firstTeam && secondTeam ?
+      '<section class="admin-section"><h4>ثبت چالش پایانی در هنرستان</h4><p class="admin-note">دو تیم بالای جدول با چالش هنرآموز رقابت می‌کنند؛ مدرسه مقصد و ایستگاه روستایی پیوندی را انتخاب کنید.</p>' +
+      '<form id="team-final-form" class="admin-form"><label class="full">چالش هنرآموز<input name="challengeTitle" maxlength="120" value="' +
+      BarkatApp.escape(finalResult ? finalResult.challengeTitle : "چالش نهایی هنرآموز") + '"></label>' +
+      '<label class="full">روستای پیوندی با هنرستان<select name="pairedVillageId">' +
+      leagueStationOptions(finalResult ? finalResult.pairedVillageId : "sireh") + "</select></label>" +
+      '<label>' + BarkatApp.escape(firstTeam.name) + '<input name="scoreA" type="number" min="0" max="10000" step="0.01" required value="' +
+      (finalResult ? finalResult.scoreA : "0") + '"></label><label>' + BarkatApp.escape(secondTeam.name) +
+      '<input name="scoreB" type="number" min="0" max="10000" step="0.01" required value="' +
+      (finalResult ? finalResult.scoreB : "0") + '"></label>' +
+      '<label class="full">حداکثر امتیاز چالش<input name="maxPoints" type="number" min="0.01" max="10000" step="0.01" required value="' +
+      (finalResult ? finalResult.maxPoints : "100") + '"></label>' +
+      '<button class="button button-primary full" type="submit">' + (finalResult ? "به‌روزرسانی فینال" : "ثبت نتیجهٔ فینال") + "</button></form></section>" :
+      '<section class="admin-section"><h4>فینال هنرستان</h4><p class="admin-note">فرم فینال پس از ثبت هر ۳۰ بازی فصل عادی فعال می‌شود.</p></section>';
+
+    return '<section class="admin-section team-league-admin"><h4>مدیریت لیگ تیمی مسیر برکت</h4>' +
+      '<p class="admin-note">تقسیم ۶ تیمی و سرگروه‌های پیشنهادی از رتبه‌های هفتهٔ هشتم آمده‌اند. هر فصل ۱۰ نوبت رفت‌وبرگشت دارد؛ هفته‌ای دو نوبت و در هر نوبت سه بازی.</p>' +
+      '<form id="team-edit-form" class="admin-form"><label>تیم<select name="teamId">' + leagueTeamOptions(data) +
+      '</select></label><label>نام تیم<input name="name" required maxlength="36"></label>' +
+      '<label class="full">سرگروه<select name="captainId"></select></label>' +
+      '<fieldset class="full team-station-editor"><legend>پایگاه‌های روستایی میزبان (۱ تا ۳)</legend><div class="admin-station-options">' +
+      leagueBaseStationOptions(data.teams[0]) + '</div><small>هر روستای مسیر شمالی یا جنوبی فقط به یک تیم اختصاص می‌یابد؛ سیره مزبان مشترک می‌ماند.</small></fieldset>' +
+      '<button class="button button-secondary full" type="submit">ذخیرهٔ نام و سرگروه</button></form>' +
+      '<form id="team-match-form" class="admin-form"><label>هفته و نوبت<select name="round" id="team-match-round">' +
+      Array.from({ length: BarkatTeamLeague.regularRounds }, function (_, index) {
+        var round = index + 1;
+        var selected = round === nextRound ? " selected" : "";
+        return '<option value="' + round + '"' + selected + ">هفتهٔ " + Math.ceil(round / 2) +
+          " · نوبت " + (round % 2 === 1 ? "اول" : "دوم") + "</option>";
+      }).join("") + '</select></label><label>بازی<select name="matchId" id="team-match-fixture">' +
+      fixtureOptions(nextRound, data, selectedResult ? selectedResult.id : (fixture ? fixture.id : "")) +
+      '</select></label><label class="full">روستای محل رقابت<select name="villageId">' +
+      leagueStationOptions(selectedResult ? selectedResult.villageId :
+        (fixture ? BarkatTeamLeague.suggestedStation(fixture, data) : "")) +
+      "</select></label>" +
+      '<label>امتیاز تیم میزبان<input name="homeScore" type="number" min="0" max="10000" step="0.01" required value="' +
+      (selectedResult ? selectedResult.homeScore : "0") + '"></label>' +
+      '<label>امتیاز تیم میهمان<input name="awayScore" type="number" min="0" max="10000" step="0.01" required value="' +
+      (selectedResult ? selectedResult.awayScore : "0") + '"></label>' +
+      '<label class="full">حداکثر امتیاز این رقابت<input name="maxPoints" type="number" min="0.01" max="10000" step="0.01" required value="' +
+      (selectedResult ? selectedResult.maxPoints : "100") + '"></label>' +
+      '<label class="full">ورود ذخیره به‌جای عضو<select name="reserveForTeamId" id="reserve-team-select"><option value="">بدون ورود ذخیره</option>' +
+      (fixture ? ['<option value="' + fixture.homeTeamId + '">' +
+        BarkatApp.escape(BarkatTeamLeague.teamName(data, fixture.homeTeamId)) + "</option>",
+        '<option value="' + fixture.awayTeamId + '">' +
+        BarkatApp.escape(BarkatTeamLeague.teamName(data, fixture.awayTeamId)) + "</option>"].join("") : "") +
+      '</select></label><label class="full">عضوی که استراحت می‌کند<select name="reserveReplacedStudentId" id="reserve-member-select"></select></label>' +
+      '<button class="button button-primary full" type="submit">ثبت یا اصلاح نتیجهٔ بازی</button></form>' +
+      '<p class="admin-note">ایستگاه پیشنهادی هر بازی از پایگاه تیم میزبان تعیین می‌شود؛ برای ثبت بازی جدید باید همان پایگاه یا سیره مزبان را انتخاب کنید. امتیاز بیشتر = برد (۳)، مساوی = ۱ و باخت = صفر. ذخیره در هر نوبت فقط می‌تواند در یک بازی جای یک عضو را بگیرد تا هم‌زمان در چند روستا ثبت نشود.</p>' +
+      finalForm +
+      '<p class="admin-note">برای انتشار عمومی، «دریافت فایل لیگ» را بزنید، فایل را جایگزین <code>adventure/data/team-league.js</code> کنید و سایت را دوباره منتشر کنید. ذخیرهٔ این پنل به‌تنهایی فقط روی همین مرورگر است.</p>' +
+      '<button id="export-team-league" class="button button-secondary" type="button">دریافت فایل لیگ برای انتشار</button></section>';
   }
 
   function studentCredentialsSection() {
@@ -383,6 +484,7 @@ var BarkatAdmin = (function () {
       else BarkatApp.state.statusOverrides[values.station] = values.status;
       saveAndRender("وضعیت نمایشی ایستگاه به‌روزرسانی شد.");
     });
+    bindTeamLeagueForms(panel);
     panel.querySelector("#sound-preview-form").addEventListener("submit", function (event) {
       event.preventDefault();
       if (!BarkatAudio.enabled) {
@@ -434,6 +536,238 @@ var BarkatAdmin = (function () {
       };
       reader.onerror = function () { reject(reader.error || new Error("File could not be read")); };
       reader.readAsDataURL(file);
+    });
+  }
+
+  function bindTeamLeagueForms(panel) {
+    var teamForm = panel.querySelector("#team-edit-form");
+    var matchForm = panel.querySelector("#team-match-form");
+    var finalForm = panel.querySelector("#team-final-form");
+    var exportButton = panel.querySelector("#export-team-league");
+    var teamLeague = currentTeamLeague();
+
+    function updateCaptainOptions() {
+      var team = BarkatTeamLeague.teamById(teamLeague, teamForm.elements.teamId.value);
+      if (!team) return;
+      teamForm.elements.name.value = team.name;
+      teamForm.elements.captainId.innerHTML = team.members.map(function (member) {
+        return '<option value="' + BarkatApp.escape(member.id) + '">' +
+          BarkatApp.escape(member.name + " · رتبهٔ " + member.rank) + "</option>";
+      }).join("");
+      teamForm.elements.captainId.value = team.captainId;
+      Array.prototype.forEach.call(teamForm.querySelectorAll('input[name="stationIds"]'), function (input) {
+        input.checked = team.stationIds.indexOf(input.value) !== -1;
+      });
+    }
+
+    function updateReserveOptions() {
+      var fixtureId = matchForm.elements.matchId.value;
+      var round = Number(matchForm.elements.round.value);
+      var fixture = BarkatTeamLeague.roundFixtures(round).find(function (item) { return item.id === fixtureId; });
+      var replaced = matchForm.elements.reserveReplacedStudentId.value;
+      var selectedTeam = matchForm.elements.reserveForTeamId.value;
+      var existing = teamLeague.results.find(function (result) { return result.id === fixtureId; });
+      var teams = fixture ? [fixture.homeTeamId, fixture.awayTeamId] : [];
+      matchForm.elements.reserveForTeamId.innerHTML = '<option value="">بدون ورود ذخیره</option>' +
+        teams.map(function (teamId) {
+          return '<option value="' + BarkatApp.escape(teamId) + '">' +
+            BarkatApp.escape(BarkatTeamLeague.teamName(teamLeague, teamId)) + "</option>";
+        }).join("");
+      if (existing && existing.reserveForTeamId) selectedTeam = existing.reserveForTeamId;
+      matchForm.elements.reserveForTeamId.value = selectedTeam;
+      var reserveTeam = BarkatTeamLeague.teamById(teamLeague, selectedTeam);
+      matchForm.elements.reserveReplacedStudentId.innerHTML = '<option value="">بدون جایگزینی</option>' +
+        (reserveTeam ? reserveTeam.members.map(function (member) {
+          return '<option value="' + BarkatApp.escape(member.id) + '">' +
+            BarkatApp.escape(member.name) + "</option>";
+        }).join("") : "");
+      if (existing && existing.reserveReplacedStudentId) replaced = existing.reserveReplacedStudentId;
+      matchForm.elements.reserveReplacedStudentId.value = replaced;
+    }
+
+    function loadMatch() {
+      var round = Number(matchForm.elements.round.value);
+      var fixtureId = matchForm.elements.matchId.value;
+      var fixture = BarkatTeamLeague.roundFixtures(round).find(function (item) { return item.id === fixtureId; });
+      var result = teamLeague.results.find(function (item) { return item.id === fixtureId; });
+      if (!fixture) return;
+      matchForm.elements.villageId.value = result ? result.villageId :
+        BarkatTeamLeague.suggestedStation(fixture, teamLeague);
+      matchForm.elements.homeScore.value = result ? result.homeScore : "0";
+      matchForm.elements.awayScore.value = result ? result.awayScore : "0";
+      matchForm.elements.maxPoints.value = result ? result.maxPoints : "100";
+      matchForm.elements.reserveForTeamId.value = "";
+      matchForm.elements.reserveReplacedStudentId.value = "";
+      updateReserveOptions();
+    }
+
+    updateCaptainOptions();
+    teamForm.elements.teamId.addEventListener("change", updateCaptainOptions);
+    teamForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var values = formValues(teamForm);
+      var team = BarkatTeamLeague.teamById(teamLeague, values.teamId);
+      var stationIds = Array.prototype.map.call(
+        teamForm.querySelectorAll('input[name="stationIds"]:checked'),
+        function (input) { return input.value; }
+      );
+      if (!team || !values.name.trim() ||
+          !team.members.some(function (member) { return member.id === values.captainId; }) ||
+          stationIds.length < 1 || stationIds.length > 3) {
+        BarkatApp.toast("نام، سرگروه و یک تا سه پایگاه روستایی معتبر انتخاب کنید.");
+        return;
+      }
+      var assignedElsewhere = teamLeague.teams.some(function (other) {
+        return other.id !== team.id && stationIds.some(function (id) { return other.stationIds.indexOf(id) !== -1; });
+      });
+      if (assignedElsewhere) {
+        BarkatApp.toast("هر روستا فقط می‌تواند پایگاه یک تیم باشد.");
+        return;
+      }
+      team.name = values.name.trim().slice(0, 36);
+      team.captainId = values.captainId;
+      team.stationIds = stationIds;
+      BarkatApp.state.teamLeague = teamLeague;
+      saveAndRender("نام و سرگروه تیم ذخیره شد.");
+    });
+
+    function populateFixtures() {
+      var round = Number(matchForm.elements.round.value);
+      var fixtures = BarkatTeamLeague.roundFixtures(round);
+      var options = fixtureOptions(round, teamLeague, fixtures[0] ? fixtures[0].id : "");
+      matchForm.elements.matchId.innerHTML = options;
+      loadMatch();
+    }
+    matchForm.elements.round.addEventListener("change", populateFixtures);
+    matchForm.elements.matchId.addEventListener("change", loadMatch);
+    matchForm.elements.reserveForTeamId.addEventListener("change", function () {
+      matchForm.elements.reserveReplacedStudentId.value = "";
+      updateReserveOptions();
+    });
+    loadMatch();
+
+    matchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var values = formValues(matchForm);
+      var fixture = BarkatTeamLeague.roundFixtures(Number(values.round)).find(function (item) {
+        return item.id === values.matchId;
+      });
+      var maximum = Number(values.maxPoints);
+      var homeScore = Number(values.homeScore);
+      var awayScore = Number(values.awayScore);
+      if (!fixture || !BarkatTeamLeague.stations.some(function (station) { return station.id === values.villageId; })) {
+        BarkatApp.toast("نوبت، بازی و ایستگاه معتبر را انتخاب کنید.");
+        return;
+      }
+      if (!Number.isFinite(maximum) || maximum <= 0 || maximum > 10000 ||
+          !Number.isFinite(homeScore) || !Number.isFinite(awayScore) ||
+          homeScore < 0 || awayScore < 0 || homeScore > maximum || awayScore > maximum) {
+        BarkatApp.toast("امتیاز هر تیم باید بین صفر و حداکثر امتیاز رقابت باشد.");
+        return;
+      }
+      var reserveForTeamId = values.reserveForTeamId || "";
+      var reserveReplacedStudentId = values.reserveReplacedStudentId || "";
+      var replacementTeam = BarkatTeamLeague.teamById(teamLeague, reserveForTeamId);
+      if (reserveForTeamId && [fixture.homeTeamId, fixture.awayTeamId].indexOf(reserveForTeamId) === -1) {
+        BarkatApp.toast("ذخیره فقط می‌تواند جایگزین عضوی از یکی از دو تیم این بازی شود.");
+        return;
+      }
+      if (reserveForTeamId && (!reserveReplacedStudentId || !replacementTeam.members.some(function (member) {
+        return member.id === reserveReplacedStudentId;
+      }))) {
+        BarkatApp.toast("عضوی را که ذخیره جایگزین او می‌شود مشخص کنید.");
+        return;
+      }
+      if (reserveForTeamId && teamLeague.results.some(function (item) {
+        return item.round === fixture.round && item.id !== fixture.id && item.reserveForTeamId;
+      })) {
+        BarkatApp.toast("ذخیره در این نوبت قبلاً در یک بازی جایگزین شده است؛ نوبت دیگری را انتخاب کنید.");
+        return;
+      }
+      var existingResult = teamLeague.results.find(function (item) { return item.id === fixture.id; });
+      if (!existingResult && !BarkatTeamLeague.stationAvailable(fixture.homeTeamId, values.villageId, teamLeague)) {
+        BarkatApp.toast("این بازی باید در پایگاه تیم میزبان یا ایستگاه مشترک سیره مزبان برگزار شود.");
+        return;
+      }
+      var result = {
+        id: fixture.id,
+        round: fixture.round,
+        week: fixture.week,
+        homeTeamId: fixture.homeTeamId,
+        awayTeamId: fixture.awayTeamId,
+        villageId: values.villageId,
+        homeScore: Math.round(homeScore * 100) / 100,
+        awayScore: Math.round(awayScore * 100) / 100,
+        maxPoints: Math.round(maximum * 100) / 100,
+        reserveForTeamId: reserveForTeamId,
+        reserveReplacedStudentId: reserveReplacedStudentId,
+        createdAt: new Date().toISOString()
+      };
+      var resultIndex = teamLeague.results.findIndex(function (item) { return item.id === result.id; });
+      if (resultIndex < 0) teamLeague.results.push(result);
+      else teamLeague.results[resultIndex] = result;
+      BarkatApp.state.teamLeague = teamLeague;
+      saveAndRender(resultIndex < 0 ? "نتیجهٔ بازی در این مرورگر ثبت شد." :
+        "نتیجهٔ بازی در این مرورگر اصلاح شد.");
+    });
+
+    if (finalForm) {
+      finalForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var values = formValues(finalForm);
+        var ordered = BarkatTeamLeague.standings(teamLeague);
+        var maximum = Number(values.maxPoints);
+        var scoreA = Number(values.scoreA);
+        var scoreB = Number(values.scoreB);
+        if (teamLeague.results.length !== BarkatTeamLeague.regularRounds * 3 ||
+            !ordered[0] || !ordered[1] ||
+            !BarkatTeamLeague.stations.some(function (station) { return station.id === values.pairedVillageId; })) {
+          BarkatApp.toast("برای ثبت فینال، فصل عادی و ایستگاه روستایی معتبر لازم است.");
+          return;
+        }
+        if (!Number.isFinite(maximum) || maximum <= 0 || maximum > 10000 ||
+            !Number.isFinite(scoreA) || !Number.isFinite(scoreB) ||
+            scoreA < 0 || scoreB < 0 || scoreA > maximum || scoreB > maximum) {
+          BarkatApp.toast("امتیازهای فینال باید در بازهٔ صفر تا حداکثر امتیاز باشند.");
+          return;
+        }
+        if (scoreA === scoreB) {
+          BarkatApp.toast("فینال مساوی است؛ چالش تکمیلی را برگزار و امتیاز نهایی قهرمانی را ثبت کنید.");
+          return;
+        }
+        teamLeague.finalResult = {
+          teamAId: ordered[0].team.id,
+          teamBId: ordered[1].team.id,
+          scoreA: Math.round(scoreA * 100) / 100,
+          scoreB: Math.round(scoreB * 100) / 100,
+          maxPoints: Math.round(maximum * 100) / 100,
+          pairedVillageId: values.pairedVillageId,
+          challengeTitle: values.challengeTitle.trim().slice(0, 120),
+          createdAt: new Date().toISOString()
+        };
+        BarkatApp.state.teamLeague = teamLeague;
+        saveAndRender("نتیجهٔ چالش پایانی در این مرورگر ثبت شد.");
+      });
+    }
+
+    exportButton.addEventListener("click", function () {
+      try {
+        var source = "var BarkatTeamLeagueData = " +
+          JSON.stringify(BarkatTeamLeague.normalize(BarkatApp.state.teamLeague || teamLeague), null, 2) + ";\n";
+        var blob = new Blob([source], { type: "text/javascript;charset=utf-8" });
+        var url = window.URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "team-league.js";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { window.URL.revokeObjectURL(url); }, 1000);
+        BarkatApp.toast("فایل team-league.js آمادهٔ جایگزینی و انتشار است.");
+      } catch (error) {
+        console.error("ساخت فایل لیگ تیمی ناموفق بود:", error);
+        BarkatApp.toast("ساخت فایل لیگ ناموفق بود؛ دوباره تلاش کنید.");
+      }
     });
   }
 

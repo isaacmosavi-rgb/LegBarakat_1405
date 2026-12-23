@@ -18,6 +18,7 @@ var BarkatStorage = (function () {
       villageChangeRequests: [],
       instructorMessages: [],
       challengeAttempts: {},
+      teamLeague: null,
       audioSettings: { musicVolume: 38, sfxVolume: 60 }
     };
   }
@@ -197,6 +198,8 @@ var BarkatStorage = (function () {
       };
     }) : [];
     clean.challengeAttempts = value.challengeAttempts && typeof value.challengeAttempts === "object" && !Array.isArray(value.challengeAttempts) ? value.challengeAttempts : {};
+    clean.teamLeague = value.teamLeague && typeof value.teamLeague === "object" && !Array.isArray(value.teamLeague) ?
+      BarkatTeamLeague.normalize(value.teamLeague) : null;
     if (value.audioSettings && typeof value.audioSettings === "object") {
       clean.audioSettings.musicVolume = Math.max(0, Math.min(100, Math.floor(Number(value.audioSettings.musicVolume) || 38)));
       clean.audioSettings.sfxVolume = Math.max(0, Math.min(100, Math.floor(Number(value.audioSettings.sfxVolume) || 60)));

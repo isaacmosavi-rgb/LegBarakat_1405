@@ -82,6 +82,12 @@
 .admin-form label.admin-leader-option{display:flex;align-items:center;gap:8px}
 .admin-leader-option input{width:16px;height:16px;min-height:0;accent-color:#28734a}
 .admin-form input,.admin-form select,.admin-form textarea{width:100%;min-height:40px;padding:8px 10px;border:1px solid #dfe7de;border-radius:9px;background:#fff;color:#203d2c;font:inherit;font-size:.72rem}
+.admin-form .team-station-editor{min-width:0;margin:0;padding:10px;border:1px solid #dfe7de;border-radius:10px}
+.team-station-editor legend{padding:0 5px;color:#52675a;font-size:.68rem;font-weight:800}
+.admin-station-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.admin-station-options label{display:flex!important;align-items:center;gap:7px;padding:5px;border-radius:7px;background:#f7faf6;font-size:.62rem!important}
+.admin-station-options input[type=checkbox]{width:16px!important;height:16px;min-height:16px!important;flex:0 0 16px;padding:0;accent-color:#28734a}
+.team-station-editor small{display:block;margin-top:7px;color:#77867b;font-size:.6rem;line-height:1.7}
 .admin-form textarea{min-height:70px;resize:vertical}
 .admin-form .full{grid-column:1/-1}
 .admin-section{padding:13px 0;border-bottom:1px solid #e6ebe3}

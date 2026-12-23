@@ -18,20 +18,49 @@
       <span>لیگ آموزشی ماشین‌های کشاورزی</span>
       <a class="main-home-link" href="../index.html"><img src="../images/nav-home.jpg" alt="" aria-hidden="true">بازگشت به سامانه</a>
     </header>
-    <div class="welcome-copy">
-      <p class="eyebrow">یک سفر تازه در سرزمین دانش و مهارت</p>
-      <h1 id="welcome-title">ماجراجویی <span>مسیر برکت</span></h1>
-      <p class="welcome-tagline">از روستا تا هنرستان؛ سفر در مسیر دانش و مهارت</p>
-      <p class="welcome-description">از ایستگاه‌های روستایی عبور کن، چالش‌های کشاورزی را حل کن و نشان سفر خودت را بساز.</p>
-      <div class="player-entry">
-        <label for="student-account">نام هنرجو</label>
-        <select id="student-account" autocomplete="username"></select>
-        <label for="student-password">رمز اختصاصی</label>
-        <input id="student-password" type="password" maxlength="80" autocomplete="current-password" placeholder="رمز تحویلی را وارد کنید">
+    <div class="welcome-layout">
+      <div class="welcome-copy">
+        <p class="eyebrow">یک سفر تازه در سرزمین دانش و مهارت</p>
+        <h1 id="welcome-title">ماجراجویی <span>مسیر برکت</span></h1>
+        <p class="welcome-tagline">از روستا تا هنرستان؛ سفر در مسیر دانش و مهارت</p>
+        <p class="welcome-description">از ایستگاه‌های روستایی عبور کن، چالش‌های کشاورزی را حل کن و نشان سفر خودت را بساز.</p>
+        <div class="player-entry">
+          <label for="student-account">نام هنرجو</label>
+          <select id="student-account" autocomplete="username"></select>
+          <label for="student-password">رمز اختصاصی</label>
+          <input id="student-password" type="password" maxlength="80" autocomplete="current-password" placeholder="رمز تحویلی را وارد کنید">
+        </div>
+        <button id="start-adventure" class="button button-gold button-large" type="button">ورود به مسیر برکت <span aria-hidden="true">←</span></button>
+        <p class="welcome-hint">برای شرکت در رقابت و ورود به مسیر برکت، نام هنرجو و رمز اختصاصی لازم است.</p>
+        <button id="start-admin" class="welcome-admin-link" type="button">مدیریت هنرجویان و صدور رمز</button>
       </div>
-      <button id="start-adventure" class="button button-gold button-large" type="button">ورود به مسیر برکت <span aria-hidden="true">←</span></button>
-      <p class="welcome-hint">برای بازشدن هر ایستگاه، هر دو چالش محلی و آموزشی را کامل کن.</p>
-      <button id="start-admin" class="welcome-admin-link" type="button">مدیریت هنرجویان و صدور رمز</button>
+      <section class="public-team-dashboard" aria-labelledby="public-team-title">
+        <header class="public-dashboard-heading">
+          <p class="eyebrow">داشبورد عمومی · اطلاعات لیگ منتشرشده</p>
+          <h2 id="public-team-title">لیگ تیمی مسیر برکت</h2>
+          <p>ترکیب شش تیم، جدول و برنامهٔ رفت‌وبرگشت عمومی است؛ برای شرکت در چالش رمز هنرجو لازم است و ثبت و انتشار نتیجه از پنل مدیریت انجام می‌شود.</p>
+        </header>
+        <div id="public-team-standings" class="table-wrap public-standings-wrap"></div>
+        <div id="public-team-cards" class="public-team-grid"></div>
+        <p id="public-reserve-note" class="public-reserve-note"></p>
+        <section class="public-schedule-section" aria-labelledby="public-schedule-title">
+          <header class="public-section-heading">
+            <div><p class="eyebrow">سه بازی در هر نوبت</p><h3 id="public-schedule-title">برنامهٔ رقابت و بازی برگشت</h3></div>
+            <label for="public-league-week">انتخاب هفته
+              <select id="public-league-week">
+                <option value="1">هفتهٔ ۱</option>
+                <option value="2">هفتهٔ ۲</option>
+                <option value="3">هفتهٔ ۳</option>
+                <option value="4">هفتهٔ ۴</option>
+                <option value="5">هفتهٔ ۵</option>
+              </select>
+            </label>
+          </header>
+          <p class="public-schedule-note">هر هفته دو نوبت برگزار می‌شود. در بازی برگشت، میزبان عوض می‌شود و هر تیم در روستای حریف هم رقابت خواهد کرد.</p>
+          <div id="public-league-rounds"></div>
+        </section>
+        <section id="public-final-path" class="public-final-path" aria-labelledby="public-final-title"></section>
+      </section>
     </div>
     <div class="welcome-art" aria-hidden="true"><img src="assets/images/generated/tractor-student.png" alt=""></div>
     <div class="welcome-foot">نسخهٔ آزمایشی ایستا <span>•</span> پیشرفت هر هنرجو فقط در همین مرورگر ذخیره می‌شود</div>
@@ -101,8 +130,14 @@
       <div id="station-preview" class="station-preview" role="tooltip" aria-hidden="true"></div>
       <div class="route-captions">
         <div><span class="route-key route-key-active"></span><b>مسیر فعال · جنوب به شمال</b><small>سبعه تا هنرستان کشاورزی برکت</small></div>
-        <div><span class="route-key route-key-locked"></span><b>مسیر شمال به جنوب · در نسخهٔ نخست قفل</b><small>ام اطمیر تا سیره مزبان</small></div>
+        <div><span class="route-key route-key-locked"></span><b>مسیر شمال به جنوب · نقشهٔ بازی فعلاً قفل</b><small>ام اطمیر تا سیره مزبان · در لیگ تیمی قابل استفاده</small></div>
       </div>
+      <section class="home-team-league" aria-labelledby="home-team-league-title">
+        <div class="section-header"><div><p class="eyebrow">جدول عمومی رقابت تیمی</p><h2 id="home-team-league-title">لیگ تیمی مسیر برکت</h2></div>
+          <button id="open-team-league" class="button button-secondary" type="button">جزئیات بازی‌ها و نتایج</button></div>
+        <div class="table-wrap"><table class="ranking-table home-team-table"><thead><tr><th>رتبه</th><th>تیم</th><th>بازی</th><th>امتیاز لیگ</th><th>کسب‌شده / حداکثر</th></tr></thead><tbody id="home-team-standings"></tbody></table></div>
+        <p class="league-note">نتایج منتشرشده برای همهٔ بازدیدکنندگان یکسان است. برای دیدن ترکیب تیم‌ها، سرگروه، حریفان و روستاها، جزئیات لیگ را باز کنید.</p>
+      </section>
     </section>
 
     <section id="journal-view" class="app-panel">
@@ -112,9 +147,12 @@
     </section>
 
     <section id="rank-view" class="app-panel">
-      <header class="section-header"><div><p class="eyebrow">جدول محلی همین دستگاه</p><h2>رقابت روستاها</h2></div><span class="local-only">بدون اتصال به سرور</span></header>
-      <p class="muted-copy">این جدول در نسخهٔ آزمایشی فقط از داده‌های محلی بازی و مشارکت همین دستگاه ساخته می‌شود؛ آمار سراسری در دسترس نیست.</p>
-      <div class="table-wrap"><table class="ranking-table"><thead><tr><th>رتبه</th><th>نام روستا</th><th>چالش‌ها</th><th>مشارکت‌کنندگان محلی</th><th>امتیاز محلی</th><th>نشان</th></tr></thead><tbody id="ranking-body"></tbody></table></div>
+      <header class="section-header"><div><p class="eyebrow">لیگ تیمی · مسیر شمال و جنوب</p><h2>لیگ مسیر برکت</h2></div><span class="local-only">جدول عمومی با انتشار فایل</span></header>
+      <p class="muted-copy">شش تیم در هر نوبت سه بازی دارند؛ هر هفته دو نوبت برگزار می‌شود. نتیجه‌های این جدول پس از ثبت در پنل مدیر و انتشار فایل لیگ برای همهٔ بازدیدکنندگان یکسان خواهد شد.</p>
+      <div id="team-league"></div>
+      <section class="village-rank-section"><h3>رتبه‌بندی محلی روستاها</h3><p class="muted-copy">این بخش همچنان فقط از مشارکت‌های ذخیره‌شده در همین دستگاه محاسبه می‌شود.</p>
+        <div class="table-wrap"><table class="ranking-table"><thead><tr><th>رتبه</th><th>نام روستا</th><th>چالش‌ها</th><th>مشارکت‌کنندگان محلی</th><th>امتیاز محلی</th><th>نشان</th></tr></thead><tbody id="ranking-body"></tbody></table></div>
+      </section>
     </section>
 
     <section id="backup-view" class="app-panel">
@@ -142,6 +180,8 @@
   <script src="data/villages.js"></script>
   <script src="data/students.js"></script>
   <script src="data/challenges.js"></script>
+  <script src="data/team-league.js"></script>
+  <script src="js/team-league.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/assets.js"></script>
   <script src="js/auth.js"></script>
