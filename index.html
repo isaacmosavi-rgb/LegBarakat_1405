@@ -83,8 +83,8 @@ html[data-theme="dark"] .stat-card{background:linear-gradient(180deg,#152b1d,#0f
 .highlight-overlay h3{font-size:clamp(1rem,2vw,1.35rem);font-weight:900}
 .highlight-kicker{font-size:0.72rem;font-weight:800;color:var(--gold);margin-bottom:3px}
 .highlight-caption{padding:12px 16px 4px;font-size:0.85rem;font-weight:700;color:var(--muted);line-height:1.8}
-.highlight-image.team-league-image{background:radial-gradient(circle at center,#346448,#10291f 72%)}
-.highlight-image.team-league-image img{object-fit:contain;padding:12px}
+.highlight-image.team-match-poster{height:auto;aspect-ratio:16/9;background:#10291f}
+.highlight-image.team-match-poster img{object-fit:contain}
 .highlight-cta{display:inline-flex;align-items:center;justify-content:center;margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--grass);color:#fff;text-decoration:none;font-size:.78rem;font-weight:900}
 .highlight-cta:hover,.highlight-cta:focus-visible{filter:brightness(1.08);outline:2px solid var(--gold);outline-offset:2px}
 .highlight-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
@@ -573,34 +573,52 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
       <section class="week-highlights panel" aria-label="خبرها و تصاویر ویژهٔ هفته">
         <h2 class="panel-title">📰 خبرها و تصاویر ویژهٔ هفته</h2>
         <div class="highlight-carousel" id="highlightCarousel" aria-live="off">
-          <article class="highlight-slide active" role="group" aria-roledescription="اسلاید" aria-label="۱ از ۴">
+          <article class="highlight-slide active" role="group" aria-roledescription="اسلاید" aria-label="۱ از ۶">
             <div class="highlight-image">
               <img src="images/mission-photo.jpg.png" alt="تصویر مأموریت هفتگی تعمیر پمپ سم‌پاش">
               <div class="highlight-overlay"><p class="highlight-kicker">خبر ویژهٔ هفته</p><h3>تعمیرکار پمپ سم‌پاش</h3></div>
             </div>
             <p class="highlight-caption">مرور مأموریت این هفته: عیب‌یابی پمپ‌های دیافراگمی و تعویض شیرهای یک‌طرفه.</p>
           </article>
-          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۲ از ۴" aria-hidden="true">
+          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۲ از ۶" aria-hidden="true">
             <div class="highlight-image">
               <img src="images/challenge-photo.jpg.png" alt="تصویر چالش سم‌پاشی مکانیزه">
               <div class="highlight-overlay">              <p class="highlight-kicker">چالش هفتهٔ هشتم</p><h3>تعمیر پمپ سم‌پاش</h3></div>
             </div>
               <p class="highlight-caption">۲۵ سؤال متنوع از صفحات ۵۳ تا ۶۶ پودمان دوم؛ پنج پرسش پایانی مفهومی هستند.</p>
           </article>
-          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۳ از ۴" aria-hidden="true">
+          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۳ از ۶" aria-hidden="true">
             <div class="highlight-image news-poster">
               <img src="images/اخبار/پوستر نمایشگاه.webp" alt="پوستر پانزدهمین نمایشگاه تخصصی و بین‌المللی ماشین‌آلات و ادوات کشاورزی و باغبانی در اهواز">
               <div class="highlight-overlay"><p class="highlight-kicker">خبر نمایشگاه</p><h3>پانزدهمین نمایشگاه ماشین‌آلات کشاورزی</h3></div>
             </div>
-            <p class="highlight-caption">پانزدهمین نمایشگاه تخصصی و بین‌المللی ماشین‌آلات و ادوات کشاورزی و باغبانی، از ۳۰ دسامبر ۲۰۲۶ تا ۲ ژانویهٔ ۲۰۲۷ (۱۲ دی ۱۴۰۵) در محل دائمی نمایشگاه‌های بین‌المللی خوزستان در اهواز برگزار می‌شود؛ برگزارکننده: شرکت آرتا نام‌نگار.</p>
+            <p class="highlight-caption">پانزدهمین نمایشگاه تخصصی و بین‌المللی ماشین‌آلات و ادوات کشاورزی و باغبانی، از ۹ تا ۱۲ دی‌ماه ۱۴۰۵ در محل دائمی نمایشگاه‌های بین‌المللی خوزستان در اهواز برگزار می‌شود؛ برگزارکننده: شرکت آرتا نام‌نگار.</p>
           </article>
-          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۴ از ۴" aria-hidden="true">
-            <div class="highlight-image team-league-image">
-              <img src="images/village-team-emblem.png" alt="نشان گروهی لیگ تیمی مسیر برکت">
-              <div class="highlight-overlay"><p class="highlight-kicker">رقابت تیمی مسیر برکت</p><h3>شش تیم، یک مسیر تا فینال</h3></div>
+          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۴ از ۶" aria-hidden="true">
+            <div class="highlight-image team-match-poster">
+              <img src="images/اخبار/حسن بنی مالک - علی نادر سعیدی.jpeg" alt="پوستر رقابت تیم ۱ و تیم ۶ با حضور حسن بنی مالک و علی نادر سعیدی">
+              <div class="highlight-overlay"><p class="highlight-kicker">هفتهٔ اول · نوبت اول</p><h3>تیم ۱ × تیم ۶ · جدال کاپیتان‌ها</h3></div>
             </div>
-            <div class="highlight-caption">ترکیب تیم‌ها، جدول امتیازها و برنامهٔ رفت‌وبرگشت را ببین؛ در بازی برگشت هر تیم در روستای حریف میزبان می‌شود.
+            <div class="highlight-caption">به‌زودی در مسیر برکت؛ تیم ۱ در ام اطمیر میزبان تیم ۶ می‌شود. اولین رویارویی، اولین فرصت برای نشان‌دادن قدرت تیمی!
               <a class="highlight-cta" href="adventure/index.html">مشاهدهٔ داشبورد لیگ تیمی ←</a>
+            </div>
+          </article>
+          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۵ از ۶" aria-hidden="true">
+            <div class="highlight-image team-match-poster">
+              <img src="images/اخبار/خالد متقیان - احمد هاشمی.jpeg" alt="پوستر رقابت تیم ۲ و تیم ۵ با حضور خالد متقیان هاشمی و احمد هاشمی">
+              <div class="highlight-overlay"><p class="highlight-kicker">هفتهٔ اول · نوبت اول</p><h3>تیم ۲ × تیم ۵ · رقابت در کارگاه</h3></div>
+            </div>
+            <div class="highlight-caption">به‌زودی در مسیر برکت؛ تیم ۲ در خبینه سفلی میزبان تیم ۵ می‌شود. دقت، مهارت و همکاری، برندهٔ این چالش را مشخص می‌کند.
+              <a class="highlight-cta" href="adventure/index.html">پیگیری برنامه و جدول تیمی ←</a>
+            </div>
+          </article>
+          <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۶ از ۶" aria-hidden="true">
+            <div class="highlight-image team-match-poster">
+              <img src="images/اخبار/عماد زویدات - عزیز هاشمی خیط.jpeg" alt="پوستر رقابت تیم ۳ و تیم ۴ با حضور عماد زویدات و عزیز هاشمی خیط">
+              <div class="highlight-overlay"><p class="highlight-kicker">هفتهٔ اول · نوبت اول</p><h3>تیم ۳ × تیم ۴ · نبرد تا آخرین امتیاز</h3></div>
+            </div>
+            <div class="highlight-caption">به‌زودی در مسیر برکت؛ تیم ۳ در بیوض میزبان تیم ۴ است. کدام تیم با همدلی و دانش فنی راهش را به صدر جدول باز می‌کند؟
+              <a class="highlight-cta" href="adventure/index.html">تماشای مسیر رقابت‌ها ←</a>
             </div>
           </article>
         </div>
@@ -611,6 +629,8 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
             <button class="highlight-dot" type="button" aria-label="نمایش اسلاید ۲" onclick="showHighlight(1)"></button>
             <button class="highlight-dot" type="button" aria-label="نمایش اسلاید ۳" onclick="showHighlight(2)"></button>
             <button class="highlight-dot" type="button" aria-label="نمایش اسلاید ۴" onclick="showHighlight(3)"></button>
+            <button class="highlight-dot" type="button" aria-label="نمایش اسلاید ۵" onclick="showHighlight(4)"></button>
+            <button class="highlight-dot" type="button" aria-label="نمایش اسلاید ۶" onclick="showHighlight(5)"></button>
           </div>
           <button class="highlight-control" type="button" aria-label="اسلاید بعدی" onclick="showHighlight(currentHighlight+1)">‹</button>
         </div>
