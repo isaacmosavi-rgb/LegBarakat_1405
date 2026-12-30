@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>لیگ ماشین‌های کشاورزی — هفتهٔ ۸</title>
+<title>لیگ ماشین‌های کشاورزی — هفتهٔ ۹</title>
 <style>
-:root{--grass-dark:#0d3f22;--grass:#2e9e4f;--grass-light:#8ede5b;--lime:#c8f5b8;--gold:#f4c95d;--gold-dark:#d9a52a;--cream:#fdfaf1;--ink:#14301f;--muted:#5f7f6b;--line:#e8dcc4;--card:#fffdf7;--sidebar:#14502a;--sidebar-hover:#1c6e3a;--shadow:0 8px 20px rgba(20,80,45,0.08);--shadow-hover:0 14px 30px rgba(20,80,45,0.14)}
-html[data-theme="dark"]{--cream:#0a1a10;--ink:#e8f5ec;--muted:#9ab8a5;--line:#2d4a37;--card:#152b1d}
+:root{--grass-dark:#104b59;--grass:#17889a;--grass-light:#70c9d3;--lime:#c6eff0;--gold:#f4c95d;--gold-dark:#d9a52a;--cream:#f0f8f8;--ink:#173d45;--muted:#5e7b80;--line:#d8e8e9;--card:#fbffff;--sidebar:#104e59;--sidebar-hover:#176d7a;--shadow:0 8px 20px rgba(16,75,89,0.08);--shadow-hover:0 14px 30px rgba(16,75,89,0.14)}
+html[data-theme="dark"]{--cream:#0b1c21;--ink:#e5f3f4;--muted:#9bbec0;--line:#2b4c52;--card:#142b31}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Vazirmatn","IRANSans",Tahoma,sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;min-height:100vh;transition:background .3s}
-/* #BG-MAIN — images/bg-main.jpg.png */
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('images/bg-main.jpg.png') center/cover no-repeat;opacity:0.3;filter:saturate(0.9)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(253,250,241,0.9) 0%,rgba(253,250,241,0.7) 50%,rgba(253,250,241,0.9) 100%)}
-html[data-theme="dark"] body::after{background:linear-gradient(180deg,rgba(10,26,16,0.9) 0%,rgba(10,26,16,0.7) 50%,rgba(10,26,16,0.9) 100%)}
+/* #BG-MAIN — images/bg-main.jpeg */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('images/bg-main.jpeg') center/cover no-repeat;opacity:0.3;filter:saturate(0.9)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(240,248,248,0.92) 0%,rgba(240,248,248,0.76) 50%,rgba(240,248,248,0.92) 100%)}
+html[data-theme="dark"] body::after{background:linear-gradient(180deg,rgba(11,28,33,0.92) 0%,rgba(11,28,33,0.78) 50%,rgba(11,28,33,0.92) 100%)}
 .layout{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);min-height:100vh}
 @media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{position:relative!important;height:auto!important}}
 .sidebar{
   min-width:0;position:sticky;top:0;height:100vh;
-  background: linear-gradient(180deg, rgba(13, 63, 34, 0.65) 0%, rgba(10, 46, 24, 0.8) 100%), url('images/imagessidebar-bg.png') center/cover no-repeat;
+  background: linear-gradient(180deg, rgba(11, 69, 82, 0.78) 0%, rgba(8, 43, 53, 0.9) 100%), url('images/imagessidebar-bg.jpeg') center/cover no-repeat;
   padding:18px 14px 24px;display:flex;flex-direction:column;gap:6px;
   box-shadow:inset -6px 0 14px rgba(0,0,0,0.15);overflow-y:auto;
   border-left: 1px solid rgba(255,255,255,0.1);
@@ -52,8 +52,8 @@ body.has-home-return .content{padding-bottom:92px}
 .view.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .hero{position:relative;overflow:hidden;min-height:clamp(160px,24vw,220px);border-radius:22px;padding:0;text-align:center;color:#fff;box-shadow:0 16px 36px rgba(13,63,34,0.25);margin-bottom:16px;background:var(--grass-dark)}
-/* 🖼️ #HERO-BG — url('images/bg-hero.jpg.png') */
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,63,34,0.4),rgba(23,122,58,0.25),rgba(13,63,34,0.38)),url('images/bg-hero.jpg.png') center/cover no-repeat;background-size:cover,108% auto;background-position:center,center;background-repeat:no-repeat;pointer-events:none}
+/* 🖼️ #HERO-BG — url('images/bg-hero.jpeg') */
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,69,82,0.52),rgba(23,136,154,0.28),rgba(11,69,82,0.48)),url('images/bg-hero.jpeg') center/cover no-repeat;background-size:cover,108% auto;background-position:center,center;background-repeat:no-repeat;pointer-events:none}
 .hero-inner{position:absolute;z-index:1;bottom:0;left:50%;width:min(86%,520px);transform:translateX(-50%);padding:8px 18px 9px;border:1px solid rgba(255,255,255,.55);border-radius:15px 15px 0 0;background:rgba(244,201,93,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 5px 16px rgba(13,63,34,.2);color:var(--grass-dark)}
 .hero h1{font-size:clamp(1.05rem,2.1vw,1.5rem);font-weight:900;text-shadow:none;margin-bottom:2px}
 .hero .sub{font-size:.78rem;color:#14502a;font-weight:800;text-shadow:none}
@@ -75,15 +75,15 @@ html[data-theme="dark"] .stat-card{background:linear-gradient(180deg,#152b1d,#0f
 .panel-title::before{content:"";width:6px;height:22px;background:linear-gradient(180deg,var(--gold),var(--gold-dark));border-radius:4px}
 .week-highlights{margin-bottom:14px}
 .highlight-slide{display:none}
-.highlight-slide.active{display:block}
-.highlight-image{height:clamp(220px,32vw,390px);position:relative;overflow:hidden;background:#183624}
+.highlight-slide.active{display:grid;grid-template-rows:clamp(220px,32vw,390px) clamp(120px,15vw,190px)}
+.highlight-image{height:100%;position:relative;overflow:hidden;background:#12434d}
 .highlight-image img{width:100%;height:100%;display:block;object-fit:cover}
 .highlight-image::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.35),transparent 65%);pointer-events:none}
 .highlight-overlay{position:absolute;z-index:1;right:0;left:0;bottom:0;padding:16px 20px;background:rgba(0,0,0,0.62);color:#fff}
 .highlight-overlay h3{font-size:clamp(1rem,2vw,1.35rem);font-weight:900}
 .highlight-kicker{font-size:0.72rem;font-weight:800;color:var(--gold);margin-bottom:3px}
-.highlight-caption{padding:12px 16px 4px;font-size:0.85rem;font-weight:700;color:var(--muted);line-height:1.8}
-.highlight-image.team-match-poster{height:auto;aspect-ratio:16/9;background:#10291f}
+.highlight-caption{height:100%;overflow-y:auto;padding:12px 16px 4px;font-size:0.85rem;font-weight:700;color:var(--muted);line-height:1.8}
+.highlight-image.team-match-poster{height:100%;aspect-ratio:auto;background:#12434d}
 .highlight-image.team-match-poster img{object-fit:contain}
 .highlight-cta{display:inline-flex;align-items:center;justify-content:center;margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--grass);color:#fff;text-decoration:none;font-size:.78rem;font-weight:900}
 .highlight-cta:hover,.highlight-cta:focus-visible{filter:brightness(1.08);outline:2px solid var(--gold);outline-offset:2px}
@@ -115,7 +115,7 @@ html[data-theme="dark"] .top-row.third{background:linear-gradient(180deg,#3a2e1a
 .top-badge.bronze{background:linear-gradient(135deg,#e9b48a,#c07a3f);color:#fff}
 .student-name-with-photo{display:inline-flex;align-items:center;gap:7px;min-width:0}
 .student-table-photo{width:32px;height:32px;flex:0 0 32px;object-fit:cover;border-radius:50%;border:1px solid rgba(46,158,79,.3);vertical-align:middle}
-.highlight-image.news-poster{background:#10291f}
+.highlight-image.news-poster{background:#12434d}
 .highlight-image.news-poster img{object-fit:contain}
 #topAchievements{margin-top:16px}
 .award-dashboard{position:relative;overflow:hidden;padding:18px;border:1px solid rgba(46,158,79,.22);border-radius:20px;background:radial-gradient(circle at 100% 0,rgba(244,201,93,.22),transparent 30%),linear-gradient(145deg,#f3faef,#fffdf7 58%,#edf7ef);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
@@ -180,8 +180,8 @@ html[data-theme="dark"] .award-dashboard-note{color:var(--muted)}
 .bottom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
 @media(max-width:960px){.bottom-grid{grid-template-columns:1fr}}
 .mission-card,.challenge-card{position:relative;overflow:hidden;border-radius:18px;color:#fff;min-height:230px;display:flex;flex-direction:column;box-shadow:0 10px 24px rgba(13,63,34,0.25)}
-/* 🖼️ #MISSION-BG — url('images/mission-photo.jpg.png') */
-.mission-card .bg{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(13,63,34,0.55) 0%,rgba(13,63,34,0.9) 100%),url('images/mission-photo.jpg.png') center/cover no-repeat}
+/* 🖼️ #MISSION-BG — url('images/mission-photo.jpeg') */
+.mission-card .bg{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(13,63,34,0.55) 0%,rgba(13,63,34,0.9) 100%),url('images/mission-photo.jpeg') center/cover no-repeat}
 /* 🖼️ #CHALLENGE-BG — url('images/challenge-photo.jpg.png') */
 .challenge-card .bg{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(30,16,64,0.6) 0%,rgba(30,16,64,0.92) 100%),url('images/challenge-photo.jpg.png') center/cover no-repeat}
 .mission-card .content-z,.challenge-card .content-z{position:relative;z-index:1;padding:16px;display:flex;flex-direction:column;flex:1}
@@ -400,6 +400,24 @@ html[data-theme="dark"] .pv-cat-txt{background:rgba(0,0,0,0.3)}
 .score-live .sl-lbl{font-size:0.78rem;color:#7a5c00}
 .score-live .sl-val{font-size:1.05rem;color:var(--grass-dark)}
 .score-live .sl-marks{font-size:0.72rem;color:#b8860b}
+.quiz-timer-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px;padding:13px;border:1px solid #d5b35c;border-radius:16px;background:linear-gradient(120deg,rgba(255,250,226,.96),rgba(255,255,255,.94)),url('images/panel-wooden-info-frame.png') center/100% 100% no-repeat;box-shadow:0 7px 18px rgba(122,92,0,.12)}
+.quiz-clock-card{min-width:0;padding:9px 12px;border-radius:11px;background:rgba(255,255,255,.78);text-align:center}
+.quiz-clock-card small,.quiz-clock-card span{display:block;color:#675126;font-size:.68rem;font-weight:800;line-height:1.7}
+.quiz-clock-card strong{display:block;margin:2px 0;color:#14532c;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.quiz-clock-track{height:5px;margin:5px 0;border-radius:99px;background:#e8dfc5;overflow:hidden}
+.quiz-clock-track i{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2e9e4f,#e7ad34);transition:width .3s}
+.quiz-clock-card.urgent strong{color:#b53e2e}
+.quiz-rules-panel{margin:12px 0 18px;padding:16px 20px;border:2px solid #238a99;border-radius:16px;background:#f2fcfd;text-align:right;box-shadow:0 8px 20px rgba(16,75,89,.2)}
+.quiz-rules-panel h5{margin:0 0 9px;padding:8px 11px;border-radius:10px;background:#d4f1f4;color:#0c5260;font-size:.9rem}
+.quiz-rules-panel ul{margin:0;padding-inline-start:22px;color:#173d45;font-size:.82rem;font-weight:800;line-height:2}
+.quiz-rules-panel li{padding:3px 0}
+html[data-theme="dark"] .quiz-timer-panel{border-color:#806e3f;background:linear-gradient(120deg,rgba(37,46,34,.96),rgba(24,35,27,.94)),url('images/panel-wooden-info-frame.png') center/100% 100% no-repeat}
+html[data-theme="dark"] .quiz-rules-panel{border-color:#5baab4;background:#142f35;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+html[data-theme="dark"] .quiz-rules-panel h5{background:#1c4c55;color:#d8f4f5}
+html[data-theme="dark"] .quiz-rules-panel ul{color:#e1f0f1}
+html[data-theme="dark"] .quiz-clock-card{background:rgba(17,30,21,.82)}
+html[data-theme="dark"] .quiz-clock-card small,html[data-theme="dark"] .quiz-clock-card span,html[data-theme="dark"] .quiz-rules-panel ul{color:#d9d1b5}
+html[data-theme="dark"] .quiz-clock-card strong,html[data-theme="dark"] .quiz-rules-panel h5{color:#f2d580}
 .quiz-welcome{
   text-align:center;
   padding: 30px 20px;
@@ -422,6 +440,16 @@ html[data-theme="dark"] .quiz-welcome {
 .quiz-welcome p{margin:0 0 16px;font-size:0.82rem;color:var(--muted);line-height:1.9;font-weight:700}
 .quiz-welcome input{width:100%;padding:12px 16px;font-family:inherit;font-size:0.9rem;border:2px solid var(--line);border-radius:14px;outline:none;text-align:center;background:var(--card);color:var(--ink)}
 .quiz-welcome input:focus{border-color:var(--grass-light)}
+@media(max-width:520px){.quiz-timer-panel{grid-template-columns:1fr;padding:9px}.quiz-clock-card{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:right}.quiz-clock-card strong{grid-column:2;grid-row:1/3;margin:0 0 0 8px}.quiz-clock-track{grid-column:1}.quiz-clock-card span{grid-column:1}}
+.teacher-entry-toggle{display:block;margin:12px auto 0;padding:6px 10px;border:0;background:transparent;color:#497178;font:inherit;font-size:.72rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.teacher-entry-toggle:hover,.teacher-entry-toggle:focus-visible{color:#0c5260}
+.teacher-entry-form{margin-top:10px;padding:13px;border:1px solid #80bec5;border-radius:12px;background:#eaf8fa;text-align:right}
+.teacher-entry-form label{display:block;margin-bottom:5px;color:#104b59;font-size:.75rem;font-weight:900}
+.teacher-entry-form input{margin-bottom:8px}
+.teacher-entry-form p{margin:4px 0 0;font-size:.72rem;color:#9b302b}
+.teacher-preview-note{margin:0 0 16px;padding:10px 14px;border:1px solid #70b6c0;border-radius:12px;background:#eaf8fa;color:#104b59;font-size:.8rem;font-weight:900;text-align:center}
+html[data-theme="dark"] .teacher-entry-toggle{color:#a5d9de}
+html[data-theme="dark"] .teacher-entry-form,html[data-theme="dark"] .teacher-preview-note{border-color:#427d86;background:#15343b;color:#d8f4f5}
 .qw-start{display:block;width:100%;margin-top:14px;padding:12px 24px;font-family:inherit;font-weight:900;font-size:0.92rem;cursor:pointer;border:none;border-radius:14px;color:#fff;background:linear-gradient(135deg,#2e9e4f,#177a3a)}
 .qw-secondary{display:block;width:100%;margin-top:8px;padding:10px 24px;font-family:inherit;font-weight:800;font-size:0.82rem;cursor:pointer;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--card)}
 .quiz-progress{margin-bottom:18px}
@@ -531,7 +559,50 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
 /* Pre-study styles */
 .upload-area{border:3px dashed var(--grass-light);border-radius:20px;padding:40px 20px;text-align:center;background:rgba(142,222,91,0.05);margin-bottom:20px}
 .upload-icon{font-size:3rem;margin-bottom:10px}
-@media(max-width:600px){.hero{padding:16px}.stat-value{font-size:1.15rem}.content{padding:12px}.has-home-return .content{padding-bottom:92px}.nav-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.highlight-image{height:230px}.highlight-overlay{padding:12px 14px}.return-home{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;justify-content:center;padding:0;border-radius:50%}.return-home img{width:27px;height:27px}.return-home span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.quiz-head{padding:12px;gap:6px}.quiz-home{padding:5px 7px;font-size:.65rem}.quiz-home img{width:18px;height:18px}}
+.summary-poster-section{display:block;width:100%;grid-column:1/-1;clear:both;margin:14px 0}
+.summary-poster-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.summary-poster-heading .panel-title{flex:1 1 260px}
+.summary-poster-intro{margin:-5px 0 14px;color:var(--muted);font-size:.78rem;font-weight:700;line-height:1.8}
+.summary-carousel{max-width:680px;margin:0 auto}
+.summary-carousel-stage{max-width:560px;margin:0 auto}
+.summary-poster-card{display:flex;width:100%;flex-direction:column;align-items:stretch;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;text-align:right;box-shadow:var(--shadow);cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.summary-poster-card:hover,.summary-poster-card:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow-hover);outline:2px solid var(--grass-light);outline-offset:2px}
+.summary-poster-card img{display:block;width:100%;height:min(68vh,680px);min-height:260px;object-fit:contain;background:#edf7f6}
+.summary-poster-copy{display:flex;flex-direction:column;gap:5px;padding:10px 12px}
+.summary-poster-copy strong{font-size:.8rem;line-height:1.7;color:var(--grass-dark)}
+.summary-poster-copy span{font-size:.7rem;line-height:1.7;color:var(--muted)}
+.summary-poster-open{color:var(--grass);font-weight:900}
+.summary-carousel-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.summary-carousel-arrow,.summary-carousel-pause{min-height:36px;padding:5px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--grass-dark);font:inherit;font-size:.75rem;font-weight:900;cursor:pointer}
+.summary-carousel-arrow{width:40px;font-size:1rem}
+.summary-carousel-arrow:hover,.summary-carousel-pause:hover,.summary-carousel-arrow:focus-visible,.summary-carousel-pause:focus-visible{border-color:var(--grass);background:rgba(23,136,154,.08)}
+.summary-carousel-position{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.72rem;font-weight:900}
+.summary-poster-dots{display:flex;align-items:center;gap:6px}
+.summary-poster-dot{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:var(--muted);opacity:.4;cursor:pointer}
+.summary-poster-dot[aria-current="true"]{width:22px;border-radius:7px;background:var(--grass);opacity:1}
+html[data-theme="dark"] .summary-poster-card img{background:#172e32}
+.summary-guide-link{flex:0 0 auto;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--grass-dark);font:inherit;font-size:.72rem;font-weight:900;cursor:pointer}
+.summary-guide-link:hover,.summary-guide-link:focus-visible{border-color:var(--grass);background:rgba(23,136,154,.08)}
+@media(max-width:600px){.summary-poster-card img{height:min(60vh,560px);min-height:220px}.summary-poster-copy{padding:8px}.summary-poster-copy strong{font-size:.74rem}.summary-guide-link{width:100%}}
+.summary-lightbox[hidden]{display:none}
+.summary-lightbox{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(3,17,21,.94);backdrop-filter:blur(5px)}
+.summary-lightbox-dialog{display:flex;width:min(100%,1040px);max-height:calc(100dvh - 28px);flex-direction:column;gap:10px;padding:12px;border:1px solid rgba(164,219,222,.35);border-radius:16px;background:#102a30;color:#effafa;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.summary-lightbox-top,.summary-lightbox-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.summary-lightbox-top h2{font-size:.9rem;font-weight:900}
+.summary-lightbox-close,.summary-lightbox-nav{flex:0 0 auto;width:38px;height:38px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:1.1rem;font-weight:900;cursor:pointer}
+.summary-lightbox-viewer{display:flex;min-height:0;align-items:center;justify-content:space-between;gap:8px}
+.summary-lightbox-figure{max-width:100%;max-height:calc(100dvh - 160px);overflow:auto;margin:0;text-align:center}
+.summary-lightbox-zoom{display:block;max-width:100%;margin:0 auto;padding:0;border:0;background:transparent;line-height:0;cursor:zoom-in}
+.summary-lightbox-zoom.is-zoomed{max-width:none}
+.summary-lightbox-image{display:block;width:auto;height:auto;max-width:min(78vw,900px);max-height:calc(100dvh - 210px);object-fit:contain}
+.summary-lightbox-image.is-zoomed{max-width:none;max-height:none}
+.summary-lightbox-zoom.is-zoomed{cursor:zoom-out}
+.summary-lightbox-figure figcaption{padding:5px;color:#d8eeee;font-size:.72rem;line-height:1.7}
+.summary-lightbox-footer a{color:#b6e8e9;font-size:.72rem;font-weight:900}
+.summary-lightbox-footer span{font-size:.7rem;color:#d8eeee}
+body.summary-lightbox-open{overflow:hidden}
+@media(max-width:600px){.summary-lightbox{padding:7px}.summary-lightbox-dialog{padding:8px}.summary-lightbox-image{max-width:75vw;max-height:calc(100dvh - 190px)}.summary-lightbox-nav{width:32px;height:32px}.summary-carousel-controls{gap:6px}}
+@media(max-width:600px){.hero{padding:16px}.stat-value{font-size:1.15rem}.content{padding:12px}.has-home-return .content{padding-bottom:92px}.nav-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.highlight-slide.active{grid-template-rows:230px 190px}.highlight-image{height:100%}.highlight-overlay{padding:12px 14px}.return-home{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;justify-content:center;padding:0;border-radius:50%}.return-home img{width:27px;height:27px}.return-home span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.quiz-head{padding:12px;gap:6px}.quiz-home{padding:5px 7px;font-size:.65rem}.quiz-home img{width:18px;height:18px}}
 @media(max-width:600px){.league-home-links,.league-options{display:grid;grid-template-columns:1fr}.league-home-links .mission-btn,.league-option{width:100%}}
 </style>
 </head>
@@ -541,7 +612,7 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
     <div class="brand">
       <div class="brand-logo"></div>
       <div class="brand-title">لیگ ماشین‌های کشاورزی</div>
-      <div class="brand-sub">هفتهٔ ۸ • ۱۴۰۵/۰۹/۲۸</div>
+      <div class="brand-sub">هفتهٔ ۹ • ۱۴۰۵/۱۰/۰۶</div>
     </div>
     <nav class="nav-grid" aria-label="ناوبری اصلی">
       <button class="nav-item active" data-view="home" aria-label="صفحه اصلی" title="صفحه اصلی" onclick="showView('home',this)"><img class="nav-icon" src="images/nav-home.jpg" alt="" aria-hidden="true"><span class="nav-label">صفحه اصلی</span></button>
@@ -575,17 +646,17 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
         <div class="highlight-carousel" id="highlightCarousel" aria-live="off">
           <article class="highlight-slide active" role="group" aria-roledescription="اسلاید" aria-label="۱ از ۶">
             <div class="highlight-image">
-              <img src="images/mission-photo.jpg.png" alt="تصویر مأموریت هفتگی تعمیر پمپ سم‌پاش">
-              <div class="highlight-overlay"><p class="highlight-kicker">خبر ویژهٔ هفته</p><h3>تعمیرکار پمپ سم‌پاش</h3></div>
+              <img src="images/irrigation-canal-asset.png" alt="تصویر سامانهٔ آبیاری بارانی در مزرعه">
+              <div class="highlight-overlay"><p class="highlight-kicker">مأموریت هفتهٔ ۹</p><h3>نصب سامانه‌های آبیاری تحت فشار</h3></div>
             </div>
-            <p class="highlight-caption">مرور مأموریت این هفته: عیب‌یابی پمپ‌های دیافراگمی و تعویض شیرهای یک‌طرفه.</p>
+            <p class="highlight-caption">مزایا و محدودیت‌های آبیاری بارانی را بررسی و سامانهٔ مناسب زمین را انتخاب کن.</p>
           </article>
           <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۲ از ۶" aria-hidden="true">
             <div class="highlight-image">
-              <img src="images/challenge-photo.jpg.png" alt="تصویر چالش سم‌پاشی مکانیزه">
-              <div class="highlight-overlay">              <p class="highlight-kicker">چالش هفتهٔ هشتم</p><h3>تعمیر پمپ سم‌پاش</h3></div>
+              <img src="images/irrigation-canal-asset.png" alt="تصویر چالش آبیاری بارانی">
+              <div class="highlight-overlay"><p class="highlight-kicker">چالش هفتهٔ نهم</p><h3>آبیاری بارانی و سامانه‌های مکانیزه</h3></div>
             </div>
-              <p class="highlight-caption">۲۵ سؤال متنوع از صفحات ۵۳ تا ۶۶ پودمان دوم؛ پنج پرسش پایانی مفهومی هستند.</p>
+              <p class="highlight-caption">۲۵ سؤال متنوع از صفحات ۶۷ تا ۷۵ پودمان سوم؛ پنج پرسش پایانی مفهومی هستند.</p>
           </article>
           <article class="highlight-slide" role="group" aria-roledescription="اسلاید" aria-label="۳ از ۶" aria-hidden="true">
             <div class="highlight-image news-poster">
@@ -635,8 +706,16 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
           <button class="highlight-control" type="button" aria-label="اسلاید بعدی" onclick="showHighlight(currentHighlight+1)">‹</button>
         </div>
       </section>
+      <section class="panel summary-poster-section" aria-labelledby="weeklySummaryTitle">
+        <div class="summary-poster-heading">
+          <h2 class="panel-title" id="weeklySummaryTitle">📚 خلاصهٔ تصویری پودمان سوم: آبیاری تحت فشار</h2>
+          <button class="summary-guide-link" onclick="showView('prestudy',document.querySelector('[data-view=prestudy]'))">راهنمای کامل پیش‌مطالعه ←</button>
+        </div>
+        <p class="summary-poster-intro">اگر در کلاس غایب بودی یا بخشی از درس را خوب متوجه نشدی، نگران نباش؛ پوسترها را مرور کن و آبیاری تحت فشار را دوباره، ساده و تصویری یاد بگیر! 💧🌱</p>
+        <div class="summary-carousel" id="homeSummarySlider" role="region" aria-label="اسلایدر خلاصهٔ تصویری هفتهٔ ۹"></div>
+      </section>
       <section class="panel">
-          <h3 class="panel-title">⭐ برترین‌های هفتهٔ ۸</h3>
+          <h3 class="panel-title">⭐ برترین‌های هفتهٔ ۹</h3>
           <div class="top-list" id="topList"></div>
           <div id="topAchievements"></div>
       </section>
@@ -658,11 +737,11 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
         <div class="mission-card">
           <div class="bg"></div>
           <div class="content-z">
-            <h3>🎯 ماموریت هفته: تعمیرکار پمپ سم‌پاش</h3>
+            <h3>🎯 ماموریت هفته: انتخاب و شناخت سامانه‌های آبیاری بارانی</h3>
             <ul>
-              <li>عیب‌یابی پمپ‌های دیافراگمی</li>
-              <li>تعویض شیرهای یک‌طرفه</li>
-              <li>رعایت ایمنی</li>
+              <li>شناخت مزایا و محدودیت‌های آبیاری بارانی</li>
+              <li>مقایسهٔ سامانه‌های کلاسیک و مکانیزه</li>
+              <li>انتخاب سامانه با توجه به زمین و شرایط کار</li>
             </ul>
             <button class="mission-btn" onclick="showView('table',document.querySelector('[data-view=table]'))">مشاهدهٔ نتایج ▶</button>
           </div>
@@ -670,8 +749,8 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
         <div class="challenge-card">
           <div class="bg"></div>
           <div class="content-z">
-            <h3>💡 چالش هفته: کاربرد و تعمیر ماشین‌های داشت زراعی و باغی</h3>
-            <p>۲۵ سؤال متنوع از صفحات ۵۳ تا ۶۶ پودمان دوم • پنج سؤال پایانی مفهومی • حداکثر ۱۰۰ امتیاز، معادل ۴ نمره</p>
+            <h3>💡 چالش هفته: آبیاری بارانی و سامانه‌های تحت فشار</h3>
+            <p>۲۵ سؤال از صفحات ۶۷ تا ۷۵ پودمان سوم • پنج سؤال مفهومی • حداکثر ۱۰۰ امتیاز، معادل ۴ نمره • حداکثر ۲۰ دقیقه و دو نوبت شرکت</p>
             <button class="challenge-btn" onclick="openQuiz()">🎮 شروع چالش</button>
             <button class="challenge-btn" style="margin-top:8px;background:linear-gradient(135deg,#d9a52a,#a96b12)" onclick="openRepairCase()">🧩 پروندهٔ تعمیرگاه</button>
           </div>
@@ -712,15 +791,17 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
     </div>
 
     <div class="view" id="view-prestudy">
-      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">📚 راهنمای مطالعهٔ چالش هفتهٔ ۸</h2>
+      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:8px">📚 خلاصهٔ تصویری پودمان سوم: آبیاری تحت فشار</h2>
+      <p class="summary-poster-intro">اگر در کلاس غایب بودی یا بخشی از درس را خوب متوجه نشدی، نگران نباش؛ پوسترها را مرور کن و آبیاری تحت فشار را دوباره، ساده و تصویری یاد بگیر! 💧🌱</p>
+      <div class="summary-carousel" id="prestudySummarySlider" role="region" aria-label="اسلایدر خلاصهٔ تصویری هفتهٔ ۹" style="margin-bottom:20px"></div>
       
       <div class="panel" style="margin-bottom:20px; background: linear-gradient(135deg, rgba(46,158,79,0.1), rgba(244,201,93,0.1)); border-color: var(--grass-light);">
         <div style="text-align:center; padding: 20px;">
           <div style="font-size:3rem; margin-bottom:10px;">🎯</div>
           <h3 style="font-size:1.2rem; font-weight:900; color:var(--grass-dark); margin-bottom:10px;">مسیر مطالعه در کتاب</h3>
           <p style="font-size:1rem; font-weight:800; color:var(--ink); line-height:2;">
-            پودمان دوم، صفحات ۵۳ تا ۶۶<br>
-            <span style="color:var(--gold-dark);">(راه‌اندازی، عیب‌یابی و تعمیر پمپ سم‌پاش)</span>
+            پودمان سوم، صفحات ۶۷ تا ۷۵<br>
+            <span style="color:var(--gold-dark);">(نصب سیستم‌های آبیاری تحت فشار و آبیاری بارانی)</span>
           </p>
         </div>
         
@@ -729,10 +810,10 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
             <span>📌</span> نکات کلیدی که باید به آن‌ها توجه کنی:
           </h4>
           <ul style="list-style:none; font-size:0.88rem; font-weight:700; line-height:2.2; color:var(--ink);">
-            <li>⚙️ شناخت پمپ‌های دیافراگمی و پیستونی و آشنایی با شیوهٔ کار آن‌ها</li>
-            <li>🔍 عیب‌یابی اولیه، تعویض روغن و هواگیری پمپ</li>
-            <li>🛠️ بازبینی سوپاپ‌ها، دیافراگم و پیستون و رعایت ترتیب تعمیر</li>
-            <li>🛡️ هنگام پاسخ‌گویی به نکات ایمنی، ترتیب کار و علت هر اقدام را از متن و شکل‌های کتاب پیدا کن.</li>
+            <li>💧 مفهوم آبیاری بارانی، مزایا و محدودیت‌های آن را مرور کن.</li>
+            <li>🌬️ اثر باد، تبخیر، فشار و الگوی پاشش بر یکنواختی آبیاری را بسنج.</li>
+            <li>🚜 سامانه‌های کلاسیک و مکانیزه مانند ویل‌موو، گان، سنترپیوت و لینیر را مقایسه کن.</li>
+            <li>🧭 برای انتخاب سامانه، شکل زمین، منبع آب، نیاز گیاه و شرایط آب‌وهوایی را کنار هم بگذار.</li>
           </ul>
         </div>
 
@@ -794,7 +875,7 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
     </div>
 
     <div class="view" id="view-badges">
-      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">🎖️ دیوار نشان‌ها — هفتهٔ ۸</h2>
+      <h2 style="font-size:1.15rem;font-weight:900;color:var(--grass-dark);margin-bottom:14px">🎖️ دیوار نشان‌ها — هفتهٔ ۹</h2>
       <div class="motiv-strip">💡 «خلاقیت هنوز صفره! اولین نفر باش که این ستون رو تکون می‌ده.»</div>
       <div class="badges-wall" id="badgesWall"></div>
     </div>
@@ -802,7 +883,29 @@ html[data-theme="dark"] .motiv-strip{color:#f0d68a}
 </div>
 
 <button class="return-home" id="returnHomeButton" type="button" aria-label="بازگشت به صفحه اصلی" title="بازگشت به صفحه اصلی" onclick="returnHome()" hidden><img src="images/nav-home.jpg" alt="" aria-hidden="true"><span>صفحه اصلی</span></button>
-<div class="quiz-modal" id="quizModal"><div class="quiz-box"><div class="quiz-head"><h3>🔥 چالش هفته — ص ۵۳ تا ۶۶</h3><div class="quiz-head-actions"><button class="quiz-home" type="button" onclick="returnHome()"><img src="images/nav-home.jpg" alt="" aria-hidden="true"><span>صفحه اصلی</span></button><button class="quiz-close" type="button" aria-label="بستن چالش" onclick="closeQuiz()">✕</button></div></div><div class="quiz-body" id="quizBody"></div></div></div>
+<div class="summary-lightbox" id="summaryLightbox" role="presentation" onclick="if(event.target===this)closeSummaryLightbox()" hidden>
+  <div class="summary-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="summaryLightboxTitle">
+    <div class="summary-lightbox-top">
+      <h2 id="summaryLightboxTitle"></h2>
+      <button class="summary-lightbox-close" type="button" aria-label="بستن بزرگ‌نمایی" onclick="closeSummaryLightbox()">✕</button>
+    </div>
+    <div class="summary-lightbox-viewer">
+      <button class="summary-lightbox-nav" type="button" aria-label="پوستر قبلی" onclick="moveSummaryLightbox(-1)">›</button>
+      <figure class="summary-lightbox-figure">
+        <button class="summary-lightbox-zoom" id="summaryLightboxZoom" type="button" aria-label="بزرگ‌نمایی پوستر در اندازهٔ اصلی" onclick="toggleSummaryLightboxZoom()">
+          <img class="summary-lightbox-image" id="summaryLightboxImage" alt="">
+        </button>
+        <figcaption id="summaryLightboxCaption"></figcaption>
+      </figure>
+      <button class="summary-lightbox-nav" type="button" aria-label="پوستر بعدی" onclick="moveSummaryLightbox(1)">‹</button>
+    </div>
+    <div class="summary-lightbox-footer">
+      <a id="summaryOriginalPoster" href="#" target="_blank" rel="noopener">باز کردن فایل اصلی با وضوح کامل ↗</a>
+      <span id="summaryLightboxCounter" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+<div class="quiz-modal" id="quizModal"><div class="quiz-box"><div class="quiz-head"><h3>🔥 چالش هفتهٔ ۹ — ص ۶۷ تا ۷۵</h3><div class="quiz-head-actions"><button class="quiz-home" type="button" onclick="returnHome()"><img src="images/nav-home.jpg" alt="" aria-hidden="true"><span>صفحه اصلی</span></button><button class="quiz-close" type="button" aria-label="بستن چالش" onclick="closeQuiz()">✕</button></div></div><div class="quiz-body" id="quizBody"></div></div></div>
 <div class="confetti" id="confetti"></div>
 
 <script>
@@ -1022,6 +1125,33 @@ const WEEKS_DATA = [
     {name:"مهدی عیدان",attendance:2,absence:-7,classActivity:1,science:null,creativity:null,challenge:2.6,service:null,discipline:2},
     {name:"مهدی تحقیق زاده",attendance:2,absence:-7,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1},
     {name:"الیاس کرمی",attendance:1,absence:-8,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1}
+  ]},
+  { weekNo:9, date:"۱۴۰۵/۱۰/۰۶", hasChallenge:true, hasPreStudy:false, students:[
+    {name:"حسن بنی مالک",attendance:10,absence:null,classActivity:15.5,science:3.25,creativity:null,challenge:25.95,service:0.25,discipline:9},
+    {name:"خالد متقیان هاشمی",attendance:10,absence:null,classActivity:12,science:1,creativity:null,challenge:27.4,service:0.5,discipline:9},
+    {name:"عماد زویدات",attendance:10,absence:null,classActivity:12,science:1.75,creativity:null,challenge:24.95,service:null,discipline:9},
+    {name:"عزیز هاشمی خیط",attendance:10,absence:null,classActivity:7,science:4,creativity:null,challenge:22.77,service:0.25,discipline:9},
+    {name:"احمد هاشمی",attendance:10,absence:null,classActivity:4,science:1.5,creativity:null,challenge:23.9,service:0.5,discipline:9},
+    {name:"علی نادر سعیدی",attendance:10,absence:null,classActivity:6.5,science:4,creativity:null,challenge:19,service:null,discipline:9},
+    {name:"علی هاشمی",attendance:9,absence:-1,classActivity:2.5,science:1.5,creativity:null,challenge:14.42,service:2.5,discipline:8},
+    {name:"علیرضا مجدمی",attendance:9,absence:-1,classActivity:4.5,science:0.5,creativity:null,challenge:13,service:null,discipline:10},
+    {name:"محمدعلی هاشمی",attendance:10,absence:null,classActivity:3,science:null,creativity:null,challenge:11.15,service:null,discipline:9},
+    {name:"کرار زویدات",attendance:7,absence:-3,classActivity:2,science:0.5,creativity:null,challenge:17.37,service:null,discipline:6.5},
+    {name:"مجتبی هاشمی",attendance:8,absence:-2,classActivity:3,science:null,creativity:null,challenge:15.41,service:0.25,discipline:5},
+    {name:"احسان زویدات",attendance:6,absence:-4,classActivity:5,science:1,creativity:null,challenge:16.1,service:null,discipline:5},
+    {name:"علیرضا هاشمی",attendance:7,absence:-3,classActivity:1.5,science:null,creativity:null,challenge:14.85,service:null,discipline:7},
+    {name:"حسن یزدانی هاشمی",attendance:7,absence:-3,classActivity:4,science:null,creativity:null,challenge:9.69,service:null,discipline:7},
+    {name:"احمد دواری",attendance:8,absence:-2,classActivity:2.5,science:0.5,creativity:null,challenge:4.4,service:1.5,discipline:6},
+    {name:"مهدی خلفی",attendance:8,absence:-3,classActivity:4.5,science:null,creativity:null,challenge:4,service:null,discipline:5.5},
+    {name:"ناجی هاشمی",attendance:7,absence:-3,classActivity:2,science:null,creativity:null,challenge:5.05,service:null,discipline:5.5},
+    {name:"دانیال هاشمی",attendance:7,absence:-3,classActivity:7,science:null,creativity:null,challenge:null,service:null,discipline:5},
+    {name:"محمد هاشمی",attendance:5,absence:-5,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:4},
+    {name:"سید عبدالعزیز موسوی",attendance:3,absence:-7,classActivity:1.75,science:null,creativity:null,challenge:4,service:null,discipline:3},
+    {name:"کاظم عیدان",attendance:4,absence:-6,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:4},
+    {name:"توفیق زویداوی",attendance:3,absence:-7,classActivity:2,science:null,creativity:null,challenge:null,service:null,discipline:2},
+    {name:"مهدی عیدان",attendance:2,absence:-8,classActivity:1,science:null,creativity:null,challenge:2.6,service:null,discipline:2},
+    {name:"مهدی تحقیق زاده",attendance:2,absence:-8,classActivity:0,science:null,creativity:null,challenge:3.56,service:null,discipline:1},
+    {name:"الیاس کرمی",attendance:1,absence:-9,classActivity:0,science:null,creativity:null,challenge:null,service:null,discipline:1}
   ]}
 ];
 
@@ -1060,6 +1190,182 @@ function buildWeek(w, prev){
 }
 const BUILT = []; WEEKS_DATA.forEach((w,i) => BUILT.push(buildWeek(w, i>0?BUILT[i-1]:null)));
 const CURRENT = BUILT[BUILT.length-1], PREV = BUILT[BUILT.length-2];
+const WEEKLY_SUMMARY_POSTERS = [
+  {src:"images/خلاصه مطالب/پوستر 1.jpeg",title:"آشنایی با آبیاری بارانی",description:"تعریف، مزایا و محدودیت‌های این روش آبیاری."},
+  {src:"images/خلاصه مطالب/پوستر 2.jpeg",title:"روش‌های کلاسیک آبیاری بارانی",description:"سامانه‌های ثابت، نیمه‌متحرک و متحرک."},
+  {src:"images/خلاصه مطالب/پوستر 3.jpeg",title:"آبیاری بارانی مکانیزه",description:"ویل‌موو، گان قرقره‌ای و سنترپیوت."},
+  {src:"images/خلاصه مطالب/پوستر 4.jpeg",title:"اجزا و تجهیزات سامانه",description:"پمپ، لوله‌ها، آبپاش‌ها و شیرآلات."},
+  {src:"images/خلاصه مطالب/پوستر 5.jpeg",title:"نصب، راه‌اندازی و کنترل",description:"لوله‌گذاری، تنظیم فشار و کالیبراسیون پاشش."}
+];
+function renderWeeklySummaryPosters() {
+  ['homeSummarySlider', 'prestudySummarySlider'].forEach(sliderId => {
+    const slider = document.getElementById(sliderId);
+    slider.innerHTML = `
+      <div class="summary-carousel-stage">
+        <button class="summary-poster-card" type="button" onclick="openSummaryPoster('${sliderId}')">
+          <img data-poster-image alt="" loading="eager">
+          <span class="summary-poster-copy">
+            <strong data-poster-title></strong>
+            <span data-poster-description></span>
+            <span class="summary-poster-open">برای بزرگ‌نمایی، پوستر را انتخاب کن ⤢</span>
+          </span>
+        </button>
+      </div>
+      <div class="summary-carousel-controls">
+        <button class="summary-carousel-arrow" type="button" aria-label="پوستر قبلی" onclick="moveSummaryPoster('${sliderId}',-1)">›</button>
+        <div class="summary-carousel-position">
+          <span data-poster-counter aria-live="polite"></span>
+          <div class="summary-poster-dots" aria-label="انتخاب مستقیم پوستر">
+            ${WEEKLY_SUMMARY_POSTERS.map((poster, index) => `<button class="summary-poster-dot" type="button" aria-label="نمایش پوستر ${fa(index + 1)}: ${poster.title}" onclick="showSummaryPoster('${sliderId}',${index})"></button>`).join("")}
+          </div>
+        </div>
+        <button class="summary-carousel-arrow" type="button" aria-label="پوستر بعدی" onclick="moveSummaryPoster('${sliderId}',1)">‹</button>
+        <button class="summary-carousel-pause" type="button" aria-pressed="false" onclick="toggleSummaryCarouselAutoplay('${sliderId}')">⏸ مکث خودکار</button>
+      </div>
+    `;
+    slider.dataset.activeIndex = '0';
+    slider.dataset.manualPaused = 'false';
+    slider.dataset.hoverPaused = 'false';
+    slider.dataset.pointerPaused = 'false';
+    slider.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+        slider.dataset.hoverPaused = 'true';
+      }
+    });
+    slider.addEventListener('pointerleave', () => {
+      const wasPaused = summaryCarouselIsPaused(slider);
+      slider.dataset.hoverPaused = 'false';
+      slider.dataset.pointerPaused = 'false';
+      if (wasPaused && !summaryCarouselIsPaused(slider)) resetSummaryCarouselTimer(slider);
+    });
+    slider.addEventListener('pointerdown', () => updateSummaryCarouselPauseState(slider, 'pointerPaused', true));
+    slider.addEventListener('pointerup', () => updateSummaryCarouselPauseState(slider, 'pointerPaused', false));
+    slider.addEventListener('pointercancel', () => updateSummaryCarouselPauseState(slider, 'pointerPaused', false));
+    slider.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); moveSummaryPoster(sliderId, 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); moveSummaryPoster(sliderId, -1); }
+    });
+    showSummaryPoster(sliderId, 0, false);
+    resetSummaryCarouselTimer(slider);
+  });
+}
+
+function summaryCarouselIsPaused(slider) {
+  const view = slider.closest('.view');
+  return slider.dataset.manualPaused === 'true' ||
+    slider.dataset.hoverPaused === 'true' ||
+    slider.dataset.pointerPaused === 'true' ||
+    document.hidden ||
+    (view && !view.classList.contains('active')) ||
+    !document.getElementById('summaryLightbox').hidden;
+}
+
+function updateSummaryCarouselPauseState(slider, stateName, paused) {
+  const wasPaused = summaryCarouselIsPaused(slider);
+  slider.dataset[stateName] = String(paused);
+  if (wasPaused && !summaryCarouselIsPaused(slider)) resetSummaryCarouselTimer(slider);
+}
+
+function resetSummaryCarouselTimer(slider) {
+  if (slider.summaryCarouselTimer) window.clearInterval(slider.summaryCarouselTimer);
+  slider.summaryCarouselTimer = window.setInterval(() => {
+    if (!summaryCarouselIsPaused(slider)) {
+      showSummaryPoster(slider.id, (Number(slider.dataset.activeIndex) + 1) % WEEKLY_SUMMARY_POSTERS.length, false);
+    }
+  }, 10000);
+}
+
+function showSummaryPoster(sliderId, index, resetTimer = true) {
+  const slider = document.getElementById(sliderId);
+  const activeIndex = (index + WEEKLY_SUMMARY_POSTERS.length) % WEEKLY_SUMMARY_POSTERS.length;
+  const poster = WEEKLY_SUMMARY_POSTERS[activeIndex];
+  slider.dataset.activeIndex = String(activeIndex);
+  const card = slider.querySelector('.summary-poster-card');
+  card.querySelector('[data-poster-image]').src = poster.src;
+  card.querySelector('[data-poster-image]').alt = `پوستر ${fa(activeIndex + 1)}: ${poster.title}`;
+  card.setAttribute('aria-label', `بزرگ‌نمایی پوستر ${fa(activeIndex + 1)}: ${poster.title}`);
+  card.querySelector('[data-poster-title]').textContent = `${fa(activeIndex + 1)}. ${poster.title}`;
+  card.querySelector('[data-poster-description]').textContent = poster.description;
+  slider.querySelector('[data-poster-counter]').textContent =
+    `پوستر ${fa(activeIndex + 1)} از ${fa(WEEKLY_SUMMARY_POSTERS.length)}`;
+  slider.querySelectorAll('.summary-poster-dot').forEach((dot, dotIndex) => {
+    if (dotIndex === activeIndex) dot.setAttribute('aria-current', 'true');
+    else dot.removeAttribute('aria-current');
+  });
+  if (resetTimer) resetSummaryCarouselTimer(slider);
+}
+
+function moveSummaryPoster(sliderId, amount) {
+  const slider = document.getElementById(sliderId);
+  showSummaryPoster(sliderId, Number(slider.dataset.activeIndex) + amount);
+}
+
+function toggleSummaryCarouselAutoplay(sliderId) {
+  const slider = document.getElementById(sliderId);
+  slider.dataset.manualPaused = String(slider.dataset.manualPaused !== 'true');
+  const button = slider.querySelector('.summary-carousel-pause');
+  const paused = slider.dataset.manualPaused === 'true';
+  button.textContent = paused ? '▶ ادامهٔ خودکار' : '⏸ مکث خودکار';
+  button.setAttribute('aria-pressed', String(paused));
+  resetSummaryCarouselTimer(slider);
+}
+
+let summaryLightboxIndex = 0;
+let summaryLightboxReturnFocus = null;
+function openSummaryPoster(sliderId) {
+  const slider = document.getElementById(sliderId);
+  summaryLightboxIndex = Number(slider.dataset.activeIndex);
+  summaryLightboxReturnFocus = document.activeElement;
+  document.getElementById('summaryLightbox').hidden = false;
+  document.body.classList.add('summary-lightbox-open');
+  renderSummaryLightboxPoster();
+  document.querySelector('.summary-lightbox-close').focus();
+}
+
+function renderSummaryLightboxPoster() {
+  const poster = WEEKLY_SUMMARY_POSTERS[summaryLightboxIndex];
+  const image = document.getElementById('summaryLightboxImage');
+  const zoomButton = document.getElementById('summaryLightboxZoom');
+  image.src = poster.src;
+  image.alt = `پوستر ${fa(summaryLightboxIndex + 1)}: ${poster.title}`;
+  image.classList.remove('is-zoomed');
+  image.style.removeProperty('width');
+  image.style.removeProperty('height');
+  zoomButton.classList.remove('is-zoomed');
+  zoomButton.setAttribute('aria-label', 'بزرگ‌نمایی پوستر در اندازهٔ اصلی');
+  document.getElementById('summaryLightboxTitle').textContent = poster.title;
+  document.getElementById('summaryLightboxCaption').textContent = poster.description;
+  document.getElementById('summaryOriginalPoster').href = poster.src;
+  document.getElementById('summaryLightboxCounter').textContent =
+    `پوستر ${fa(summaryLightboxIndex + 1)} از ${fa(WEEKLY_SUMMARY_POSTERS.length)}`;
+}
+
+function moveSummaryLightbox(amount) {
+  summaryLightboxIndex = (summaryLightboxIndex + amount + WEEKLY_SUMMARY_POSTERS.length) % WEEKLY_SUMMARY_POSTERS.length;
+  renderSummaryLightboxPoster();
+}
+
+function toggleSummaryLightboxZoom() {
+  const image = document.getElementById('summaryLightboxImage');
+  const zoomButton = document.getElementById('summaryLightboxZoom');
+  const zoomed = !image.classList.contains('is-zoomed');
+  image.classList.toggle('is-zoomed', zoomed);
+  zoomButton.classList.toggle('is-zoomed', zoomed);
+  image.style.width = zoomed ? `${image.naturalWidth}px` : '';
+  image.style.height = zoomed ? `${image.naturalHeight}px` : '';
+  zoomButton.setAttribute('aria-label', zoomed ? 'بازگشت به اندازهٔ متناسب با صفحه' : 'بزرگ‌نمایی پوستر در اندازهٔ اصلی');
+}
+
+function closeSummaryLightbox() {
+  const lightbox = document.getElementById('summaryLightbox');
+  if (lightbox.hidden) return;
+  lightbox.hidden = true;
+  document.body.classList.remove('summary-lightbox-open');
+  document.querySelectorAll('.summary-carousel').forEach(resetSummaryCarouselTimer);
+  if (summaryLightboxReturnFocus && summaryLightboxReturnFocus.isConnected) {
+    summaryLightboxReturnFocus.focus();
+  }
+}
 const N = CURRENT.list.length;
 const SUM = round2(CURRENT.list.reduce((a,s)=>a+s.total,0));
 const AVG = round2(SUM/N);
@@ -1184,12 +1490,14 @@ function openDashboardDetails(){
   showView('analysis',document.querySelector('[data-view="analysis"]'));
 }
 function showGuide(){
-  alert("📖 راهنمای لیگ هفتهٔ ۸:\n\n"+
-  "🎮 چالش هفته: ۲۵ سؤال متنوع از صفحات ۵۳ تا ۶۶ پودمان دوم کتاب کاربرد و تعمیر ماشین‌های داشت زراعی و باغی؛ پنج سؤال پایانی مفهومی هستند. حداکثر امتیاز ۱۰۰ (معادل ۴ نمره) است.\n\n"+
-  "⚠️ بدون پاسخ دادن به هر سوال، نمی‌تونی به بعدی بروی.\n\n"+
+  alert("📖 راهنمای لیگ هفتهٔ ۹:\n\n"+
+  "🎮 چالش هفته: ۲۵ سؤال متنوع از صفحات ۶۷ تا ۷۵ پودمان سوم کتاب کاربرد و تعمیر ماشین‌های داشت زراعی و باغی؛ پنج سؤال پایانی مفهومی هستند. حداکثر امتیاز ۱۰۰ (معادل ۴ نمره) است.\n"+
+  "⏱️ از شروع آزمون تا پایان حداکثر ۲۰ دقیقه فرصت داری؛ برای هر سؤال زمان جداگانه و متناسب با سختی در نظر گرفته شده است.\n"+
+  "🔁 هر هنرجو حداکثر دو نوبت شرکت دارد.\n\n"+
+  "⚠️ با پایان زمان هر سؤال، آن سؤال بدون امتیاز بسته می‌شود و می‌توانی ادامه بدهی.\n\n"+
   "💡 راهنما به صفحه‌ای از کتاب هدایت می‌کند و استفاده از آن ۱ امتیاز از همان سؤال کم می‌کند.\n\n"+
   "🎲 ترتیب سؤال‌ها در هر نوبت جابه‌جا می‌شود.\n\n"+
-  "📚 موضوع‌ها: انواع پمپ، عیب‌یابی، روغن‌کاری و هواگیری، سوپاپ‌ها و تعمیر پمپ.\n\n"+
+  "📚 موضوع‌ها: مزایا و محدودیت‌های آبیاری بارانی و مقایسهٔ سامانه‌های ویل‌موو، گان، سنترپیوت و لینیر.\n\n"+
   "🌙 حالت تاریک هم دارد. موفق باشی! 🌾");
 }
 
@@ -1210,7 +1518,7 @@ function showHighlight(index){
     else dot.removeAttribute('aria-current');
   });
 }
-setInterval(() => showHighlight(currentHighlight + 1),4000);
+setInterval(() => showHighlight(currentHighlight + 1),9000);
 
 const MEDALS = ["🥇","🥈","🥉"];
 const POD_CLASSES = ["first","second","third"];
@@ -1670,7 +1978,7 @@ function getCategoryAdvice(s, catKey){
   if(catKey === "challenge"){
     if(!CURRENT.hasChallenge) return {cls:"warn", txt:"این هفته چالش فعال نبود."};
     if(val >= max*0.6) return {cls:"good", txt:`🎮 ${fa(val)} امتیاز از چالش — عالی! تو یکی از قهرمانان چالش هفته‌ای. این یعنی مطالب کتاب رو عمیق یاد گرفتی.`};
-    if(val >= max*0.3) return {cls:"warn", txt:`چالشت ${fa(val)} امتیاز از ${fa(max)} امتیاز ثبت‌شده است. صفحات ۵۳ تا ۶۶ کتاب رو مرور کن.`};
+    if(val >= max*0.3) return {cls:"warn", txt:`چالشت ${fa(val)} امتیاز از ${fa(max)} امتیاز ثبت‌شده است. صفحات ۶۷ تا ۷۵ کتاب رو مرور کن.`};
     if(val > 0) return {cls:"warn", txt:`فقط ${fa(val)} امتیاز چالش. دو سه بار دیگه امتحان کن — هر بار سوالات تصادفی هستن و شانست بالاتر می‌ره.`};
     return {cls:"bad", txt:"🎯 هنوز چالش رو شروع نکردی! این بزرگ‌ترین فرصت هفته‌ست. حداقل ۲۰ امتیاز از چالش می‌تونه رتبه‌ت رو چند پله جابه‌جا کنه."};
   }
@@ -1795,7 +2103,7 @@ document.getElementById("badgesWall").innerHTML = [...CURRENT.list].sort((a,b)=>
   `<div class="bcard ${s.rank<=3?'top':''}"><div class="bhead"><span class="bname"><span class="rk-badge">${fa(s.rank)}</span>${s.avatar} <span class="t">${s.name}</span></span><span class="btotal">${fa(s.total)}</span></div><div class="chips">${s.badges.length?s.badges.map(b=>`<span class="chip-b ${b.label.includes('چالش')?'chal':''}">${b.icon} ${b.label}</span>`).join(''):'<span class="chip-b empty">🌱 در انتظار</span>'}</div></div>`
 ).join("");
 
-/* QUIZ ENGINE - Module 2 Pages 53-66 */
+/* QUIZ ENGINE - Module 3 Pages 67-75 */
 let QUIZ_BANK = [];
 let currentQuiz = [];
 let qIndex = 0;
@@ -1807,42 +2115,50 @@ let userName = '';
 
 function initQuizBank() {
   QUIZ_BANK = [
-    {type:"mc",level:2,page:53,hint:"تعریف و وظیفهٔ پمپ را در ابتدای مبحث مرور کن.",q:"وظیفهٔ اصلی پمپ در مدار سم‌پاش چیست؟",opts:["تغییر اندازهٔ نازل‌ها","فرستادن محلول به مدار پاشش با جریان و فشار لازم","تنظیم ارتفاع بوم","فیلترکردن سوخت تراکتور"],ans:1},
-    {type:"tf",level:2,page:53,hint:"به حرکت دیافراگم و جابه‌جایی مایع در پمپ توجه کن.",q:"در پمپ دیافراگمی، حرکت رفت‌وبرگشتی دیافراگم در جابه‌جایی مایع نقش دارد.",opts:["صحیح","غلط"],ans:0},
-    {type:"fill",level:2,page:54,hint:"بخش نگهداری پمپ و نقش روان‌کاری را بخوان.",q:"برای روان‌کاری بخش‌های متحرک، سطح و کیفیت .......... پمپ باید طبق دستور بررسی شود.",ans:"روغن"},
-    {type:"match",level:2,page:55,hint:"تفاوت ساختمان و کار پمپ‌های دیافراگمی و پیستونی را مرور کن.",q:"هر جزء یا نوع پمپ را با نقش آن تطبیق بده:",pairs:[["پمپ دیافراگمی","جابه‌جایی مایع با حرکت دیافراگم"],["پمپ پیستونی","مکش و دهش با حرکت رفت‌وبرگشتی پیستون"],["سوپاپ یک‌طرفه","هدایت مایع در یک جهت"]]},
-    {type:"mc",level:2,page:56,hint:"نکات ایمنی تعمیر را پیش از بازکردن قطعات مرور کن.",q:"پیش از بازکردن پمپ برای تعمیر، کدام کار ضروری‌تر است؟",opts:["بازکردن مدار در حال کار","افزایش فشار برای پیدا کردن نشتی","پرکردن مخزن با سم","قطع منبع نیرو و اطمینان از تخلیهٔ فشار"],ans:3},
+    {type:"mc",level:2,page:67,hint:"تعریف آبیاری بارانی را در آغاز مبحث پودمان سوم مرور کن.",q:"در آبیاری بارانی، آب چگونه به سطح مزرعه می‌رسد؟",opts:["از راه نهرهای روباز و جوی‌های خاکی","با پخش قطره‌های آب در هوا به کمک آبپاش‌های متصل به شبکهٔ تحت فشار","فقط با نفوذ مستقیم آب زیرزمینی","با پاشیدن دستی آب از مخزن"],ans:1},
+    {type:"tf",level:2,page:67,hint:"به نقش فشار آب در خروج آب از آبپاش توجه کن.",q:"در سامانهٔ بارانی، فشار آب در شبکه به پاشش آب از آبپاش‌ها کمک می‌کند.",opts:["صحیح","غلط"],ans:0},
+    {type:"fill",level:2,page:68,hint:"نام وسیله‌ای را به یاد بیاور که آب را به قطره‌های باران‌مانند تبدیل می‌کند.",q:"در آبیاری بارانی، وسیله‌ای که آب را به قطره‌ها تبدیل و در مزرعه پخش می‌کند .......... نام دارد.",ans:"آبپاش"},
+    {type:"match",level:2,page:68,hint:"اجزای اصلی سامانه و کار هرکدام را مرور کن.",q:"هر جزء را با نقش اصلی آن تطبیق بده:",pairs:[["پمپ","تأمین فشار و جریان آب"],["لوله‌ها","انتقال آب در شبکه"],["آبپاش","پخش آب به شکل قطره‌ها"]]},
+    {type:"mc",level:2,page:69,hint:"به یکی از مزیت‌های اصلی روش بارانی نسبت به جوی و پشته فکر کن.",q:"کدام مورد از مزیت‌های آبیاری بارانی است؟",opts:["نیاز همیشگی به تسطیح کامل زمین","امکان توزیع آب بدون ساخت جوی‌های متعدد در سطح مزرعه","بی‌نیازی از هرگونه فشار و انرژی","مصون‌ماندن کامل محصول از باد"],ans:1},
 
-    {type:"order",level:3,page:56,hint:"از ایمن‌سازی دستگاه تا آزمایش پس از بستن قطعات را مرتب کن.",q:"ترتیب ایمن بررسی یک پمپ را مرتب کن:",opts:["قطع منبع نیرو و ایمن‌کردن دستگاه","تخلیهٔ فشار و اطمینان از بی‌فشار بودن مدار","بازبینی قطعهٔ موردنظر طبق راهنما","مونتاژ و آزمایش کنترل‌شده با آب تمیز"],correctOrder:[0,1,2,3]},
-    {type:"tf",level:3,page:57,hint:"هشدارهای راه‌اندازی پمپ را بخوان.",q:"اگر پمپ فقط برای چند لحظه روشن شود، کارکردن بدون مایع همیشه بی‌خطر است.",opts:["صحیح","غلط"],ans:1},
-    {type:"mc",level:3,page:57,hint:"در عیب‌یابی افت یا نوسان جریان، مسیر مکش و سوپاپ‌ها را در نظر بگیر.",q:"در صورت افت یا نوسان خروجی، کدام بررسی اولیه منطقی‌تر است؟",opts:["تغییر خودسرانهٔ فشار تا بیشترین مقدار","افزایش دور موتور بدون بررسی","بازکردن اتصال پمپ هنگام کار","بررسی ایمن مسیر مکش، هواگرفتگی و سوپاپ‌ها"],ans:3},
-    {type:"fill",level:3,page:58,hint:"نام فرایند خارج‌کردن هوای محبوس از مدار را به یاد بیاور.",q:"خارج‌کردن هوای محبوس از مدار پمپ را .......... می‌نامند.",ans:"هواگیری"},
-    {type:"num",level:3,page:58,hint:"حجم جابه‌جا شده را بر زمان تقسیم کن.",q:"پمپ در ۲ دقیقه ۱۲ لیتر آب جابه‌جا می‌کند. میانگین خروجی آن در هر دقیقه چند لیتر است؟",ans:6},
+    {type:"order",level:3,page:68,hint:"مسیر آب را از منبع تا پاشش در مزرعه دنبال کن.",q:"مسیر معمول آب در یک سامانهٔ بارانی را از ابتدا تا انتها مرتب کن:",opts:["منبع آب","پمپ و ایجاد فشار","لوله‌های شبکه","آبپاش و توزیع آب"],correctOrder:[0,1,2,3]},
+    {type:"tf",level:3,page:69,hint:"اثر باد بر مسیر قطره‌های آب و یکنواختی پاشش را در نظر بگیر.",q:"باد شدید می‌تواند الگوی پاشش را جابه‌جا کند و یکنواختی آبیاری بارانی را کاهش دهد.",opts:["صحیح","غلط"],ans:0},
+    {type:"mc",level:3,page:69,hint:"مزیت روش را با شکل زمین و نیاز به جوی‌کشی مقایسه کن.",q:"چرا آبیاری بارانی در بعضی زمین‌های شیب‌دار می‌تواند گزینهٔ مناسبی باشد؟",opts:["چون در همهٔ شیب‌ها به فشار پمپ نیاز ندارد","چون می‌تواند نیاز به جوی‌کشی و تسطیح گسترده را کاهش دهد، به شرط طراحی مناسب","چون آب را فقط در پایین‌ترین نقطه پخش می‌کند","چون در شیب زیاد، فرسایش خاک را همیشه افزایش می‌دهد"],ans:1},
+    {type:"fill",level:3,page:68,hint:"نام شبکه‌ای را به یاد آور که آب را از پمپ به آبپاش‌ها می‌رساند.",q:"پمپ و .......... سامانه، آب را تا محل آبپاش‌ها انتقال می‌دهند.",ans:"لوله‌ها"},
+    {type:"scenario",level:3,page:70,hint:"پیش از راه‌اندازی، آمادگی شبکه و الگوی پاشش را کنترل کن.",context:"پس از نصب سامانه، بخشی از مزرعه آب کافی نمی‌گیرد و پاشش در نقاط مختلف یکسان نیست.",q:"کدام بررسی اولیه منطقی‌تر است؟",opts:["افزایش بی‌قیدوشرط فشار پمپ","کنترل فشار کار، وضعیت آبپاش‌ها و فاصله‌گذاری آن‌ها طبق طرح","بستن چند آبپاش بدون بررسی","افزایش زمان آبیاری بدون توجه به علت"],ans:1},
 
-    {type:"match",level:4,page:59,hint:"کارکرد سوپاپ‌های ورودی و خروجی را در چرخهٔ مکش و دهش مرور کن.",q:"هر سوپاپ را با نقش آن در حرکت مایع تطبیق بده:",pairs:[["سوپاپ مکش","ورود مایع به محفظهٔ پمپ"],["سوپاپ دهش","خروج مایع از محفظه به سمت مدار"],["سوپاپ یک‌طرفه","جلوگیری از برگشت جریان"]]},
-    {type:"mc",level:4,page:59,hint:"دستور سازنده دربارهٔ نوع و مقدار روغن را مبنا قرار بده.",q:"هنگام تعویض روغن پمپ، کدام روش درست‌تر است؟",opts:["استفاده از نوع و مقدار توصیه‌شده در دستورالعمل پمپ","استفاده از هر روغن موجود در کارگاه","پرکردن محفظه تا بیشترین حد ممکن","ترکیب روغن نو با روغن نامشخص"],ans:0},
-    {type:"scenario",level:4,page:60,hint:"پس از سرویس، نشانه‌های هواگرفتگی و روش هواگیری توصیه‌شده را بررسی کن.",context:"پس از بازبینی اتصالات، خروجی پمپ هنوز یکنواخت نیست و در مسیر مایع حباب دیده می‌شود.",q:"اقدام بعدی مناسب چیست؟",opts:["فشار را بی‌درنگ تا بیشترین حد بالا ببرید","هواگیری و آماده‌سازی پمپ را طبق دستورالعمل و با آب تمیز انجام دهید","پمپ را بدون مایع روشن بگذارید","محافظ‌ها را باز و دستگاه را در حال کار بررسی کنید"],ans:1},
-    {type:"fill",level:4,page:61,hint:"قطعه‌ای را نام ببر که مسیر برگشت مایع را می‌بندد.",q:"برای جلوگیری از برگشت مایع در مسیر، عملکرد درست .......... یک‌طرفه اهمیت دارد.",ans:"سوپاپ"},
-    {type:"tf",level:4,page:62,hint:"قطعهٔ جایگزین باید با مشخصات پمپ سازگار باشد.",q:"در تعویض دیافراگم یا سوپاپ، باید از قطعهٔ سازگار با مشخصات پمپ استفاده کرد.",opts:["صحیح","غلط"],ans:0},
+    {type:"match",level:4,page:71,hint:"روش‌های کلاسیک و مکانیزه را بر اساس شیوهٔ جابه‌جایی دستگاه مقایسه کن.",q:"هر سامانه را با ویژگی شاخص آن تطبیق بده:",pairs:[["ویل‌موو","حرکت جانبی لوله با چرخ‌ها"],["سنترپیوت","چرخش مجموعه حول یک نقطهٔ مرکزی"],["لینیر","حرکت خطی مجموعه در امتداد مزرعه"]]},
+    {type:"mc",level:4,page:72,hint:"محدودیت‌های پاشش را در برابر شرایط جوی بسنج.",q:"کدام وضعیت می‌تواند کارایی آبیاری بارانی را کاهش دهد؟",opts:["باد شدید و افزایش تبخیر","فشار و دبی متناسب با طراحی","هم‌پوشانی مناسب الگوی آبپاش‌ها","انتخاب روش متناسب با شکل زمین"],ans:0},
+    {type:"scenario",level:4,page:73,hint:"شکل قطعه و مسیر حرکت سامانهٔ مکانیزه را کنار هم بگذار.",context:"قطعه‌ای تقریباً دایره‌ای است و در مرکز آن امکان استقرار محور ثابت وجود دارد.",q:"کدام سامانه با این شکل زمین تناسب بیشتری دارد؟",opts:["سنترپیوت","لینیر","ویل‌موو بدون مسیر حرکتی","آبیاری دستی با شیلنگ"],ans:0},
+    {type:"fill",level:4,page:72,hint:"نام سامانه‌ای را به یاد بیاور که حول نقطه‌ای ثابت می‌چرخد.",q:"در سامانهٔ ..........، مجموعهٔ آبپاش‌ها حول یک نقطهٔ مرکزی حرکت دورانی دارد.",ans:"سنترپیوت"},
+    {type:"tf",level:4,page:70,hint:"یکنواختی پاشش را به تنظیمات و آرایش اجزای سامانه مرتبط کن.",q:"حتی با وجود آبپاش‌های سالم، فشار نامتناسب یا فاصله‌گذاری نادرست می‌تواند توزیع آب را ناهمگون کند.",opts:["صحیح","غلط"],ans:0},
 
-    {type:"mc",level:5,page:62,hint:"آسیب دیافراگم را با نشانه‌های نشتی یا اختلال عملکرد مرتبط کن.",q:"اگر دیافراگم آسیب دیده باشد، کدام نشانه می‌تواند نیاز به بازبینی را مطرح کند؟",opts:["تغییر رنگ بدنهٔ تراکتور","افزایش باد تایر","روشن‌نشدن چراغ کارگاه","نشتی یا اختلال در کارکرد پمپ"],ans:3},
-    {type:"scenario",level:5,page:63,hint:"اولویت نخست در هر تعمیر را با اصول ایمنی تطبیق بده.",context:"اپراتور پیش از بازکردن پمپ متوجه می‌شود دستگاه هنوز به منبع نیرو متصل است.",q:"پیش از ادامهٔ تعمیر چه باید کرد؟",opts:["اتصال را همان‌طور رها و قطعات را باز کند","ابتدا فشار کاری را افزایش دهد","منبع نیرو را قطع و فشار را طبق روش ایمن تخلیه کند","پمپ را برای تخلیهٔ سریع‌تر روشن کند"],ans:2},
-    {type:"order",level:5,page:64,hint:"مراحل بازبینی و بستن سوپاپ‌ها را با رعایت ایمنی مرتب کن.",q:"ترتیب مناسب بازبینی سوپاپ را مرتب کن:",opts:["ایمن‌کردن و بی‌فشارکردن پمپ","بازکردن و بررسی سوپاپ طبق راهنما","تعویض قطعهٔ معیوب با نمونهٔ سازگار","مونتاژ و آزمایش کنترل‌شده"],correctOrder:[0,1,2,3]},
-    {type:"match",level:5,page:65,hint:"نشانه‌ها را به مسیر یا قطعهٔ مرتبط با آن وصل کن.",q:"هر نشانه را به بررسی اولیهٔ مناسب وصل کن:",pairs:[["افت جریان","بازبینی مسیر مکش و گرفتگی"],["نوسان خروجی","بررسی هواگرفتگی و عملکرد سوپاپ‌ها"],["نشتی یا اختلال پمپ","بازبینی دیافراگم طبق راهنما"]]},
-    {type:"mc",level:5,page:66,hint:"روش آزمایش نهایی را پس از مونتاژ با رعایت ایمنی مرور کن.",q:"پس از مونتاژ پمپ، کدام آزمایش مناسب‌تر است؟",opts:["آزمایش با سم و بدون حفاظ","افزایش فشار تا بالاترین حد","آزمایش کنترل‌شده با آب تمیز و بررسی نشتی","بازکردن اتصال‌ها هنگام کار"],ans:2},
+    {type:"mc",level:5,page:74,hint:"محدودیت‌های انرژی و شرایط جوی را همراه با مزایای روش بسنج.",q:"برای مزرعه‌ای با بادهای مکرر و شدید، کدام تصمیم دربارهٔ سامانهٔ بارانی سنجیده‌تر است؟",opts:["انتخاب آبپاش بزرگ‌تر بدون بررسی","بررسی اثر باد و تبخیر و مقایسه با روش‌های دیگر پیش از انتخاب","نادیده‌گرفتن جهت باد چون فشار آن را خنثی می‌کند","افزایش فشار تا بیشترین مقدار"],ans:1},
+    {type:"scenario",level:5,page:73,hint:"حرکت دستگاه و شکل قطعه را برای انتخاب بین حرکت دورانی و خطی مقایسه کن.",context:"زمین کشیده و مستطیلی است و قرار است دستگاه در امتداد طول زمین حرکت کند.",q:"کدام گزینه با مسیر حرکت موردنیاز سازگارتر است؟",opts:["سنترپیوت، چون فقط حول مرکز می‌چرخد","لینیر، چون مجموعه در امتداد زمین حرکت خطی می‌کند","گان، چون همیشه کل زمین را با مسیر ثابت می‌پوشاند","ویل‌موو، چون مسیر آن الزاماً دایره‌ای است"],ans:1},
+    {type:"order",level:5,page:74,hint:"پیش از نصب، اطلاعات زمین و آب را به انتخاب فنی پیوند بده.",q:"گام‌های منطقی انتخاب یک سامانهٔ بارانی را مرتب کن:",opts:["بررسی شکل و مساحت زمین و شرایط آب‌وهوا","برآورد منبع آب و نیاز آبی مزرعه","انتخاب نوع سامانه متناسب با محدودیت‌ها","تنظیم و ارزیابی یکنواختی پاشش پس از نصب"],correctOrder:[0,1,2,3]},
+    {type:"match",level:5,page:73,hint:"نام هر سامانه را با شکل حرکت یا وسیلهٔ اصلی آن پیوند بده.",q:"سامانه‌ها را با توصیف درست تطبیق بده:",pairs:[["گان","آبپاش بزرگ با برد پاشش زیاد"],["ویل‌موو","حرکت لولهٔ جانبی با کمک چرخ‌ها"],["لینیر","حرکت خطی مجموعه در امتداد زمین"]]},
+    {type:"tf",level:5,page:75,hint:"مزایا و محدودیت‌ها را هم‌زمان در تصمیم‌گیری لحاظ کن.",q:"انتخاب آبیاری بارانی فقط بر اساس نام سامانه کافی است و شکل زمین، باد و منبع آب اهمیتی ندارند.",opts:["صحیح","غلط"],ans:1},
 
-    {type:"think",level:6,page:60,hint:"پیامدهای کارکرد پمپ بدون مایع را از نظر روان‌کاری و آسیب قطعات تحلیل کن.",q:"چرا نباید پمپ را بدون مایع به کار انداخت؟",opts:["چون عملکرد و روان‌کاری مناسب مختل می‌شود و امکان آسیب به اجزا وجود دارد","چون رنگ بدنه تغییر می‌کند","چون فشارسنج از کار می‌افتد","چون مخزن بیش از اندازه پر می‌شود"],ans:0},
-    {type:"think",level:6,page:61,hint:"به ترتیب عیب‌یابی و فایدهٔ بررسی علت‌های ساده‌تر پیش از بازکردن پمپ فکر کن.",q:"چرا بهتر است پیش از بازکردن کامل پمپ، مسیر مکش، هوا و سوپاپ‌ها به‌ترتیب بررسی شوند؟",opts:["چون این بررسی‌ها جای دستورالعمل تعمیر را می‌گیرند","چون بازکردن کامل همیشه نخستین راه‌حل است","چون فشار بیشتر هر عیبی را برطرف می‌کند","چون ممکن است علت اختلال در مسیر یا اجزای ساده‌تر باشد و بازکردن بی‌مورد خطر و هزینه دارد"],ans:3},
-    {type:"think",level:6,page:64,hint:"اثر تنظیم یا مونتاژ نادرست را بر آب‌بندی و فشار پمپ بسنج.",q:"پس از تعویض قطعه، اگر عملکرد پمپ هنوز ناپایدار باشد، کدام تصمیم نشان‌دهندهٔ عیب‌یابی اصولی است؟",opts:["افزایش فشار تا حد نهایی","کنترل نصب و آب‌بندی قطعه و ادامهٔ بررسی طبق راهنما","حذف سوپاپ از مدار","ادامهٔ کار بدون آزمایش"],ans:1},
-    {type:"think",level:6,page:65,hint:"ثبت وضعیت روغن در بازدیدهای دوره‌ای را با تشخیص نشتی یا فرسودگی مرتبط کن.",q:"ثبت سطح و وضعیت روغن هنگام سرویس دوره‌ای چه فایده‌ای دارد؟",opts:["نیاز به بازرسی پمپ را برای همیشه حذف می‌کند","فشار کاری را خودکار افزایش می‌دهد","به پیگیری تغییرات و تشخیص زودتر نشتی یا فرسودگی کمک می‌کند","نوع پمپ را عوض می‌کند"],ans:2},
-    {type:"think",level:6,page:66,hint:"ویژگی‌های کار، مشخصات فنی و راهنمای سازنده را در انتخاب روش تعمیر کنار هم بگذار.",q:"چرا در تعمیر پمپ باید نوع آن و دستورالعمل سازنده را در نظر گرفت؟",opts:["چون ساختمان و روش سرویس اجزای پمپ‌ها یکسان نیست و روش نامتناسب می‌تواند به خرابی یا نشتی منجر شود","چون همهٔ پمپ‌ها قطعات و تنظیم‌های یکسان دارند","چون نوع پمپ فقط بر ظاهر دستگاه اثر دارد","چون پس از بازکردن، دستورالعمل دیگر کاربردی ندارد"],ans:0}
+    {type:"think",level:6,page:69,hint:"مزیت کاهش جوی‌کشی را با هزینهٔ انرژی و حساسیت قطره‌ها به باد و تبخیر مقایسه کن.",q:"چرا نمی‌توان آبیاری بارانی را برای همهٔ زمین‌ها بهترین روش دانست؟",opts:["زیرا این روش هیچ مزیتی ندارد","زیرا انتخاب آن باید مزایایی مانند توزیع کنترل‌شده را در برابر نیاز به فشار و اثر باد و تبخیر بسنجد","زیرا آبپاش‌ها فقط در زمین‌های دایره‌ای کار می‌کنند","زیرا سامانهٔ بارانی هیچ‌گاه قابل مکانیزه‌شدن نیست"],ans:1},
+    {type:"think",level:6,page:70,hint:"برای یکنواختی، هم‌زمان فشار، فاصله، آبپاش و شرایط محیطی را تحلیل کن.",q:"اگر بخشی از مزرعه بیش‌آبیاری و بخش دیگری کم‌آبیاری شود، کدام تحلیل از همه کامل‌تر است؟",opts:["فقط مدت آبیاری را زیاد کنیم","فشار شبکه، عملکرد و فاصلهٔ آبپاش‌ها و اثر باد را با هم بررسی کنیم","همهٔ آبپاش‌ها را بدون اندازه‌گیری تعویض کنیم","نتیجه را به تفاوت رنگ خاک نسبت دهیم"],ans:1},
+    {type:"think",level:6,page:72,hint:"محدودهٔ پوشش و هندسهٔ زمین را با مسیر حرکت هر سامانه مقایسه کن.",q:"برای زمین مستطیلی، چرا سنترپیوت ممکن است پوشش مناسبی نداشته باشد و لینیر بهتر بررسی شود؟",opts:["سنترپیوت حرکت دورانی دارد و لینیر در امتداد زمین حرکت می‌کند؛ شکل قطعه بر پوشش مؤثر است","سنترپیوت به پمپ نیاز ندارد ولی لینیر دارد","لینیر فقط برای زمین دایره‌ای طراحی شده است","هر دو سامانه همیشه سطح یکسانی از هر شکلی را می‌پوشانند"],ans:0},
+    {type:"think",level:6,page:74,hint:"شرایط جوی، منبع و فشار آب، شکل قطعه و نیاز گیاه را در یک تصمیم کنار هم قرار بده.",q:"کشاورزی میان آبیاری بارانی و روش دیگر مردد است. کدام رویکرد تصمیم‌گیری فنی‌تر است؟",opts:["انتخاب روشی که آبپاش بزرگ‌تری دارد","انتخاب بر پایهٔ قیمت اولیه به‌تنهایی","سنجش نیاز گیاه، خاک و شکل زمین، منبع و فشار آب و باد و تبخیر","پیروی از انتخاب مزرعهٔ همسایه بدون بررسی"],ans:2},
+    {type:"think",level:6,page:75,hint:"کاربرد سنترپیوت، لینیر، ویل‌موو و گان را از نظر اندازه، شکل قطعه و چگونگی حرکت مقایسه کن.",q:"برای پیشنهاد سامانهٔ مکانیزه به یک مزرعه، کدام استدلال از نظر مفهومی کامل‌تر است؟",opts:["هر سامانهٔ مکانیزه‌ای برای هر شکل زمین مناسب است","فقط سرعت حرکت دستگاه اهمیت دارد","نوع حرکت و پوشش سامانه را با هندسهٔ زمین، شرایط مزرعه و محدودیت‌های آب و هوا تطبیق می‌دهیم","سامانه را بدون بررسی آبپاش‌ها و فشار شبکه انتخاب می‌کنیم"],ans:2}
   ];
 }
 
 // فهرست مجاز از اسامی واقعی هنرجویان همین هفته ساخته می‌شود.
 // محدودیت تلاش در این نسخه در مرورگر هر دستگاه نگهداری می‌شود.
 const QUIZ_MAX_ATTEMPTS = 2;
-const QUIZ_ATTEMPT_PREFIX = 'agriLeague_quiz_week8_attempts_';
+const QUIZ_ATTEMPT_PREFIX = 'agriLeague_quiz_week9_attempts_';
+const QUIZ_TEACHER_PASSWORD = '14051406';
+const QUIZ_DURATION_SECONDS = 20 * 60;
+const QUIZ_QUESTION_SECONDS = {2:30, 3:35, 4:40, 5:50, 6:85};
+let quizEndsAt = 0;
+let quizQuestionEndsAt = 0;
+let quizTimerInterval = null;
+let quizTimedOut = false;
+let quizTeacherMode = false;
 function normalizeStudentName(value) {
   return String(value || '')
     .replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک')
@@ -1997,27 +2313,166 @@ function renderRepairCaseResult() {
   `;
 }
 
+let quizQuestionTimedOut = false;
+
+function questionTimeAllowance(question) {
+  return QUIZ_QUESTION_SECONDS[question.level] || 30;
+}
+
+function toggleTeacherEntry() {
+  const form = document.getElementById('teacherEntryForm');
+  form.hidden = !form.hidden;
+  if (!form.hidden) document.getElementById('teacherPassword').focus();
+}
+
+function startTeacherQuiz() {
+  const password = document.getElementById('teacherPassword').value;
+  const feedback = document.getElementById('teacherEntryFeedback');
+  if (password !== QUIZ_TEACHER_PASSWORD) {
+    feedback.textContent = 'رمز هنرآموز درست نیست.';
+    feedback.hidden = false;
+    document.getElementById('teacherPassword').value = '';
+    document.getElementById('teacherPassword').focus();
+    return;
+  }
+  userName = 'هنرآموز';
+  launchQuiz(true);
+}
+
+function launchQuiz(teacherMode) {
+  quizTeacherMode = teacherMode;
+  currentQuiz = [...shuffleArray(QUIZ_BANK.slice(0, -5)), ...QUIZ_BANK.slice(-5)];
+  qIndex = 0;
+  score = 0;
+  quizTimedOut = false;
+  quizEndsAt = teacherMode ? 0 : Date.now() + QUIZ_DURATION_SECONDS * 1000;
+  quizQuestionEndsAt = 0;
+  stopQuizClock();
+  if (!teacherMode) quizTimerInterval = window.setInterval(updateQuizClocks, 250);
+  stageScores = {2:0, 3:0, 4:0, 5:0, 6:0};
+  renderQuestion();
+}
+
+function formatQuizTime(seconds) {
+  const safeSeconds = Math.max(0, Math.floor(seconds));
+  return `${fa(Math.floor(safeSeconds / 60))}:${fa(safeSeconds % 60).padStart(2, '۰')}`;
+}
+
+function stopQuizClock() {
+  if (quizTimerInterval !== null) {
+    window.clearInterval(quizTimerInterval);
+    quizTimerInterval = null;
+  }
+}
+
+function finishQuizForTimeout() {
+  if (!quizEndsAt) return;
+  quizTimedOut = true;
+  quizEndsAt = 0;
+  quizQuestionEndsAt = 0;
+  quizTeacherMode = false;
+  stopQuizClock();
+  showResult();
+}
+
+function expireQuizQuestion() {
+  if (!quizEndsAt || questionAnswered || !quizQuestionEndsAt) return;
+  quizQuestionTimedOut = true;
+  quizQuestionEndsAt = 0;
+  showFeedback(false, 'مهلت این سؤال به پایان رسید؛ پاسخ ثبت‌نشده امتیازی ندارد.');
+}
+
+function updateQuizClocks() {
+  if (!quizEndsAt || quizTeacherMode) return;
+  const now = Date.now();
+  const totalRemaining = Math.ceil((quizEndsAt - now) / 1000);
+  if (totalRemaining <= 0) {
+    finishQuizForTimeout();
+    return;
+  }
+  if (!questionAnswered && quizQuestionEndsAt && now >= quizQuestionEndsAt) {
+    expireQuizQuestion();
+  }
+  const totalTimer = document.getElementById('quizTotalTimer');
+  const questionTimer = document.getElementById('quizQuestionTimer');
+  const totalCard = document.getElementById('quizTotalClock');
+  const questionCard = document.getElementById('quizQuestionClock');
+  if (totalTimer) totalTimer.textContent = formatQuizTime(totalRemaining);
+  if (questionTimer) {
+    questionTimer.textContent = questionAnswered ?
+      (quizQuestionTimedOut ? 'پایان مهلت' : 'پاسخ ثبت شد') :
+      formatQuizTime(Math.max(0, Math.ceil((quizQuestionEndsAt - now) / 1000)));
+  }
+  if (totalCard) totalCard.classList.toggle('urgent', totalRemaining <= 60);
+  if (questionCard) questionCard.classList.toggle('urgent',
+    !questionAnswered && quizQuestionEndsAt - now <= 10000);
+  const totalTrack = document.getElementById('quizTotalTrack');
+  const questionTrack = document.getElementById('quizQuestionTrack');
+  if (totalTrack) totalTrack.style.width = Math.max(0, totalRemaining / QUIZ_DURATION_SECONDS * 100) + '%';
+  if (questionTrack) {
+    const allowance = questionTimeAllowance(currentQuiz[qIndex]);
+    const questionRemaining = questionAnswered ? 0 : Math.max(0, (quizQuestionEndsAt - now) / 1000);
+    questionTrack.style.width = Math.max(0, questionRemaining / allowance * 100) + '%';
+  }
+}
+
+function ensureQuizTime() {
+  if (quizTeacherMode) return true;
+  if (!quizEndsAt) return false;
+  const now = Date.now();
+  if (now >= quizEndsAt) {
+    finishQuizForTimeout();
+    return false;
+  }
+  if (!questionAnswered && quizQuestionEndsAt && now >= quizQuestionEndsAt) {
+    expireQuizQuestion();
+    return false;
+  }
+  return true;
+}
+
 function openQuiz() {
-  document.querySelector('.quiz-head h3').textContent = '🔥 چالش هفته — ص ۵۳ تا ۶۶';
+  quizTeacherMode = false;
+  document.querySelector('.quiz-head h3').textContent = '🔥 چالش هفتهٔ ۹ — ص ۶۷ تا ۷۵';
   const modal = document.getElementById('quizModal');
   modal.classList.add('open');
   document.getElementById('quizBody').innerHTML = `
     <div class="quiz-welcome">
-      <div class="challenge-sticker" role="img" aria-label="راهنمای تصویری چالش کاربرد و تعمیر ماشین‌های داشت زراعی و باغی"><img src="images/challenge-photo.jpg.png" alt=""><span aria-hidden="true">راهنمای چالش</span></div>
-      <h4>چالش هفتهٔ ۸ — کاربرد و تعمیر ماشین‌های داشت زراعی و باغی</h4>
-      <p>۲۵ سؤال از صفحات ۵۳ تا ۶۶ پودمان دوم<br>پنج سؤال پایانی مفهومی است • حداکثر ۱۰۰ امتیاز (معادل ۴ نمره)</p>
-      <p>راهنمای هر سؤال به صفحه و بخش مرتبط کتاب هدایت می‌کند؛ استفاده از راهنما یک امتیاز از همان سؤال کم می‌کند.</p>
+      <div class="challenge-sticker" role="img" aria-label="راهنمای تصویری چالش آبیاری بارانی"><img src="images/irrigation-canal-asset.png" alt=""><span aria-hidden="true">آبیاری بارانی</span></div>
+      <h4>چالش هفتهٔ ۹ — نصب سیستم‌های آبیاری تحت فشار</h4>
+      <p>۲۵ سؤال از صفحات ۶۷ تا ۷۵ پودمان سوم<br>پنج سؤال پایانی مفهومی است • حداکثر ۱۰۰ امتیاز (معادل ۴ نمره)</p>
+      <p>راهنمای هر سؤال به صفحهٔ مرتبط کتاب هدایت می‌کند؛ استفاده از راهنما یک امتیاز از همان سؤال کم می‌کند.</p>
+      <section class="quiz-rules-panel" aria-label="قوانین آزمون">
+        <h5>⏱️ قوانین مهم آزمون هفتهٔ ۹</h5>
+        <ul>
+          <li>از فشردن «شروع چالش» تا پایان، حداکثر ۲۰ دقیقه فرصت داری؛ زمان کل پیوسته محاسبه می‌شود.</li>
+          <li>زمان هر سؤال جداگانه نمایش داده می‌شود: سؤال‌های ساده‌تر ۳۰ تا ۴۰ ثانیه و سؤال‌های دشوار مفهومی تا ۸۵ ثانیه.</li>
+          <li>با پایان مهلت یک سؤال، پاسخ آن ثبت نمی‌شود و باید به سؤال بعدی بروی؛ پایان ۲۰ دقیقه آزمون را خاتمه می‌دهد.</li>
+          <li>هر هنرجو در همین مرورگر حداکثر دو نوبت شرکت دارد؛ شروع آزمون یک نوبت محسوب می‌شود.</li>
+        </ul>
+      </section>
       <input type="text" id="quizName" autocomplete="name" placeholder="نام و نام خانوادگی دقیق خود را وارد کنید..." oninput="updateQuizAttemptHint()" onblur="updateQuizAttemptHint()" />
       <p id="quizEntryHint" style="font-size:.82rem;font-weight:800;margin:8px 0 12px">🔒 فقط هنرجویان ثبت‌شده در فهرست کلاس مجاز به ورود هستند.</p>
       <button class="qw-start" onclick="startQuiz()">شروع چالش</button>
+      <button class="teacher-entry-toggle" type="button" onclick="toggleTeacherEntry()">ورود ویژهٔ هنرآموز</button>
+      <form id="teacherEntryForm" class="teacher-entry-form" onsubmit="startTeacherQuiz(); return false;" hidden>
+        <label for="teacherPassword">رمز هنرآموز</label>
+        <input id="teacherPassword" type="password" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="رمز را وارد کنید">
+        <button class="qw-start" type="submit">ورود به بازبینی پرسش‌ها</button>
+        <p id="teacherEntryFeedback" aria-live="polite" hidden></p>
+      </form>
       <button class="qw-secondary" onclick="closeQuiz()">انصراف</button>
     </div>
   `;
 }
 
 function closeQuiz() {
+  stopQuizClock();
+  quizEndsAt = 0;
+  quizQuestionEndsAt = 0;
+  quizTeacherMode = false;
   document.getElementById('quizModal').classList.remove('open');
-  document.querySelector('.quiz-head h3').textContent = '🔥 چالش هفته — ص ۵۳ تا ۶۶';
+  document.querySelector('.quiz-head h3').textContent = '🔥 چالش هفتهٔ ۹ — ص ۶۷ تا ۷۵';
   document.getElementById('confetti').innerHTML = '';
 }
 
@@ -2050,24 +2505,28 @@ function startQuiz() {
     return;
   }
   
-  currentQuiz = [...shuffleArray(QUIZ_BANK.slice(0, -5)), ...QUIZ_BANK.slice(-5)];
-  qIndex = 0;
-  score = 0;
-  stageScores = {2:0, 3:0, 4:0, 5:0, 6:0};
-  
-  renderQuestion();
+  launchQuiz(false);
 }
 
 function renderQuestion() {
   const body = document.getElementById('quizBody');
   if (qIndex >= currentQuiz.length) {
+    stopQuizClock();
+    quizEndsAt = 0;
+    quizQuestionEndsAt = 0;
     showResult();
     return;
   }
+  if (!ensureQuizTime()) return;
   
   const q = currentQuiz[qIndex];
   questionAnswered = false;
   hintUsedForQuestion = false;
+  quizQuestionTimedOut = false;
+  selectedLeft = null;
+  selectedRight = null;
+  quizQuestionEndsAt = quizTeacherMode ? 0 :
+    Math.min(Date.now() + questionTimeAllowance(q) * 1000, quizEndsAt);
   const progress = ((qIndex) / currentQuiz.length) * 100;
   
   let qTypeLabel = '';
@@ -2084,8 +2543,20 @@ function renderQuestion() {
   let html = `
     <div class="score-live">
       <span class="sl-lbl">امتیاز شما: <span class="sl-val">${score}</span></span>
-      <span class="sl-marks">سوال ${qIndex + 1} از ${currentQuiz.length}</span>
+      <span class="sl-marks">سؤال ${fa(qIndex + 1)} از ${fa(currentQuiz.length)}</span>
     </div>
+    ${quizTeacherMode ? '<div class="teacher-preview-note">حالت بازبینی هنرآموز · پاسخ‌ها و توضیحات را بدون محدودیت زمانی مرور کنید.</div>' : `<div class="quiz-timer-panel" role="timer" aria-live="polite" aria-label="زمان باقی‌ماندهٔ آزمون و سؤال">
+      <div class="quiz-clock-card" id="quizTotalClock">
+        <small>زمان کل آزمون</small><strong id="quizTotalTimer"></strong>
+        <div class="quiz-clock-track"><i id="quizTotalTrack"></i></div>
+        <span>مهلت کل: ۲۰ دقیقه از شروع تا پایان</span>
+      </div>
+      <div class="quiz-clock-card" id="quizQuestionClock">
+        <small>زمان این سؤال · سختی ${fa(q.level)}</small><strong id="quizQuestionTimer"></strong>
+        <div class="quiz-clock-track"><i id="quizQuestionTrack"></i></div>
+        <span>مهلت اختصاص‌یافته: ${fa(questionTimeAllowance(q))} ثانیه</span>
+      </div>
+    </div>`}
     <div class="quiz-progress">
       <div class="qp-bar"><i style="width:${progress}%"></i></div>
       <div class="qp-info"><span>مرحله ${q.level}</span><span>${qTypeLabel}</span></div>
@@ -2128,13 +2599,14 @@ function renderQuestion() {
   html += `<div class="hint-row"><button class="btn-hint" onclick="showHint()">💡 راهنمایی</button></div><div class="hint-box" id="hintBox"></div>`;
   html += `<div class="qfeedback" id="qFeedback"></div></div>`;
   body.innerHTML = html;
+  updateQuizClocks();
 }
 
 let selectedLeft = null;
 let selectedRight = null;
 
 function selectMatch(el) {
-  if (el.classList.contains('matched')) return;
+  if (el.classList.contains('matched') || !ensureQuizTime()) return;
   const side = el.dataset.side;
   if (side === 'left') {
     document.querySelectorAll('.match-item[data-side="left"]').forEach(b => b.classList.remove('selected'));
@@ -2159,7 +2631,7 @@ function selectMatch(el) {
 }
 
 function submitMatch(level) {
-  if(questionAnswered) return;
+  if(questionAnswered || !ensureQuizTime()) return;
   const q = currentQuiz[qIndex];
   let correct = 0;
   document.querySelectorAll('.match-item[data-side="left"]').forEach(el => {
@@ -2177,6 +2649,7 @@ function submitMatch(level) {
 }
 
 function moveOrder(btn, dir) {
+  if (!ensureQuizTime()) return;
   const item = btn.closest('.order-item');
   const wrap = document.getElementById('orderWrap');
   const items = [...wrap.children];
@@ -2195,7 +2668,7 @@ function updateOrderNums() {
 }
 
 function submitOrder(level) {
-  if(questionAnswered) return;
+  if(questionAnswered || !ensureQuizTime()) return;
   const q = currentQuiz[qIndex];
   const items = [...document.querySelectorAll('.order-item')];
   const currentOrder = items.map(item => parseInt(item.dataset.id));
@@ -2210,7 +2683,7 @@ function submitOrder(level) {
 }
 
 function answerMC(selected, correct, level) {
-  if(questionAnswered) return;
+  if(questionAnswered || !ensureQuizTime()) return;
   const btns = document.querySelectorAll('.qopt');
   btns.forEach(b => b.disabled = true);
   
@@ -2227,7 +2700,7 @@ function answerMC(selected, correct, level) {
 
 
 function answerFill(level) {
-  if(questionAnswered) return;
+  if(questionAnswered || !ensureQuizTime()) return;
   const q = currentQuiz[qIndex];
   const inputEl = document.getElementById('fillInput');
   const submitBtn = document.querySelector('.fill-submit');
@@ -2249,6 +2722,7 @@ function answerFill(level) {
       .replace(/[٬،,]/g, '')
       .replace(/ي/g, 'ی')
       .replace(/ك/g, 'ک')
+      .replace(/[\u200c\u200f\u200e]/g, '')
       .replace(/\s/g, '')
       .trim();
   }
@@ -2284,7 +2758,7 @@ function answerFill(level) {
 
 
 function showHint() {
-  if(questionAnswered || hintUsedForQuestion) return;
+  if(questionAnswered || hintUsedForQuestion || !ensureQuizTime()) return;
   const q = currentQuiz[qIndex];
   const box = document.getElementById('hintBox');
   box.classList.add('show');
@@ -2302,6 +2776,7 @@ function awardQuestionPoints(level) {
 
 function showFeedback(isOk, msg) {
   questionAnswered = true;
+  quizQuestionEndsAt = 0;
   playQuizFeedbackSound(isOk);
   document.querySelectorAll('.match-item,.match-submit,.order-btn,.order-submit,.qopt,.fill-input,.fill-submit').forEach(el => el.disabled = true);
   const fb = document.getElementById('qFeedback');
@@ -2311,8 +2786,13 @@ function showFeedback(isOk, msg) {
   const btn = document.createElement('button');
   btn.className = 'qnext';
   btn.textContent = qIndex === currentQuiz.length - 1 ? 'مشاهده نتیجه' : 'سوال بعدی';
-  btn.onclick = () => { qIndex++; renderQuestion(); };
+  btn.onclick = () => {
+    if (!ensureQuizTime()) return;
+    qIndex++;
+    renderQuestion();
+  };
   fb.appendChild(btn);
+  updateQuizClocks();
 }
 
 function buildQuizShareText() {
@@ -2323,12 +2803,12 @@ function buildQuizShareText() {
   const used = getQuizAttempts(userName);
   const left = Math.max(0, QUIZ_MAX_ATTEMPTS - used);
   return `🏆 کارنامه چالش لیگ ماشین‌های کشاورزی — هفته ${fa(CURRENT.weekNo)}\n` +
-    `👤 هنرجو: ${userName}\n` +
+    (quizTeacherMode ? '👤 حالت: بازبینی هنرآموز\n' : `👤 هنرجو: ${userName}\n`) +
     `🎯 امتیاز: ${fa(score)} از ${fa(maxScore)}\n` +
     `🎓 نمره معادل: ${fa(grade)} از ۴\n` +
     `📊 درصد موفقیت: ${fa(percent)}٪\n` +
     `📝 تعداد سوالات: ${fa(totalQ)}\n` +
-    `🔁 نوبت باقی‌مانده: ${fa(left)} از ${fa(QUIZ_MAX_ATTEMPTS)}\n` +
+    (quizTeacherMode ? '' : `🔁 نوبت باقی‌مانده: ${fa(left)} از ${fa(QUIZ_MAX_ATTEMPTS)}\n`) +
     `🌾 لیگ هنرجویان ماشین‌های کشاورزی` +
     (getLeagueUrl() ? `\n🔗 لینک لیگ: ${getLeagueUrl()}` : '');
 }
@@ -2469,12 +2949,12 @@ function createQuizReportImage() {
   ctx.fillText(`لیگ هنرجویان ماشین‌های کشاورزی • هفتهٔ ${fa(CURRENT.weekNo)}`, width / 2, 92);
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 46px Tahoma, sans-serif';
-  ctx.fillText('کارنامهٔ چالش هفتگی', width / 2, 158);
+  ctx.fillText(quizTeacherMode ? 'بازبینی چالش هفتگی' : 'کارنامهٔ چالش هفتگی', width / 2, 158);
   ctx.font = 'bold 36px Tahoma, sans-serif';
-  ctx.fillText(userName, width / 2, 220);
+  ctx.fillText(quizTeacherMode ? 'هنرآموز' : userName, width / 2, 220);
   ctx.fillStyle = '#d7efb2';
   ctx.font = 'bold 24px Tahoma, sans-serif';
-  ctx.fillText('نتیجهٔ ثبت‌شده در چالش', width / 2, 270);
+  ctx.fillText(quizTeacherMode ? 'پیش‌نمایش پرسش‌ها' : 'نتیجهٔ ثبت‌شده در چالش', width / 2, 270);
 
   drawReportRoundRect(ctx, 56, 332, width - 112, 190, 24, '#f0f7ef');
   ctx.fillStyle = '#54715d';
@@ -2487,9 +2967,11 @@ function createQuizReportImage() {
   const metrics = [
     { label: 'درصد موفقیت', value: `${fa(percent)}٪` },
     { label: 'نمرهٔ معادل', value: `${fa(grade)} از ۴` },
-    { label: 'تعداد پرسش‌ها', value: fa(totalQ) },
-    { label: 'نوبت باقی‌مانده', value: `${fa(attemptsLeft)} از ${fa(QUIZ_MAX_ATTEMPTS)}` }
+    { label: 'تعداد پرسش‌ها', value: fa(totalQ) }
   ];
+  if (!quizTeacherMode) {
+    metrics.push({ label: 'نوبت باقی‌مانده', value: `${fa(attemptsLeft)} از ${fa(QUIZ_MAX_ATTEMPTS)}` });
+  }
   metrics.forEach((metric, index) => {
     const column = index % 2;
     const row = Math.floor(index / 2);
@@ -2646,6 +3128,9 @@ function emailProfileResult(name) {
 }
 
 function showResult() {
+  stopQuizClock();
+  quizEndsAt = 0;
+  quizQuestionEndsAt = 0;
   const body = document.getElementById('quizBody');
   const totalQ = currentQuiz.length;
   const maxScore = currentQuiz.reduce((a, q) => a + q.level, 0);
@@ -2654,7 +3139,7 @@ function showResult() {
   
   let levelIcon = '🌱';
   let levelTitle = 'نیاز به تلاش بیشتر';
-  if (percent >= 80) { levelIcon = '🏆'; levelTitle = 'استاد سم‌پاشی!'; }
+  if (percent >= 80) { levelIcon = '🏆'; levelTitle = 'کارشناس آبیاری بارانی!'; }
   else if (percent >= 50) { levelIcon = '🌟'; levelTitle = 'خوب بود، ادامه بده!'; }
   
   if (percent >= 70) confetti();
@@ -2666,6 +3151,7 @@ function showResult() {
       <div class="qr-score">${score} از ${maxScore}</div>
       <div class="qr-marks">درصد موفقیت: ${percent}%</div>
       <div class="qr-marks">🎓 نمرهٔ معادل: ${fa(grade)} از ۴</div>
+      ${quizTimedOut ? '<div class="case-safety">زمان کل ۲۰ دقیقه به پایان رسید؛ فقط پاسخ‌هایی که تا این لحظه ثبت شده‌اند محاسبه شده‌اند.</div>' : ''}
       <div class="qr-details">
         <div class="qse-row"><span>سوالات سطح ۲:</span><b>${stageScores[2]}</b></div>
         <div class="qse-row"><span>سوالات سطح ۳:</span><b>${stageScores[3]}</b></div>
@@ -2687,8 +3173,37 @@ function showResult() {
 function initQuizBankWrapper() {
   initQuizBank();
 }
+document.addEventListener('keydown', event => {
+  const lightbox = document.getElementById('summaryLightbox');
+  if (lightbox.hidden) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeSummaryLightbox();
+  } else if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    moveSummaryLightbox(1);
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    moveSummaryLightbox(-1);
+  } else if (event.key === 'Tab') {
+    const focusable = [...lightbox.querySelectorAll('button:not(:disabled),a[href]')];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) document.querySelectorAll('.summary-carousel').forEach(resetSummaryCarouselTimer);
+});
 
 // Initialize Quiz Bank on load
+renderWeeklySummaryPosters();
 initQuizBankWrapper();
 </script>
 </body>
